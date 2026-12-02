@@ -510,6 +510,21 @@ html:not(.prices) .price-only{display:none!important}
 .gal-more{display:inline-block;margin-top:14px;color:var(--cream-dim);text-underline-offset:4px}
 .foot-svc{display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot-svc a{color:inherit}
+/* Entrada de portada (2-dic): la cámara gira con la foto desenfocada en pantalla, enfoca (cuadro blanco → verde), dispara con flash
+   y desde el flash lleva la foto a su sitio mientras aparece el resto de la portada. La foto es la de la portada (el JPG original):
+   solo se escala, se recorta y se enmascara. Una vez por sesión, solo en la portada, sin sonido; se salta tocando o con una tecla. */
+.intro{position:fixed;inset:0;z-index:39;overflow:hidden;cursor:pointer}
+.intro .icam{position:absolute;left:0;top:0;width:800px;height:560px;transform-origin:0 0;will-change:transform,opacity;opacity:0}
+.intro .icam>img{display:block;width:100%;height:100%;max-width:none}
+.intro .ilive{position:absolute;left:100px;top:224px;width:426px;height:284px;overflow:hidden;border-radius:2px;background:#000}
+.intro .ilive div{position:absolute;left:50%;top:50%}
+.intro .ilive img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%}
+.intro .iaf{position:absolute;left:0;top:0;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);opacity:0}
+.intro .iflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 35%,rgba(255,255,255,.85) 70%);opacity:0}
+html.intro-on{overflow:hidden}
+html.intro-on .hero-copy{opacity:var(--if,0)!important}
+html.intro-on #top,html.intro-on .spot,html.intro-on .hero::after,html.intro-on .home>:not(.hero){opacity:var(--if,0)}
+html.intro-on #slides{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--im,0%));mask-image:linear-gradient(90deg,transparent 0,#000 var(--im,0%));transform-origin:50% 50%}
 </style>
 </head>
 <body data-rv="color">
@@ -1080,7 +1095,7 @@ function tiltInit(){}
 /* Profundidad al hacer scroll */
 let fxTick=false;
 function fxScroll(){fxTick=false;const y=scrollY,vh=innerHeight;
-  if(page==="inicio"){const s=$("#slides"),c=document.querySelector(".hero-copy");if(y<vh*1.2){s.style.transform=`translate3d(0,${y*.38}px,0) scale(${1+y/vh*.08})`;c.style.transform=`translate3d(0,${y*-.12}px,0)`;c.style.opacity=Math.max(0,1-y/(vh*.75))}}
+  if(page==="inicio"&&!H0.classList.contains("intro-on")){const s=$("#slides"),c=document.querySelector(".hero-copy");if(y<vh*1.2){s.style.transform=`translate3d(0,${y*.38}px,0) scale(${1+y/vh*.08})`;c.style.transform=`translate3d(0,${y*-.12}px,0)`;c.style.opacity=Math.max(0,1-y/(vh*.75))}}
   if(page==="inicio"||page==="sobre"){document.querySelectorAll('.page.active .about figure img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const q=Math.max(-1,Math.min(1,((r.top+r.height/2)/vh-.5)*2));im.style.transform=`translate3d(0,${q*-4}%,0) scale(1.1)`})}
   if(page==="galeria"){const h=$("#galHero");if(!h.hidden){const im=h.querySelector("img");im.style.transform=`translate3d(0,${Math.min(y,vh)*-.12}px,0)`}}
   if(page==="trabajos"&&!fine){document.querySelectorAll(".work .th:not(.empty)").forEach(th=>{const r=th.getBoundingClientRect();const p=((r.top+r.height/2)/vh-.5)*2;const q=Math.max(-1,Math.min(1,p));th.style.transform=`rotateX(${q*-5}deg)`})}
@@ -1106,6 +1121,58 @@ $("#clForm").addEventListener("submit",e=>{e.preventDefault();const c=$("#clCode
 
 /* La galería (más de 150 fotos) se monta solo al abrirla: así cada página de servicio lleva solo su texto y sus fotos. */
 applyText(); route(); if(!reduce)fxScroll();
+/* Entrada de portada con la cámara (ver el CSS de .intro) */
+(()=>{
+  let seen=false;try{seen=sessionStorage.getItem("ul_intro")==="1"}catch(e){}
+  if(reduce||seen||page!=="inicio"||H0.dataset.route!=="inicio"||location.hash.length>1||scrollY>10)return;
+  try{sessionStorage.setItem("ul_intro","1")}catch(e){}
+  const hero0=imgs[0],copy=document.querySelector(".hero-copy"),box=slides;
+  const SX=313,SY=366,LW=426,LH=284,CW=800; // centro y tamaño de la pantalla de la cámara (px de la imagen)
+  const LV=1.0,F0=1.12,F1=1.6,FL=1.82,DUR=1.3;
+  const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),lp=(a,b,t)=>a+(b-a)*t;
+  const el=document.createElement("div");el.className="intro";el.setAttribute("aria-hidden","true");
+  el.innerHTML=`<div class="icam"><img src="/img/camera.webp" alt="" width="800" height="560"><div class="ilive"><div><img src="${HERO[0]}" alt=""></div></div></div><div class="iaf"></div><div class="iflash"></div>`;
+  document.body.appendChild(el);
+  const cam=el.querySelector(".icam"),live=el.querySelector(".ilive div"),af=el.querySelector(".iaf"),fl=el.querySelector(".iflash");
+  H0.classList.add("intro-on");H0.style.setProperty("--if",0);copy.style.opacity=0;box.style.clipPath="inset(50%)";
+  let raf=0,t0=0,done=false;
+  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);
+    el.style.transition="opacity .35s";el.style.opacity=0;setTimeout(()=>el.remove(),400);
+    H0.classList.remove("intro-on");H0.style.removeProperty("--if");H0.style.removeProperty("--im");
+    box.style.clipPath="";box.style.transform="";copy.style.opacity="";fxScroll();
+    ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>removeEventListener(ev,finish));}
+  ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,finish,{passive:true}));
+  function tick(now){
+    const t=(now-t0)/1000,vw=innerWidth,vh=innerHeight;
+    box.style.transform="none";const C=box.getBoundingClientRect(),Cw=C.width,Ch=C.height;
+    const s0=Math.min(vh*.64/CW,vw*.82/560),cx=vw/2,cy=vh/2;
+    const S={x:cx-LH*s0/2,y:cy-LW*s0/2,w:LH*s0,h:LW*s0};
+    const e=cl(t,0,1);let ang=lp(8,-90,io(e)),s=s0*lp(.82,1,out(e)),op=out(e),X=cx,Y=cy;
+    const f=io(cl((t-FL)/DUR,0,1));
+    // visión en directo: la foto de portada, desenfocada, se mantiene derecha mientras la cámara gira
+    const a=t<FL?ang:-90,r=Math.abs(a)*Math.PI/180,c=Math.abs(Math.cos(r)),n=Math.abs(Math.sin(r));
+    const q=Math.max((LW*c+LH*n)/Cw,(LW*n+LH*c)/Ch),bl=t<F0?1:1-cl((t-F0)/(F1-F0),0,1);
+    live.style.width=Cw*q+"px";live.style.height=Ch*q+"px";live.style.transform=`translate(-50%,-50%) rotate(${-a}deg)`;
+    live.style.filter=bl>.01?`blur(${bl*9/(t<FL?s:s0)}px)`:"none";live.parentNode.style.opacity=t<FL?1:0;
+    // desde el flash, la foto de la portada crece desde la pantalla hasta su sitio
+    if(t>=FL){
+      const P={x:lp(S.x,C.x,f),y:lp(S.y,C.y,f),w:lp(S.w,Cw,f),h:lp(S.h,Ch,f)},k=Math.max(P.w/Cw,P.h/Ch);
+      box.style.transform=`translate(${P.x+P.w/2-(C.x+Cw/2)}px,${P.y+P.h/2-(C.y+Ch/2)}px) scale(${k})`;
+      const iw=(Cw-P.w/k)/2,ih=(Ch-P.h/k)/2;box.style.clipPath=`inset(${ih}px ${iw}px ${ih}px ${iw}px round ${3*(1-f)/k}px)`;
+      H0.style.setProperty("--im",30*f+"%");const v=cl((f-.1)/.6,0,1);H0.style.setProperty("--if",v);copy.style.opacity=v;
+      s=Math.max(P.h/LW,P.w/LH);X=P.x+P.w/2;Y=P.y+P.h/2;ang=-90;op=1-cl(f/.45,0,1);
+    }else box.style.clipPath="inset(50%)";
+    cam.style.opacity=op;cam.style.transform=`translate(${X}px,${Y}px) rotate(${ang}deg) scale(${s}) translate(${-SX}px,${-SY}px)`;
+    if(t>=LV+.05&&t<FL){const z=S.w*.3,lock=t>=F1,p=lock?1+.12*Math.max(0,1-(t-F1)/.12):1;af.style.opacity=1;af.style.width=af.style.height=z+"px";af.style.borderColor=lock?"#5BEA6E":"#fff";af.style.transform=`translate(${S.x+S.w/2-z/2}px,${S.y+S.h*.36-z/2}px) scale(${p})`}else af.style.opacity=0;
+    const ft=t-FL;fl.style.opacity=ft>0&&ft<.6?(ft<.05?ft/.05:1-(ft-.05)/.55)*.95:0;
+    if(t<FL+DUR)raf=requestAnimationFrame(tick);else finish();
+  }
+  // empieza cuando están la cámara y la foto; si tardan más de 2,5 s, se muestra la portada sin animación
+  const ready=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise((ok,ko)=>{im.addEventListener("load",ok,{once:true});im.addEventListener("error",ko,{once:true})});
+  const camImg=cam.querySelector("img");
+  Promise.race([Promise.all([ready(camImg),ready(hero0)]),new Promise((_,ko)=>setTimeout(ko,2500))]).then(()=>{if(done)return;t0=performance.now();raf=requestAnimationFrame(tick)}).catch(finish);
+})();
+
 addEventListener("DOMContentLoaded",()=>{if(!window.gsap||reduce)return;if(window.Flip)gsap.registerPlugin(Flip);
   if(!("IntersectionObserver" in window))return;
   const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sio.unobserve(e.target);gsap.to(e.target.querySelectorAll(e.target.dataset.stg),{opacity:1,y:0,duration:.8,stagger:.08,ease:"power3.out",clearProps:"opacity,transform"})}),{rootMargin:"0px 0px -12% 0px"});
