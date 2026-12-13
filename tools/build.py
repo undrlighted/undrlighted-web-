@@ -46,11 +46,11 @@ SVC = {
     "familia": {"cat": "familia", "url": {"eu": "/familia/", "es": "/es/familia/"},
                 "ph": ["familia-01", "familia-03", "familia-05", "familia-02", "familia-06", "familia-04"]},
     "deporte": {"cat": "deporte", "url": {"eu": "/kirola/", "es": "/es/deporte/"},
-                "ph": ["deporte-11", "deporte-12", "deporte-14", "deporte-17", "deporte-15", "deporte-07"]},
+                "ph": ["deporte-11", "deporte-12", "deporte-14", "deporte-13", "deporte-15", "deporte-07"]},
     # Páginas cortas añadidas el 12-nov (Natura, Ekitaldiak, Markak)
     "naturaleza": {"cat": "naturaleza", "url": {"eu": "/natura/", "es": "/es/naturaleza/"}, "ph": ["naturaleza-10", "naturaleza-15", "naturaleza-11", "naturaleza-16", "naturaleza-12", "naturaleza-17"]},
-    "eventos": {"cat": "eventos", "url": {"eu": "/ekitaldiak/", "es": "/es/eventos/"}, "ph": ["eventos-27", "eventos-34", "eventos-24", "eventos-30", "eventos-29", "eventos-28"]},
-    "marcas": {"cat": "marcas", "url": {"eu": "/markak/", "es": "/es/marcas/"}, "ph": ["marcas-01", "marcas-02", "marcas-03", "marcas-04", "marcas-05"]},
+    "eventos": {"cat": "eventos", "url": {"eu": "/ekitaldiak/", "es": "/es/eventos/"}, "ph": ["eventos-27", "eventos-25", "eventos-24", "eventos-30", "eventos-29", "eventos-28"]},
+    "marcas": {"cat": "marcas", "url": {"eu": "/markak/", "es": "/es/marcas/"}, "ph": ["marcas-01", "marcas-02", "marcas-03", "marcas-05"]},
     # Página local (palabra clave «sesión de fotos en Gipuzkoa»): sin categoría propia, cada foto enlaza a su tipo
     "gipuzkoa": {"cat": "", "url": {"eu": "/argazki-saioa-gipuzkoa/", "es": "/es/sesion-de-fotos-gipuzkoa/"},
                  "ph": ["naturaleza-07", "retrato-moda-exteriores-22", "naturaleza-12",
