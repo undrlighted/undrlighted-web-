@@ -81,41 +81,49 @@ p{margin:0;text-wrap:pretty}
 .panel .idiomas-m{display:block}
 .logo .nom{font-size:17px}
 }
-.portada{padding-block:clamp(20px,3.5vw,56px) clamp(64px,9vw,128px)}
-.portada .wrap{display:grid;gap:20px}
-.portada .diptico{order:-1}
-.portada h1{font-size:clamp(1.9rem,1.2rem + 2.2vw,3.4rem);line-height:1.06;letter-spacing:-.01em;max-width:14ch}
-.lema{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1rem + .6vw,1.55rem);line-height:1.3;color:var(--crema-2);margin-top:10px}
-.entrada{max-width:36ch;color:var(--crema-2)}
-.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:18px}
+.hero{position:relative;min-height:min(100svh,940px);margin-top:-69px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-fotos{position:absolute;inset:0;z-index:-2}
+.hero-fotos picture{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero-fotos picture.on{opacity:1}
+.hero-fotos img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media (min-width:900px){.hero-fotos{left:auto;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}}
+@media (max-width:899px){.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(21,27,36,.72) 0%,rgba(21,27,36,.35) 45%,rgba(21,27,36,0) 75%)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,var(--noche),transparent);z-index:-1;pointer-events:none}
+.hero-copy{padding-block:120px 64px;width:100%}
+.hero-t{font-family:var(--display);font-size:clamp(54px,10.5vw,168px);line-height:.9;letter-spacing:-.02em;text-wrap:balance}
+.hero-t .l{display:block}
+.hero-t .k{display:block;font-size:clamp(13px,1.1vw,16px);line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--crema-2);margin-bottom:.9em}
+.hero-t .l+.l{font-style:italic;padding-left:clamp(30px,9vw,180px);color:var(--crema-2)}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:36px}
+.hero-meta p{max-width:34ch;color:var(--crema-2);font-weight:300}
+.hero-tag{display:block;margin-top:14px;font-size:13px;color:var(--crema)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;border:1px solid var(--crema);border-radius:999px;padding:12px 22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--crema);transition:background .3s,color .3s,border-color .3s}
+.cta:hover{background:var(--crema);color:var(--noche)}
+.cta svg{width:14px;height:14px;flex:none}
+.cta.ghost{border-color:var(--linea);color:var(--crema-2)}
+.cta.ghost:hover{border-color:var(--crema);background:none;color:var(--crema)}
+@media (max-width:560px){.hero-t{font-size:clamp(38px,11vw,60px)}.hero-t .l+.l{padding-left:.1em}}
+@media (prefers-reduced-motion:no-preference){
+.hero-t .k,.hero-t .l,.hero-meta{animation:heroIn 1.1s cubic-bezier(.215,.61,.355,1) both}
+.hero-t .l{animation-delay:.14s}.hero-t .l+.l{animation-delay:.28s}.hero-meta{animation-duration:.9s;animation-delay:.35s}
+}
+@keyframes heroIn{from{opacity:.4;transform:translateY(24px)}to{opacity:1;transform:none}}
+.js .cab.sobre-foto{background:transparent;border-bottom-color:transparent;transition:background .4s,border-color .4s}
+.js .cab.sobre-foto.solida,.js .cab.sobre-foto:has(.menu-btn[aria-expanded="true"]){background:rgba(21,27,36,.92);border-bottom-color:var(--linea);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sobre-foto .logo .nom{font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+.sobre-foto .herr>.idiomas{border:1px solid var(--linea);border-radius:999px;overflow:hidden}
+.sobre-foto .herr>.idiomas a{font-size:12px;letter-spacing:.1em;min-width:46px}
+.sobre-foto .herr>.idiomas a[aria-current="true"]{background:var(--crema);color:var(--noche);text-decoration:none}
+.sobre-foto .menu-btn{border-color:var(--linea);border-radius:999px;font-size:13px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;margin-left:8px}
+@media (max-width:560px){.sobre-foto .logo .nom{display:none}}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--crema);color:var(--noche);text-decoration:none;font-weight:500}
 .btn:hover{background:#fff}
-.diptico{position:relative;padding-bottom:14%}
-.diptico picture{overflow:hidden;background:var(--noche-2);aspect-ratio:2/3}
-.diptico img{width:100%;height:100%;object-fit:cover}
-.diptico .o{width:56%}
-.diptico .l{position:absolute;right:0;bottom:0;width:52%;outline:6px solid var(--noche)}
-.diptico .l img{animation:revela 1.8s cubic-bezier(.2,.6,.2,1) .25s both}
-@keyframes revela{from{filter:brightness(.06) contrast(1.4)}to{filter:none}}
-@media (prefers-reduced-motion:reduce){.diptico .l img{animation:none}}
-@media (min-width:600px){
-.diptico{padding-bottom:15%}
-.diptico picture{aspect-ratio:4/5}
-.portada .wrap>*{width:100%;justify-self:stretch}
-.portada .diptico{max-width:640px}
-}
-@media (min-width:900px){
-.portada .wrap{grid-template-columns:5fr 7fr;gap:28px 56px}
-.portada .wrap>*{width:auto;justify-self:stretch}
-.portada .texto{grid-column:1;grid-row:1;align-self:end}
-.portada .texto2{grid-column:1;grid-row:2;align-self:start}
-.portada .diptico{grid-column:2;grid-row:1/3;width:min(100%,calc((100svh - 150px)/.85));justify-self:end;order:0}
-}
 .sec-t{font-size:clamp(2rem,1.4rem + 2.2vw,3.25rem);line-height:1.08}
 .sec-p{color:var(--crema-2);max-width:52ch;margin-top:12px}
 .bloque{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--linea)}
 @media (min-width:960px){
-.portada h1,.cabeza h1,.sec-t,.opinion blockquote p{font-family:"Bodoni Moda Display",var(--display);font-optical-sizing:auto}
+.cabeza h1,.sec-t,.opinion blockquote p{font-family:"Bodoni Moda Display",var(--display);font-optical-sizing:auto}
 }
 .lineas{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 14px}
 @media (min-width:900px){.lineas{grid-template-columns:repeat(4,1fr);gap:48px 24px}}
@@ -262,11 +270,11 @@ p{margin:0;text-wrap:pretty}
 .camintro .ilive{position:absolute;left:100px;top:224px;width:426px;height:284px;overflow:hidden;border-radius:2px;background:#000}
 .camintro .ilive img{position:absolute;left:50%;top:50%;max-width:none;object-fit:cover}
 .camintro .ifoto{position:absolute;left:0;top:0;overflow:hidden;opacity:0;will-change:transform}
-.camintro .ifoto img{width:100%;height:100%;object-fit:cover}
+.camintro .ifoto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .camintro .iaf{position:absolute;left:0;top:0;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);opacity:0}
 .camintro .iflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 35%,rgba(255,255,255,.85) 70%);opacity:0;pointer-events:none}
-.diptico .o{position:relative}
-.diptico .o::after{content:"";position:absolute;inset:clamp(8px,2.2vw,14px);pointer-events:none;opacity:.9;--k:clamp(14px,3.5vw,22px);
+.visor{position:relative}
+.visor::after{content:"";position:absolute;inset:clamp(8px,2.2vw,14px);pointer-events:none;opacity:.9;--k:clamp(14px,3.5vw,22px);
 background:linear-gradient(var(--ambar),var(--ambar)) 0 0/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 0 0/1px var(--k),
 linear-gradient(var(--ambar),var(--ambar)) 100% 0/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 100% 0/1px var(--k),
 linear-gradient(var(--ambar),var(--ambar)) 0 100%/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 0 100%/1px var(--k),
@@ -287,7 +295,31 @@ background-repeat:no-repeat}
 }
 @keyframes kb{from{transform:none}to{transform:scale(1.06)}}
 @keyframes abre{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@media print{.js .rv{opacity:1;transform:none}}</style>
+@media print{.js .rv{opacity:1;transform:none}}
+.lineas.asim{gap:40px 14px}
+.lineas.asim>li:nth-child(1),.lineas.asim>li:nth-child(5){grid-column:1/-1}
+.lineas.asim>li:nth-child(4){grid-column:1/-1;width:84%}
+.lineas.asim>li:nth-child(8){grid-column:1/-1;width:84%;justify-self:end}
+.lineas.asim>li:nth-child(3),.lineas.asim>li:nth-child(7){margin-top:48px}
+.dip{position:relative;padding-bottom:15%}
+.dip picture{aspect-ratio:4/5;overflow:hidden;background:var(--noche-2)}
+.dip img{width:100%;height:100%;object-fit:cover}
+.dip .o{width:56%}
+.dip .l{position:absolute;right:0;bottom:0;width:52%;outline:6px solid var(--noche)}
+@media (min-width:900px){
+.lineas.asim{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,5vw,80px) 24px}
+.lineas.asim>li{width:auto!important;margin-top:0!important;justify-self:stretch!important}
+.lineas.asim>li:nth-child(1){grid-column:1/8;grid-row:1}
+.lineas.asim>li:nth-child(2){grid-column:9/13;grid-row:1;align-self:end}
+.lineas.asim>li:nth-child(3){grid-column:1/5;grid-row:2;align-self:start}
+.lineas.asim>li:nth-child(4){grid-column:6/11;grid-row:2;padding-top:clamp(48px,6vw,96px)}
+.lineas.asim>li:nth-child(5){grid-column:1/8;grid-row:3}
+.lineas.asim>li:nth-child(6){grid-column:9/13;grid-row:3;align-self:center}
+.lineas.asim>li:nth-child(7){grid-column:2/6;grid-row:4;align-self:end}
+.lineas.asim>li:nth-child(8){grid-column:7/13;grid-row:4}
+.lineas.asim>li:nth-child(8) picture{aspect-ratio:1/1}
+.dip .l{outline-width:10px}
+}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://undrlighted.es/#web","url":"https://undrlighted.es/","name":"Undrlighted","inLanguage":["eu","es","en"],"publisher":{"@id":"https://undrlighted.es/#negocio"}},{"@type":"Person","@id":"https://undrlighted.es/#adur","name":"Adur Juaristi","jobTitle":"Fotógrafo","url":"https://undrlighted.es/es/sobre-mi/","image":"https://undrlighted.es/img/about-01.jpg","worksFor":{"@id":"https://undrlighted.es/#negocio"},"homeLocation":{"@type":"City","name":"Eibar"},"knowsLanguage":["eu","es","en"],"knowsAbout":["Retrato","Book","Fotografía de moda","Fotografía editorial","Fotografía de pareja","Fotografía de familia","Fotografía deportiva","Fotografía de naturaleza","Fotografía de embarazo","Fotografía de marca","Fotografía de eventos"],"sameAs":["https://www.instagram.com/undrlighted/"]},{"@type":"ProfessionalService","@id":"https://undrlighted.es/#negocio","name":"Undrlighted","alternateName":"Undrlighted · Adur Juaristi","description":"Fotografía de retrato, moda y editorial, parejas, familia, deporte, naturaleza, embarazo, marcas y eventos, con flash o luz natural, desde Eibar a toda Euskal Herria.","url":"https://undrlighted.es/","image":"https://undrlighted.es/img/retrato-moda-estudio-12.jpg","logo":"https://undrlighted.es/img/favicon-512.png","email":"undrlighted@gmail.com","founder":{"@id":"https://undrlighted.es/#adur"},"address":{"@type":"PostalAddress","addressLocality":"Eibar","addressRegion":"Gipuzkoa","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Eibar"},{"@type":"AdministrativeArea","name":"Gipuzkoa"},{"@type":"AdministrativeArea","name":"Bizkaia"},{"@type":"AdministrativeArea","name":"Araba"},{"@type":"AdministrativeArea","name":"Nafarroa"},{"@type":"AdministrativeArea","name":"Euskadi","alternateName":"País Vasco"},{"@type":"Place","name":"Euskal Herria"}],"knowsLanguage":["eu","es","en"],"sameAs":["https://www.instagram.com/undrlighted/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Sesiones de fotos","itemListElement":[{"@type":"Service","@id":"https://undrlighted.es/es/book-retrato/#servicio","name":"Book, retrato y moda","url":"https://undrlighted.es/es/book-retrato/"},{"@type":"Service","@id":"https://undrlighted.es/es/parejas/#servicio","name":"Sesión de fotos de pareja","url":"https://undrlighted.es/es/parejas/"},{"@type":"Service","@id":"https://undrlighted.es/es/familia/#servicio","name":"Sesión de fotos de familia","url":"https://undrlighted.es/es/familia/"},{"@type":"Service","@id":"https://undrlighted.es/es/deporte/#servicio","name":"Fotografía deportiva","url":"https://undrlighted.es/es/deporte/"},{"@type":"Service","@id":"https://undrlighted.es/es/naturaleza/#servicio","name":"Sesión de fotos en la naturaleza","url":"https://undrlighted.es/es/naturaleza/"},{"@type":"Service","@id":"https://undrlighted.es/es/embarazo/#servicio","name":"Sesión de fotos de embarazo","url":"https://undrlighted.es/es/embarazo/"},{"@type":"Service","@id":"https://undrlighted.es/es/marcas/#servicio","name":"Fotografía para marcas","url":"https://undrlighted.es/es/marcas/"},{"@type":"Service","@id":"https://undrlighted.es/es/eventos/#servicio","name":"Fotografía de eventos","url":"https://undrlighted.es/es/eventos/"}]}},{"@type":"WebPage","@id":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/#pagina","url":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/","name":"Sesión de fotos en Gipuzkoa: lugares, hora y ropa","description":"Guía para preparar tu sesión de fotos en Gipuzkoa: Zumaia, Donostia, Pagoeta, la mejor hora, qué ropa llevar y qué hacer si llueve.","inLanguage":"es","isPartOf":{"@id":"https://undrlighted.es/#web"},"about":{"@id":"https://undrlighted.es/#negocio"},"breadcrumb":{"@id":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/#migas"}},{"@type":"BreadcrumbList","@id":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://undrlighted.es/es/"},{"@type":"ListItem","position":2,"name":"Sesiones en Gipuzkoa","item":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/"}]},{"@type":"Article","@id":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/#articulo","headline":"Sesión de fotos en Gipuzkoa: lugares, hora y ropa","inLanguage":"es","about":{"@id":"https://undrlighted.es/#negocio"},"author":{"@id":"https://undrlighted.es/#adur"},"publisher":{"@id":"https://undrlighted.es/#negocio"},"mainEntityOfPage":{"@id":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/#pagina"},"dateModified":"2026-12-14","image":"https://undrlighted.es/img/retrato-moda-estudio-12.jpg"},{"@type":"FAQPage","@id":"https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Y si no sabemos posar?","acceptedAnswer":{"@type":"Answer","text":"No hace falta. Os dirijo durante toda la sesión, y con niños el objetivo es justo lo contrario: que se olviden de la cámara."}},{"@type":"Question","name":"¿Cuánto dura una sesión?","acceptedAnswer":{"@type":"Answer","text":"Depende del tipo. Una sesión de familia con niños pequeños funciona mejor si es corta; una de pareja o de retrato puede alargarse para cambiar de localización o de luz."}},{"@type":"Question","name":"¿Cuándo recibo las fotos?","acceptedAnswer":{"@type":"Answer","text":"En 2 o 3 semanas, editadas y en una galería privada online para descargar."}}]},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/familia-345.jpg#es","contentUrl":"https://undrlighted.es/img/r/familia-345.jpg","name":"Niño sonriente con sudadera gris y una vara verde de juguete en la mano, visto desde abajo, con un árbol de otoño y un cielo nublado detrás","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/parejas-112.jpg#es","contentUrl":"https://undrlighted.es/img/r/parejas-112.jpg","name":"Pareja abrazada junto a una barandilla azul; ella ríe con los ojos cerrados y él, con chaqueta de cuero, acerca la cara a la suya","width":1200,"height":1500,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/naturaleza-280.jpg#es","contentUrl":"https://undrlighted.es/img/r/naturaleza-280.jpg","name":"Mujer con jersey marrón oscuro y falda blanca caminando por un prado de hierba alta al atardecer, con montes detrás","width":1200,"height":1500,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/naturaleza-11.jpg#es","contentUrl":"https://undrlighted.es/img/naturaleza-11.jpg","name":"Mujer de espaldas con jersey marrón oscuro y falda blanca al viento sobre un acantilado frente al mar","width":1080,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/retrato-71.jpg#es","contentUrl":"https://undrlighted.es/img/r/retrato-71.jpg","name":"Mujer con camisa granate sentada en una butaca mostaza sobre fondo negro, luz lateral","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/parejas-133.jpg#es","contentUrl":"https://undrlighted.es/img/r/parejas-133.jpg","name":"Pareja sonriente de noche mirando a cámara, ella con traje blanco y él con chaqueta de cuero, ante una reja con luz roja anaranjada","width":1200,"height":1500,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/familia-333.jpg#es","contentUrl":"https://undrlighted.es/img/r/familia-333.jpg","name":"Niño con sudadera gris sentado en lo alto de una roca grande, con montañas y cielo nublado detrás","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/deporte-14.jpg#es","contentUrl":"https://undrlighted.es/img/deporte-14.jpg","name":"Corredor visto desde abajo mirando hacia arriba, contra un cielo rojizo de anochecer","width":1080,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/naturaleza-282.jpg#es","contentUrl":"https://undrlighted.es/img/r/naturaleza-282.jpg","name":"Mujer con jersey marrón oscuro en un prado a contraluz dorado, con un faro difuminado al fondo","width":1200,"height":1500,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/embarazo-09.jpg#es","contentUrl":"https://undrlighted.es/img/embarazo-09.jpg","name":"Pareja sonriente con las manos sobre el vientre de ella, frente a la costa","width":1013,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/marcas-01.jpg#es","contentUrl":"https://undrlighted.es/img/marcas-01.jpg","name":"Piernas de un corredor apoyado en una barandilla, con zapatillas blancas y verdes y cielo rojo","width":1080,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/eventos-358.jpg#es","contentUrl":"https://undrlighted.es/img/r/eventos-358.jpg","name":"Corredor de montaña con gorra y camiseta amarilla fluorescente subiendo con bastones una ladera de hojas secas, visto desde abajo","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/es/aviso-legal/#imagenes"}]}</script>
 </head>
 <body>

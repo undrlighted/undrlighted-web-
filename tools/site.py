@@ -70,16 +70,21 @@ FOTOS = {
     'eventos-396': ('e396', None, 'eventos-24.jpg', '396'),
     'eventos-389': ('e389', None, None, '389'),
     'sobre-mi': ('rabout-01', (120, 0, 960, 1050), 'about-01.jpg', 'sobre-mi'),
+    # Pase de fotos del hero de la portada (el HERO de src/template.html en 58bbc4c, la web publicada)
+    'retrato-x06': ('rretrato-moda-exteriores-06', None, 'retrato-moda-exteriores-06.jpg', 'x06'),
+    'retrato-x10': ('rretrato-moda-exteriores-10', None, 'retrato-moda-exteriores-10.jpg', 'x10'),
+    'retrato-s06': ('rretrato-moda-estudio-06', None, 'retrato-moda-estudio-06.jpg', 's06'),
 }
 PESADAS = {'eventos-358', 'eventos-357', 'eventos-365', 'retrato-243', 'retrato-254', 'naturaleza-292'}  # mucha textura: menos calidad
 
 
-def genera_fotos(src_dir):
+def genera_fotos(src_dir, solo=None):
+    """Con «solo» (lista de nombres) genera únicamente esas fotos y no borra las demás."""
     from PIL import Image, ImageCms, ImageOps
     srgb = ImageCms.createProfile('sRGB')
     IMG_R.mkdir(parents=True, exist_ok=True)
     for f in IMG_R.iterdir():
-        if f.suffix in ('.avif', '.webp', '.jpg'): f.unlink()
+        if f.suffix in ('.avif', '.webp', '.jpg') and (not solo or f.name.rsplit('-', 1)[0] in solo or f.stem in solo): f.unlink()
 
     def load(src):
         p = Path(src_dir) / f'f{src[1:]}.jpg' if src[0] == 'e' else ROOT / 'img' / (src[1:] + '.jpg')
@@ -91,6 +96,7 @@ def genera_fotos(src_dir):
 
     tot = 0
     for name, (src, box, publ, _) in FOTOS.items():
+        if solo and name not in solo: continue
         im = load(src)
         if box: im = im.crop(box)
         W, H = im.size
@@ -106,6 +112,7 @@ def genera_fotos(src_dir):
             r.save(IMG_R / f'{name}.jpg', quality=82, optimize=True, progressive=True)
         s = sum(p.stat().st_size for p in IMG_R.glob(f'{name}-*')); tot += s
         print(f'{name:16} {W}x{H} {ws} {s // 1024} KB')
+    if solo: return
     # logo 68 px (34 px a 2x)
     lg = Image.open(ROOT / 'img' / 'logo-ul.png').convert('RGBA').resize((68, 68), Image.LANCZOS)
     lg.save(IMG_R / 'logo-ul-68.webp', quality=90, method=6)
@@ -142,14 +149,14 @@ class Pagina:
     def __init__(self, L):
         self.L = L; self.fotos = []
 
-    def pic(self, name, sizes, cls='', lcp=False, eager=False):
+    def pic(self, name, sizes, cls='', lcp=False, eager=False, declara=True):
         ws = anchos(name)
         if not ws: raise SystemExit(f'Faltan las variantes de {name}: ejecuta con --fotos')
         w, h = _size(IMG_R / f'{name}-{ws[-1]}.webp')
         av = ', '.join(f'/img/r/{name}-{x}.avif {x}w' for x in ws)
         wb = ', '.join(f'/img/r/{name}-{x}.webp {x}w' for x in ws)
         at = 'fetchpriority="high" decoding="async"' if lcp else ('decoding="async"' if eager else 'loading="lazy" decoding="async"')
-        if name not in self.fotos: self.fotos.append(name)
+        if declara and name not in self.fotos: self.fotos.append(name)
         c = f' class="{cls}"' if cls else ''
         return (f'<picture{c}><source type="image/avif" srcset="{av}" sizes="{sizes}">'
                 f'<source type="image/webp" srcset="{wb}" sizes="{sizes}">'
@@ -216,19 +223,19 @@ el.classList.add("rv");el.style.setProperty("--d",[...el.parentNode.children].in
 
 # Entrada de la portada con la cámara (solo «/», «/es/» y «/en/»). La web anterior la tenía desde el 2-dic (PR #16 y #17).
 # La cámara (ilustración, img/camera.webp) gira con la foto desenfocada en la pantalla, enfoca (cuadro blanco → verde),
-# salta el flash y la foto de la pantalla vuela a su sitio: la foto oscura del díptico, la misma imagen que ya ha cargado.
+# salta el flash y la foto de la pantalla vuela a su sitio: la primera foto del hero, la misma imagen que ya ha cargado.
 # La portada se pinta normal debajo (el LCP es la foto real) y la capa se monta después, encima, con JS.
 # No corre con movimiento reducido, para los bots, si se viene de otra página del sitio (document.referrer), al recargar
 # o volver atrás, con #ancla o con la página bajada. Dura 2,4 s y se salta con un toque, un clic, la rueda o una tecla.
 # Sin sonido y sin guardar nada. La cámara se dibuja en un <canvas>, que no cuenta para el LCP.
-INTRO_JS = '''(()=>{const d=document,H=d.documentElement,o=d.querySelector(".diptico .o"),im=o&&o.querySelector("img"),n=performance.getEntriesByType("navigation")[0];
+INTRO_JS = '''(()=>{const d=document,H=d.documentElement,o=d.querySelector(".hero-fotos .on"),im=o&&o.querySelector("img"),n=performance.getEntriesByType("navigation")[0];
 if(!im||matchMedia("(prefers-reduced-motion:reduce)").matches||/bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent)||location.hash.length>1||scrollY>10||(n&&n.type!=="navigate"))return;
 try{if(d.referrer&&new URL(d.referrer).host===location.host)return}catch(e){}
 const cam=new Image();cam.src="/img/camera.webp";
 const SX=313,SY=366,LW=426,LH=284,FL=1.3,DUR=.95,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),lp=(a,b,t)=>a+(b-a)*t;
 let el,raf=0,t0=0,done=false;const EV=["pointerdown","keydown","wheel","touchstart","resize"];
 function fin(){if(done)return;done=true;cancelAnimationFrame(raf);EV.forEach(v=>removeEventListener(v,fin));if(!el)return;
-el.style.transition="opacity .3s";el.style.opacity=0;o.style.opacity="";H.classList.remove("intro-on");setTimeout(()=>el.remove(),350)}
+el.style.transition="opacity .3s";el.style.opacity=0;o.style.opacity="";H.classList.remove("intro-on");setTimeout(()=>{el.remove();o.style.transition=""},350)}
 EV.forEach(v=>addEventListener(v,fin,{passive:true}));
 Promise.race([Promise.all([cam.decode(),im.decode()]),new Promise((_,k)=>setTimeout(k,1500))]).then(()=>{if(done)return;
 const src=im.currentSrc||im.src;el=d.createElement("div");el.className="camintro";el.setAttribute("aria-hidden","true");
@@ -248,7 +255,16 @@ c.style.opacity=op;c.style.transform=`translate(${X}px,${Y}px) rotate(${a}deg) s
 if(t>=.6&&t<FL){const z=S.w*.32,lk=t>=1.1,p=lk?1+.12*Math.max(0,1-(t-1.1)/.12):1;af.style.cssText=`opacity:1;width:${z}px;height:${z}px;border-color:${lk?"#5BEA6E":"#fff"};transform:translate(${S.x+S.w/2-z/2}px,${S.y+S.h*.36-z/2}px) scale(${p})`}else af.style.opacity=0;
 const k=t-FL;fl.style.opacity=k>0&&k<.5?(k<.05?k/.05:1-(k-.05)/.45)*.95:0;
 if(t<FL+DUR)raf=requestAnimationFrame(tick);else{o.style.opacity="";fin()}}
-o.style.opacity=0;t0=performance.now();raf=requestAnimationFrame(tick)}).catch(fin)})();'''
+o.style.transition="none";o.style.opacity=0;t0=performance.now();raf=requestAnimationFrame(tick)}).catch(fin)})();'''
+
+# Portada: cabecera transparente sobre el hero (opaca al bajar) y pase de fotos del hero como en la web publicada
+# (fundido de 1,6 s cada 6 s). Las fotos 2.ª a 6.ª están en <template id="hero-mas"> y se montan 3 s después de «load»,
+# para no competir con el LCP. Con movimiento reducido se queda la primera foto. Se para con la pestaña oculta.
+HOME_JS = '''(()=>{const c=document.querySelector(".cab.sobre-foto");if(c){const f=()=>c.classList.toggle("solida",scrollY>24);f();addEventListener("scroll",f,{passive:true})}
+const b=document.querySelector(".hero-fotos"),t=document.getElementById("hero-mas");if(!b||!t||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const go=()=>setTimeout(()=>{b.append(t.content.cloneNode(true));const ps=b.querySelectorAll("picture");let i=0;
+setInterval(()=>{if(document.hidden||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
+document.readyState==="complete"?go():addEventListener("load",go)})();''' + INTRO_JS
 
 
 # ---------------------------------------------------------------- JSON-LD
@@ -315,7 +331,8 @@ def idiomas(L, alt_es, alt_eu, alt_en):
     return ''.join(out)
 
 
-def cabecera(L, alts):
+def cabecera(L, alts, portada=False):
+    """portada=True: cabecera de la web publicada, transparente sobre el hero (se vuelve opaca al bajar)."""
     C = P.COMUN[L]
     if L == 'en':
         trab = ''.join(f'<li><a href="{URL[k][0]}" hreflang="es">{E(P.TARJETA["en"][k][0])}</a></li>' for k in ORDEN)
@@ -327,7 +344,8 @@ def cabecera(L, alts):
         mas = ''.join(f'<li><a href="{u(k, L)}">{E(C[k])}</a></li>' for k in ('sobre', 'faq', 'contacto', 'guia'))
         home = u('inicio', L)
     idi = idiomas(L, *alts)
-    return f'''<header class="cab">
+    cls = 'cab sobre-foto' if portada else 'cab'
+    return f'''<header class="{cls}">
 <div class="wrap">
 <a class="logo" href="{home}" aria-label="{C['inicio_aria']}"><span class="ul"><img src="/img/r/logo-ul-68.webp" width="34" height="34" alt=""></span><span class="nom" aria-hidden="true">Undrlighted</span></a>
 <div class="herr">
@@ -368,7 +386,7 @@ def pie(L, extra=''):
 '''
 
 
-def head(L, path, title, desc, alternates, ld, og_img=None):
+def head(L, path, title, desc, alternates, ld, og_img=None, extra=''):
     og_img = og_img or 'retrato-77'  # imagen por defecto: la de la portada
     hl = ''.join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{p}">' for h, p in alternates)
     w, h = foto_dim(og_img)
@@ -391,7 +409,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None):
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/bodoni-moda-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>{extra}
 <script>document.documentElement.classList.add("js")</script>
 <style>{CSS}</style>
 {ld}
@@ -518,44 +536,79 @@ def escribe(path, html_):
 
 
 # ---------------------------------------------------------------- portadas
-S_O = '(min-width:900px) min(358px, 29vw, calc(66vh - 99px)), (min-width:600px) min(358px,50vw), calc(56vw - 22px)'
-S_L = '(min-width:900px) min(333px, 27vw, calc(61vh - 92px)), (min-width:600px) min(333px,47vw), calc(52vw - 21px)'
+# Hero de la web publicada (src/template.html de 58bbc4c): foto a la derecha, a sangre y fundida hacia el lado oscuro,
+# antetítulo + titular en dos tonos (el H1 entero, como en la web vieja), párrafo, línea pequeña y dos botones en píldora.
+# Es un pase de fotos: la primera es el LCP; las demás van en un <template> y el JS las monta después de «load».
+HERO = ['retrato-x06', 'deporte-210', 'retrato-x10', 'retrato-s06', 'parejas-153', 'eventos-396']
+S_HERO = '(min-width:900px) 58vw, 150vw'   # en móvil la foto llena el alto de la pantalla: sale más ancha que la pantalla
+
+# «Lanak»: rejilla asimétrica de 12 columnas (escritorio) y 2 (móvil). Por línea: columnas en escritorio, ancho en móvil
+# («e» entera o «m» media), segunda foto si va en díptico y si lleva el visor (marcas ámbar de enfoque).
+MOSAICO_HOME = {
+    'retrato': (7, 'e', ('retrato-77', 'retrato-71'), True),      # díptico: las dos fotos del díptico anterior siguen en la portada
+    'parejas': (4, 'm', None, False),
+    'familia': (4, 'm', None, False),
+    'deporte': (5, 'e', None, True),
+    'naturaleza': (7, 'e', ('naturaleza-282', 'naturaleza-288'), False),
+    'embarazo': (4, 'm', None, False),
+    'marcas': (4, 'm', None, False),
+    'eventos': (6, 'e', None, True),
+}
+
+
+def s_mos(n, mov, f=1.0):
+    """sizes de una tarjeta del mosaico de la portada: n columnas de 12 en escritorio; «e» o «m» en móvil; f = parte de la tarjeta."""
+    m = {'e': 'calc(100vw - 40px)', 'm': 'calc(50vw - 27px)'}[mov]
+    if f != 1: m = f'calc(({m[5:-1]}) * {f})'
+    return (f'(min-width:1440px) {round(1312 * n / 12 * f)}px, (min-width:900px) calc(({n / 12 * 100:.1f}vw - {round(128 * n / 12)}px) * {f}), {m}')
+
+
+def tile_home(pg, k, nombre, desc, href, extra=''):
+    n, mov, dip, visor = MOSAICO_HOME[k]
+    v = ' visor' if visor else ''
+    if dip:
+        fotos = (f'<div class="dip">{pg.pic(dip[0], s_mos(n, mov, .56), cls="o" + v)}'
+                 f'{pg.pic(dip[1], s_mos(n, mov, .52), cls="l")}</div>')
+    else:
+        fotos = pg.pic(PORTADA_LINEA[k], s_mos(n, mov), cls=v.strip())
+    return f'<li><a class="linea" href="{href}"{extra}>{fotos}<h3>{E(nombre)}</h3><p>{E(desc)}</p></a></li>'
+
+
+FLECHA = '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M1 13L13 1M5 1h8v8"/></svg>'
 
 
 def portada(L):
     path = {'es': '/es/', 'eu': '/', 'en': '/en/'}[L]
     title, h1, desc = SEO[path]
     I = P.INICIO[L]; pg = Pagina(L); C = P.COMUN[L]
+    assert ' '.join(I['hero_l']) == I['lema'], I['hero_l']
     if L == 'en':
-        tiles = ''.join(tile(pg, k, *P.TARJETA['en'][k], URL[k][0], ' hreflang="es"') for k in ORDEN)
+        tiles = ''.join(tile_home(pg, k, *P.TARJETA['en'][k], URL[k][0], ' hreflang="es"') for k in ORDEN)
     else:
         src = P.MOSAICO_ES if L == 'es' else P.TARJETA['eu']
-        tiles = ''.join(tile(pg, k, *src[k], u(k, L)) for k in ORDEN)
+        tiles = ''.join(tile_home(pg, k, *src[k], u(k, L)) for k in ORDEN)
     contacto_href = '/en/#contact' if L == 'en' else '#contacto'
     sobre_link = f'<p><a class="suelto" href="{u("sobre", L)}">{E(I["mas_sobre"])}</a></p>' if I['mas_sobre'] else ''
+    l1, l2 = I['hero_l']
+    mas = ''.join(pg.pic(n, S_HERO, eager=True, declara=False) for n in HERO[1:])
     body = f'''<main id="contenido">
-<section class="portada" aria-labelledby="h1">
-<div class="wrap">
-<div class="texto">
-<h1 id="h1">{E(h1)}</h1>
-<p class="lema">{E(I['lema'])}</p>
-</div>
-<div class="diptico">
-{pg.pic('retrato-77', S_O, cls='o', lcp=True)}
-{pg.pic('naturaleza-288', S_L, cls='l', eager=True)}
-</div>
-<div class="texto2">
-<p class="entrada">{E(I['entrada'])}</p>
-<div class="acciones"><a class="btn" href="#trabajos">{E(I['btn'])}</a><a class="suelto" href="{contacto_href}">{E(I['suelto'])}</a></div>
+<section class="hero" aria-labelledby="h1">
+<div class="hero-fotos">{pg.pic(HERO[0], S_HERO, cls='on', lcp=True)}</div>
+<template id="hero-mas">{mas}</template>
+<div class="wrap hero-copy">
+<h1 class="hero-t" id="h1"><span class="k">{E(h1)}</span> <span class="l">{E(l1)}</span> <span class="l">{E(l2)}</span></h1>
+<div class="hero-meta">
+<p>{E(I['entrada'])}<span class="hero-tag">{E(I['etiqueta'])}</span></p>
+<div class="hero-ctas"><a class="cta" href="{contacto_href}"><span>{E(I['suelto'])}</span>{FLECHA}</a><a class="cta ghost" href="#trabajos">{E(I['btn'])}</a></div>
 </div>
 </div>
 </section>
 
-<section class="bloque" id="trabajos" aria-labelledby="h-trabajos">
+<section class="bloque lanak" id="trabajos" aria-labelledby="h-trabajos">
 <div class="wrap">
 <h2 class="sec-t" id="h-trabajos">{E(I['trabajos_h'])}</h2>
 <p class="sec-p">{E(I['trabajos_p'])}</p>
-<ul class="lineas">
+<ul class="lineas asim">
 {tiles}
 </ul>
 </div>
@@ -593,7 +646,9 @@ def portada(L):
     nodes.append(webpage(path, L, title, desc, primary='retrato-77', migas_id=False))
     nodes += [img_ld(n, L) for n in pg.fotos]
     alts = [('eu', '/'), ('es', '/es/'), ('en', '/en/'), ('x-default', '/')]
-    html_ = head(L, path, title, desc, alts, ld_script(nodes), 'retrato-77') + cabecera(L, ('/es/', '/', '/en/')) + body + pie(L, f'\n<script>{INTRO_JS}</script>')
+    cursiva = '\n<link rel="preload" href="/fonts/bodoni-moda-400-italic.woff2" as="font" type="font/woff2" crossorigin>'
+    html_ = (head(L, path, title, desc, alts, ld_script(nodes), 'retrato-77', cursiva) + cabecera(L, ('/es/', '/', '/en/'), portada=True)
+             + body + pie(L, f'\n<script>{HOME_JS}</script>'))
     escribe(path, html_); REG[path] = (L, pg.fotos, alts)
 
 
@@ -926,9 +981,10 @@ def carpetas_punto():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--fotos', metavar='DIR', help='regenera img/r/ desde las exportaciones fNNN.jpg de DIR')
+    ap.add_argument('--solo', nargs='+', metavar='NOMBRE', help='con --fotos, solo estas fotos (las que salen de /img/ no necesitan DIR: --fotos -)')
     a = ap.parse_args()
     assert not list((ROOT / 'img').glob('**/bodas-*')), 'borra img/bodas-*'
-    if a.fotos: genera_fotos(a.fotos)
+    if a.fotos: genera_fotos(a.fotos, a.solo)
     for L in ('eu', 'es', 'en'): portada(L)
     for k in ORDEN:
         for L in ('es', 'eu'): linea(k, L)

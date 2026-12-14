@@ -87,9 +87,11 @@ MOSAICO_ES = {
 # ---------- Portadas ----------
 INICIO = {
     'es': {  # maqueta
-        'lema': 'La luz que nace de la oscuridad',
-        'entrada': 'Sesiones de fotos en toda Euskal Herria, con flash o con luz natural.',
-        'btn': 'Ver trabajos', 'suelto': 'Escríbeme',
+        # Portada: el hero de la web publicada (src/template.html de 58bbc4c, T.es: hero_k = H1 de 5-seo, hero_l1/l2, hero_p, hero_eyebrow, cta, cta2)
+        'lema': 'La luz que nace de la oscuridad', 'hero_l': ('La luz que nace', 'de la oscuridad'),
+        'entrada': 'Retratos con flash o con luz natural, en la calle, en estudio o en plena naturaleza. Preparo cada sesión al detalle: tú solo tienes que venir.',
+        'etiqueta': 'Sesiones de fotos de retrato, moda, pareja, familia y deporte',
+        'btn': 'Ver trabajos', 'suelto': 'Contacta conmigo',
         'trabajos_h': 'Trabajos',
         'trabajos_p': 'Ocho tipos de sesión con la misma mirada: de cerca, preparada y a menudo desde abajo.',
         'sobre_h': 'Sobre mí',
@@ -102,9 +104,10 @@ INICIO = {
         'lugar': 'Desde Eibar, a cualquier rincón de Euskal Herria.',
     },
     'eu': {  # T.js eu (publicado), 5-seo §2 y 6-textos
-        'lema': 'Iluntasunetik jaiotzen den argia',
-        'entrada': 'Erretratuak flasharekin edo argi naturalarekin, kalean, estudioan edo naturan.',
-        'btn': 'Lanak ikusi', 'suelto': 'Idatz iezadazu',
+        'lema': 'Iluntasunetik jaiotzen den argia', 'hero_l': ('Iluntasunetik', 'jaiotzen den argia'),
+        'entrada': 'Erretratuak flasharekin edo argi naturalarekin, kalean, estudioan edo naturan. Saio bakoitza xehetasunez prestatzen dut: zuk etorri besterik egin behar ez dezazun.',
+        'etiqueta': 'Erretratu, moda, bikote, familia eta kirol argazki saioak',
+        'btn': 'Lanak ikusi', 'suelto': 'Jarri nirekin harremanetan',
         'trabajos_h': 'Lanak',
         'trabajos_p': 'Aukeratu bat eta bere argazkietara eramango zaitut.',
         'sobre_h': 'Niri buruz',
@@ -117,8 +120,9 @@ INICIO = {
         'lugar': 'Eibartik, Euskal Herri osora.',
     },
     'en': {  # T.js en (publicado), recortado
-        'lema': 'The light born from the dark',
-        'entrada': 'Portraits with flash or natural light, on the street, in the studio or out in nature.',
+        'lema': 'The light born from the dark', 'hero_l': ('The light born', 'from the dark'),
+        'entrada': 'Portraits with flash or natural light, on the street, in the studio or out in nature. I plan every session in detail: all you have to do is show up.',
+        'etiqueta': 'Portrait, fashion, couples, family and sport',
         'btn': 'See my work', 'suelto': 'Get in touch',
         'trabajos_h': 'Types of work',
         'trabajos_p': "Pick one and I'll take you to its photos.",
@@ -245,6 +249,12 @@ ALT_EN = {
     'embarazo-09': 'Smiling couple with their hands on her belly, in front of the coast',
     '209': 'Legs of a runner leaning on a railing, with white and green trainers and a red sky',
     '358': 'Trail runner in a cap and fluorescent yellow T-shirt climbing a slope of dry leaves with poles, seen from below',
+    # Pase de fotos del hero de la portada (ronda de estilo 3; traducción UI)
+    'x06': 'Woman in an olive-green leather jacket crouching at night by a metal wall lit in orange, her hand on her cheek',
+    'x10': 'Ballet dancer seen from behind on pointe, in a lilac leotard and a white tutu, under an iron sculpture',
+    's06': 'Dancer kneeling with her arms raised under a beam of light, against a dark background',
+    '153': 'Close-up of a couple at night: he, in profile and wearing a leather jacket, smiles at her; she, in a maroon hat, looks at the camera',
+    '396': 'Cyclist in a helmet and yellow jersey jumping a mountain bike off an artificial grass ramp, with yellow barrier tape and a darkening sky',
 }
 
 # /en/legal/ (sin fila en 5-seo §3): title, H1 y meta
