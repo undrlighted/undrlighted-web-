@@ -1,132 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://undrlighted.es/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/en/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/erretratua/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/erretratua/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/book-retrato/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/book-retrato/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/erretratua/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/book-retrato/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/bikoteak/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/bikoteak/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/parejas/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/parejas/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/bikoteak/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/parejas/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/haurdunaldia/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/haurdunaldia/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/embarazo/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/embarazo/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/haurdunaldia/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/embarazo/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/familia/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/familia/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/familia/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/familia/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/familia/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/familia/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/kirola/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/kirola/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/deporte/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/deporte/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/kirola/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/deporte/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/natura/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/natura/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/naturaleza/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/naturaleza/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/natura/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/naturaleza/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/ekitaldiak/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/ekitaldiak/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/eventos/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/eventos/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/ekitaldiak/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/eventos/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/markak/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/markak/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/marcas/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/marcas/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/markak/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/marcas/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/argazki-saioa-gipuzkoa/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/argazki-saioa-gipuzkoa/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/"/>
-  </url>
-  <url>
-    <loc>https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/argazki-saioa-gipuzkoa/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/"/>
-  </url>
+<url><loc>https://undrlighted.es/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/"/>
+</url>
+<url><loc>https://undrlighted.es/argazki-saioa-gipuzkoa/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/argazki-saioa-gipuzkoa/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/argazki-saioa-gipuzkoa/"/>
+</url>
+<url><loc>https://undrlighted.es/bikoteak/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/bikoteak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/parejas/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/bikoteak/"/>
+</url>
+<url><loc>https://undrlighted.es/ekitaldiak/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/ekitaldiak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/eventos/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/ekitaldiak/"/>
+</url>
+<url><loc>https://undrlighted.es/en/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/"/>
+</url>
+<url><loc>https://undrlighted.es/erretratua/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/erretratua/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/book-retrato/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/erretratua/"/>
+</url>
+<url><loc>https://undrlighted.es/es/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/"/>
+</url>
+<url><loc>https://undrlighted.es/familia/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/familia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/familia/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/familia/"/>
+</url>
+<url><loc>https://undrlighted.es/galderak/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/galderak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/preguntas-frecuentes/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/galderak/"/>
+</url>
+<url><loc>https://undrlighted.es/harremanetan/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/harremanetan/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/contacto/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/harremanetan/"/>
+</url>
+<url><loc>https://undrlighted.es/haurdunaldia/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/haurdunaldia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/embarazo/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/haurdunaldia/"/>
+</url>
+<url><loc>https://undrlighted.es/kirola/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/kirola/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/deporte/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/kirola/"/>
+</url>
+<url><loc>https://undrlighted.es/lege-oharra/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/lege-oharra/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/aviso-legal/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/legal/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/lege-oharra/"/>
+</url>
+<url><loc>https://undrlighted.es/markak/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/markak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/marcas/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/markak/"/>
+</url>
+<url><loc>https://undrlighted.es/natura/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/natura/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/naturaleza/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/natura/"/>
+</url>
+<url><loc>https://undrlighted.es/nori-buruz/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/nori-buruz/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/sobre-mi/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/nori-buruz/"/>
+</url>
+<url><loc>https://undrlighted.es/pribatutasuna/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/pribatutasuna/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/privacidad/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/legal/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/pribatutasuna/"/>
+</url>
+<url><loc>https://undrlighted.es/en/legal/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/lege-oharra/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/aviso-legal/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/legal/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/lege-oharra/"/>
+</url>
+<url><loc>https://undrlighted.es/es/aviso-legal/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/lege-oharra/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/aviso-legal/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/legal/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/lege-oharra/"/>
+</url>
+<url><loc>https://undrlighted.es/es/book-retrato/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/erretratua/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/book-retrato/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/erretratua/"/>
+</url>
+<url><loc>https://undrlighted.es/es/contacto/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/harremanetan/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/contacto/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/harremanetan/"/>
+</url>
+<url><loc>https://undrlighted.es/es/deporte/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/kirola/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/deporte/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/kirola/"/>
+</url>
+<url><loc>https://undrlighted.es/es/embarazo/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/haurdunaldia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/embarazo/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/haurdunaldia/"/>
+</url>
+<url><loc>https://undrlighted.es/es/eventos/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/ekitaldiak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/eventos/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/ekitaldiak/"/>
+</url>
+<url><loc>https://undrlighted.es/es/familia/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/familia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/familia/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/familia/"/>
+</url>
+<url><loc>https://undrlighted.es/es/marcas/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/markak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/marcas/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/markak/"/>
+</url>
+<url><loc>https://undrlighted.es/es/naturaleza/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/natura/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/naturaleza/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/natura/"/>
+</url>
+<url><loc>https://undrlighted.es/es/parejas/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/bikoteak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/parejas/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/bikoteak/"/>
+</url>
+<url><loc>https://undrlighted.es/es/preguntas-frecuentes/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/galderak/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/preguntas-frecuentes/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/galderak/"/>
+</url>
+<url><loc>https://undrlighted.es/es/privacidad/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/pribatutasuna/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/privacidad/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://undrlighted.es/en/legal/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/pribatutasuna/"/>
+</url>
+<url><loc>https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/argazki-saioa-gipuzkoa/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/sesion-de-fotos-gipuzkoa/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/argazki-saioa-gipuzkoa/"/>
+</url>
+<url><loc>https://undrlighted.es/es/sobre-mi/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="eu" href="https://undrlighted.es/nori-buruz/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://undrlighted.es/es/sobre-mi/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://undrlighted.es/nori-buruz/"/>
+</url>
 </urlset>

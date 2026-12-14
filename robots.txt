@@ -4,3 +4,4 @@ Disallow: /src/
 Disallow: /tools/
 
 Sitemap: https://undrlighted.es/sitemap.xml
+Sitemap: https://undrlighted.es/sitemap-imagenes.xml
