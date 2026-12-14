@@ -2,3 +2,7 @@ __pycache__/
 node_modules/
 package.json
 package-lock.json
+
+# Material interno: no se publica (Pages sirve todo el repo)
+.claude/
+.agents/
