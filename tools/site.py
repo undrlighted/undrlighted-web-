@@ -137,6 +137,60 @@ def alt(name, L):
     return ALTS[k][0 if L == 'es' else 1]
 
 
+# ---------------------------------------------------------------- color de cada página (ronda de estilo 2)
+# El tono sale de la foto de portada de la página (la de su tarjeta en el mosaico): media circular del tono,
+# pesada por saturación y luz. Con él se tiñen el fondo oscuro y el claro. Cada combinación de texto se comprueba (WCAG AA).
+CLARO_TXT = {'t1': '#151B24', 't2': '#4A463F', 't3': '#5A554D', 'ambar': '#7E4F17'}  # texto en las secciones claras
+OSCURO_TXT = {'t1': '#F2EEE7', 't2': '#B9B3A9', 't3': '#9A948A', 'ambar': '#D9A05B'}
+MARCA = {'fo': '#151B24', 'fo2': '#1C2430', 'fc': '#F2EEE7', 'fc2': '#E6DFD3'}  # sin tono: los colores de la guía
+
+
+def _hex(h, s, l):
+    import colorsys
+    r, g, b = colorsys.hls_to_rgb(h / 360, l, s)
+    return '#%02X%02X%02X' % tuple(round(x * 255) for x in (r, g, b))
+
+
+def _lum(c):
+    v = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    v = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v]
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+
+
+def contraste(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + .05) / (lb + .05)
+
+
+def tono_foto(name):
+    import colorsys, math
+    from PIL import Image
+    with Image.open(IMG_R / f'{name}-360.webp') as im:
+        px = im.convert('RGB').resize((48, 60)).tobytes()
+    sx = sy = sw = 0
+    for i in range(0, len(px), 3):
+        h, s, v = colorsys.rgb_to_hsv(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255)
+        w = s * v * v; sx += math.cos(2 * math.pi * h) * w; sy += math.sin(2 * math.pi * h) * w; sw += w
+    if sw / (48 * 60) < .005: return None  # foto sin color (blanco y negro)
+    return round(math.degrees(math.atan2(sy, sx)) % 360)
+
+
+def paleta(name=None):
+    h = tono_foto(name) if name else None
+    p = dict(MARCA) if h is None else {'fo': _hex(h, .24, .105), 'fo2': _hex(h, .28, .155), 'fc': _hex(h, .36, .925), 'fc2': _hex(h, .40, .87)}
+    for fondo, txt in (('fo', OSCURO_TXT), ('fo2', OSCURO_TXT), ('fc', CLARO_TXT), ('fc2', CLARO_TXT)):
+        for k, c in txt.items():
+            r = contraste(p[fondo], c)
+            if r < 4.5: raise SystemExit(f'CONTRASTE: {name} {fondo} {p[fondo]} / {k} {c} = {r:.2f}')
+    # botón: texto noche sobre ámbar (oscuro) y crema sobre ámbar oscuro (claro)
+    assert contraste('#D9A05B', '#151B24') >= 4.5 and contraste(CLARO_TXT['ambar'], '#F2EEE7') >= 4.5
+    return p
+
+
+def css_paleta(p):
+    return ':root{' + ';'.join(f'--{k}:{v}' for k, v in p.items()) + '}'
+
+
 class Pagina:
     """Acumula las fotos de la página para el JSON-LD y el sitemap de imágenes."""
     def __init__(self, L):
@@ -216,12 +270,12 @@ el.classList.add("rv");el.style.setProperty("--d",[...el.parentNode.children].in
 
 # Entrada de la portada con la cámara (solo «/», «/es/» y «/en/»). La web anterior la tenía desde el 2-dic (PR #16 y #17).
 # La cámara (ilustración, img/camera.webp) gira con la foto desenfocada en la pantalla, enfoca (cuadro blanco → verde),
-# salta el flash y la foto de la pantalla vuela a su sitio: la foto oscura del díptico, la misma imagen que ya ha cargado.
+# salta el flash y la foto de la pantalla vuela a su sitio: la foto a sangre de la portada, la misma imagen que ya ha cargado.
 # La portada se pinta normal debajo (el LCP es la foto real) y la capa se monta después, encima, con JS.
 # No corre con movimiento reducido, para los bots, si se viene de otra página del sitio (document.referrer), al recargar
 # o volver atrás, con #ancla o con la página bajada. Dura 2,4 s y se salta con un toque, un clic, la rueda o una tecla.
 # Sin sonido y sin guardar nada. La cámara se dibuja en un <canvas>, que no cuenta para el LCP.
-INTRO_JS = '''(()=>{const d=document,H=d.documentElement,o=d.querySelector(".diptico .o"),im=o&&o.querySelector("img"),n=performance.getEntriesByType("navigation")[0];
+INTRO_JS = '''(()=>{const d=document,H=d.documentElement,o=d.querySelector(".portada .o"),im=o&&o.querySelector("img"),n=performance.getEntriesByType("navigation")[0];
 if(!im||matchMedia("(prefers-reduced-motion:reduce)").matches||/bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent)||location.hash.length>1||scrollY>10||(n&&n.type!=="navigate"))return;
 try{if(d.referrer&&new URL(d.referrer).host===location.host)return}catch(e){}
 const cam=new Image();cam.src="/img/camera.webp";
@@ -234,6 +288,7 @@ Promise.race([Promise.all([cam.decode(),im.decode()]),new Promise((_,k)=>setTime
 const src=im.currentSrc||im.src;el=d.createElement("div");el.className="camintro";el.setAttribute("aria-hidden","true");
 el.innerHTML=`<div class="icam"><canvas width="1000" height="700"></canvas><div class="ilive"><img alt="" src="${src}"></div></div><div class="ifoto"><img alt="" src="${src}"></div><div class="iaf"></div><div class="iflash"></div>`;
 const c=el.querySelector(".icam"),cv=c.querySelector("canvas"),lv=c.querySelector(".ilive img"),ft=el.querySelector(".ifoto"),af=el.querySelector(".iaf"),fl=el.querySelector(".iflash");
+const op=getComputedStyle(im).objectPosition;lv.style.objectPosition=op;ft.firstChild.style.objectPosition=op;
 cv.getContext("2d").drawImage(cam,0,0,1000,700);d.body.appendChild(el);H.classList.add("intro-on");
 function tick(now){if(done)return;const t=(now-t0)/1000,vw=innerWidth,vh=H.clientHeight,T=o.getBoundingClientRect(),cx=vw/2,cy=vh/2+20;
 const s0=Math.min(vh*.6/800,vw*.84/560),S={x:cx-LH*s0/2,y:cy-LW*s0/2,w:LH*s0,h:LW*s0},e=out(cl(t/.75,0,1));
@@ -368,7 +423,7 @@ def pie(L, extra=''):
 '''
 
 
-def head(L, path, title, desc, alternates, ld, og_img=None):
+def head(L, path, title, desc, alternates, ld, og_img=None, pal=None):
     og_img = og_img or 'retrato-77'  # imagen por defecto: la de la portada
     hl = ''.join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{p}">' for h, p in alternates)
     w, h = foto_dim(og_img)
@@ -393,7 +448,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None):
 <link rel="preload" href="/fonts/bodoni-moda-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<style>{CSS}</style>
+<style>{CSS}{css_paleta(pal or MARCA)}</style>
 {ld}
 </head>
 <body>
@@ -417,13 +472,20 @@ def lang_links(clave):
 
 
 S_TILE = '(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw'
-S_BIG = '(min-width:900px) min(calc(80vh - 123px), calc(60vw - 248px), 627px), (min-width:768px) 60vw, 90vw'
-S_SM = '(min-width:900px) min(calc(40vh - 61px), calc(30vw - 124px), 313px), (min-width:768px) 30vw, 44vw'
-S_HALF = '(min-width:900px) min(calc(60vh - 92px), calc(45vw - 186px), 470px), (min-width:768px) 45vw, 44vw'
 
 
-def tile(pg, k, nombre, desc, href, extra=''):
-    return (f'<li><a class="linea" href="{href}"{extra}>{pg.pic(PORTADA_LINEA[k], S_TILE)}'
+S_SOBRE = '(min-width:1440px) 760px, (min-width:900px) 52vw, 100vw'
+# Mosaico de las ocho líneas: dos grandes (1.ª y 6.ª en escritorio) y seis pequeñas; en móvil, la 1.ª a todo el ancho y la 8.ª, sola, a la derecha
+S_MOS = ['(min-width:1440px) 660px, (min-width:900px) 46vw, 100vw', '(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw',
+         '(min-width:1440px) 660px, (min-width:900px) 46vw, 47vw', '(min-width:1440px) 320px, (min-width:900px) 23vw, 62vw']
+
+
+def s_mos(i):
+    return S_MOS[0] if i == 0 else S_MOS[2] if i == 5 else S_MOS[3] if i == 7 else S_MOS[1]
+
+
+def tile(pg, k, nombre, desc, href, extra='', sizes=S_TILE):
+    return (f'<li><a class="linea" href="{href}"{extra}>{pg.pic(PORTADA_LINEA[k], sizes)}'
             f'<h3>{E(nombre)}</h3><p>{E(desc)}</p></a></li>')
 
 
@@ -511,15 +573,42 @@ SALIDA = {}  # ruta -> html
 NOWRAP = [('2–3 semanas', '<span class="nw">2–3</span> semanas'), ('2-3 aste', '<span class="nw">2-3</span> aste')]
 
 
+def alterna(cuerpo):
+    """Secciones claras (crema, texto noche) y oscuras, alternas. La portada empieza oscura (la foto a sangre);
+    el resto, clara (migas y cabecera). Un bloque «primera» sigue el tono de la cabecera que lo precede."""
+    a, b = cuerpo.split('<main id="contenido">', 1)
+    m, z = b.split('</main>', 1)
+    piezas = list(re.finditer(r'<(nav|div|section) class="([^"]*)"', m))
+    tonos, claro, prev = {}, None, None
+    for x in piezas:
+        tag, cls = x.group(1), x.group(2).split()
+        if tag == 'nav' and 'migas' in cls: tonos[x.start()] = 'migas'; continue
+        if tag == 'div' and 'cabeza' not in cls: continue
+        if claro is None: claro = 'portada' not in cls
+        elif not ('bloque' in cls and 'primera' in cls and prev == 'cabeza'): claro = not claro
+        tonos[x.start()] = claro; prev = 'cabeza' if tag == 'div' else 'sec'
+    sig = None
+    for k in sorted(tonos, reverse=True):  # las migas toman el tono de la pieza siguiente
+        if tonos[k] == 'migas': tonos[k] = sig
+        else: sig = tonos[k]
+    out, i = [], 0
+    for x in piezas:
+        if tonos.get(x.start()):
+            out.append(m[i:x.end() - 1] + ' claro"'); i = x.end()
+    out.append(m[i:])
+    return a + '<main id="contenido">' + ''.join(out) + '</main>' + z
+
+
 def escribe(path, html_):
     cab, cuerpo = html_.split('<body>', 1)
     for a, b in NOWRAP: cuerpo = cuerpo.replace(a, b)
+    cuerpo = alterna(cuerpo)
     SALIDA[path] = cab + '<body>' + cuerpo
 
 
 # ---------------------------------------------------------------- portadas
-S_O = '(min-width:900px) min(358px, 29vw, calc(66vh - 99px)), (min-width:600px) min(358px,50vw), calc(56vw - 22px)'
-S_L = '(min-width:900px) min(333px, 27vw, calc(61vh - 92px)), (min-width:600px) min(333px,47vw), calc(52vw - 21px)'
+S_O = '100vw'
+S_L = '(min-width:1440px) 390px, (min-width:900px) 27vw, 56vw'
 
 
 def portada(L):
@@ -527,27 +616,23 @@ def portada(L):
     title, h1, desc = SEO[path]
     I = P.INICIO[L]; pg = Pagina(L); C = P.COMUN[L]
     if L == 'en':
-        tiles = ''.join(tile(pg, k, *P.TARJETA['en'][k], URL[k][0], ' hreflang="es"') for k in ORDEN)
+        tiles = ''.join(tile(pg, k, *P.TARJETA['en'][k], URL[k][0], ' hreflang="es"', s_mos(i)) for i, k in enumerate(ORDEN))
     else:
         src = P.MOSAICO_ES if L == 'es' else P.TARJETA['eu']
-        tiles = ''.join(tile(pg, k, *src[k], u(k, L)) for k in ORDEN)
+        tiles = ''.join(tile(pg, k, *src[k], u(k, L), sizes=s_mos(i)) for i, k in enumerate(ORDEN))
     contacto_href = '/en/#contact' if L == 'en' else '#contacto'
     sobre_link = f'<p><a class="suelto" href="{u("sobre", L)}">{E(I["mas_sobre"])}</a></p>' if I['mas_sobre'] else ''
     body = f'''<main id="contenido">
 <section class="portada" aria-labelledby="h1">
+<div class="hero">{pg.pic('retrato-77', S_O, cls='o', lcp=True)}</div>
 <div class="wrap">
 <div class="texto">
 <h1 id="h1">{E(h1)}</h1>
 <p class="lema">{E(I['lema'])}</p>
-</div>
-<div class="diptico">
-{pg.pic('retrato-77', S_O, cls='o', lcp=True)}
-{pg.pic('naturaleza-288', S_L, cls='l', eager=True)}
-</div>
-<div class="texto2">
 <p class="entrada">{E(I['entrada'])}</p>
 <div class="acciones"><a class="btn" href="#trabajos">{E(I['btn'])}</a><a class="suelto" href="{contacto_href}">{E(I['suelto'])}</a></div>
 </div>
+{pg.pic('naturaleza-288', S_L, cls='l', eager=True)}
 </div>
 </section>
 
@@ -563,7 +648,7 @@ def portada(L):
 
 <section class="bloque sobre" aria-labelledby="h-sobre">
 <div class="wrap">
-{pg.pic('sobre-mi', '(min-width:1440px) 400px, (min-width:900px) min(400px, calc(41.6vw - 69px)), min(90vw,400px)')}
+{pg.pic('sobre-mi', S_SOBRE)}
 <div>
 <h2 class="sec-t" id="h-sobre">{E(I['sobre_h'])}</h2>
 <p class="sec-p">{E(I['sobre_p'])}</p>
@@ -613,14 +698,27 @@ SERIES = {  # bloques de fotos por serie: ('t', g, s1, s2) trío (inv si va al f
 }
 
 
-def bloque_fotos(pg, b, primero):
+# Tamaños de las fotos de serie: composición a sangre (24 columnas en escritorio, 12 en móvil)
+S_G = '(min-width:900px) 46vw, 100vw'          # grande del trío
+S_S1 = '(min-width:900px) 25vw, 58vw'          # pequeñas del trío
+S_S2 = '(min-width:900px) 25vw, 50vw'
+S_A = '(min-width:900px) 46vw, 75vw'           # pareja: la grande
+S_B = '(min-width:900px) 34vw, 50vw'           # pareja: la que se monta
+
+
+def bloque_fotos(pg, b, primero, ficha='', vis=False):
+    """Un bloque de fotos de la serie. «ficha» (número, título y texto de la serie) va dentro del primer bloque,
+    para montarse en la composición. «vis»: la foto de cabecera de la página lleva las marcas de visor."""
     kind = b[0]
+    v = ' vis' if vis else ''
     if kind == 'd':
-        return f'<div class="fotos dos">{pg.pic(b[1], S_HALF, lcp=primero)}{pg.pic(b[2], S_HALF)}</div>'
+        return (f'<div class="fotos d{" con" if ficha else ""}">{ficha}{pg.pic(b[1], S_A, cls="a" + v, lcp=primero)}'
+                f'{pg.pic(b[2], S_B, cls="b")}</div>')
     g, s1, s2 = b[1:]
     if kind == 't':
-        return f'<div class="fotos">{pg.pic(g, S_BIG, cls="g", lcp=primero)}{pg.pic(s1, S_SM)}{pg.pic(s2, S_SM)}</div>'
-    return f'<div class="fotos inv">{pg.pic(s1, S_SM, lcp=primero)}{pg.pic(s2, S_SM)}{pg.pic(g, S_BIG, cls="g")}</div>'
+        return (f'<div class="fotos t">{ficha}{pg.pic(g, S_G, cls="g" + v, lcp=primero)}{pg.pic(s1, S_S1, cls="s1")}'
+                f'{pg.pic(s2, S_S2, cls="s2")}</div>')
+    return f'<div class="fotos ti">{ficha}{pg.pic(s1, S_S1, cls="s1", lcp=primero)}{pg.pic(s2, S_S2, cls="s2")}{pg.pic(g, S_G, cls="g")}</div>'
 
 
 def linea(k, L):
@@ -633,13 +731,12 @@ def linea(k, L):
     out = [f'<main id="contenido">\n{mig}\n<div class="cabeza wrap">\n<h1>{E(h1)}</h1>\n<div class="intro">\n<p>{md(T["intro"])}</p>\n<p class="geo">{E(T["geo"])}</p>\n</div>\n</div>\n']
     primero = True
     for i, (s, bloques) in enumerate(zip(T['series'], SERIES[k])):
-        cols = ''.join(bloque_fotos(pg, b, primero and j == 0) for j, b in enumerate(bloques)); primero = False
-        ancha = ' ancha' if all(b[0] == 'd' for b in bloques) else ''
+        ficha = (f'<header class="ficha"><span class="num" aria-hidden="true">{i + 1:02d}</span><h2 class="sec-t" id="h-s{i + 1}">{E(s["t"])}</h2>'
+                 f'<p class="txt">{E(s["p"])}</p><p class="mono anio">{C["anio"]}</p></header>')
+        cols = ''.join(bloque_fotos(pg, b, primero and j == 0, ficha if j == 0 else '', vis=i == 0 and j == 0) for j, b in enumerate(bloques))
+        primero = False
         out.append(f'''<section class="serie{' primera' if i == 0 else ''}" aria-labelledby="h-s{i + 1}">
-<div class="wrap">
-<header><span class="num" aria-hidden="true">{i + 1:02d}</span><h2 class="sec-t" id="h-s{i + 1}">{E(s['t'])}</h2><p>{E(s['p'])}</p><p class="mono anio">{C['anio']}</p></header>
-<div class="fotos-col{ancha}">{cols}</div>
-</div>
+<div class="fotos-col">{cols}</div>
 </section>
 ''')
     if T.get('opinion'): out.append(opinion(L, T['opinion']['q'], T['opinion']['c']))
@@ -690,7 +787,7 @@ def linea(k, L):
            'provider': {'@id': NEG}, 'areaServed': [AREA[1], AREA[2], AREA[5], AREA[6]], 'image': {'@id': f'{BASE}{foto_url(first)}#{L}'}}
     nodes += [srv, mig_ld, faq_ld(path, L, T['faq'])] + [img_ld(n, L) for n in pg.fotos]
     alts = alternates_de(k)
-    html_ = head(L, path, title, desc, alts, ld_script(nodes), first) + cabecera(L, lang_links(k)) + ''.join(out) + pie(L)
+    html_ = head(L, path, title, desc, alts, ld_script(nodes), first, paleta(PORTADA_LINEA[k])) + cabecera(L, lang_links(k)) + ''.join(out) + pie(L)
     escribe(path, html_); REG[path] = (L, pg.fotos, alts)
 
 
@@ -709,7 +806,7 @@ def pagina_simple(clave, L, contenido, tipo='WebPage', extra_ld=(), pg=None, pri
 
 def mosaico(pg, L, h):
     src = P.MOSAICO_ES if L == 'es' else P.TARJETA['eu']
-    tiles = ''.join(tile(pg, k, *src[k], u(k, L)) for k in ORDEN)
+    tiles = ''.join(tile(pg, k, *src[k], u(k, L), sizes=s_mos(i)) for i, k in enumerate(ORDEN))
     return f'''<section class="bloque" aria-labelledby="h-lineas">
 <div class="wrap">
 <h2 class="sec-t" id="h-lineas">{E(h)}</h2>
@@ -766,7 +863,7 @@ def sobre_mi(L):
         ps = ''.join(f'<p>{E(p)}</p>' for p in S['p'])
         return f'''<section class="bloque sobre sobre-pagina" aria-labelledby="h1">
 <div class="wrap">
-{pg.pic('sobre-mi', '(min-width:1440px) 400px, (min-width:900px) min(400px, calc(41.6vw - 69px)), min(90vw,400px)', lcp=True)}
+{pg.pic('sobre-mi', S_SOBRE, lcp=True)}
 <div>
 <h1 class="sec-t" id="h1">{E(h1)}</h1>
 <div class="prosa">{ps}</div>
