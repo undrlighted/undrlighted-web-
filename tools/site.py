@@ -209,7 +209,46 @@ p.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
 const f=document.getElementById("clForm");if(f){const i=document.getElementById("clCode"),a=document.getElementById("clAviso"),ok=()=>{a.textContent="";i.removeAttribute("aria-invalid")};
 f.addEventListener("submit",e=>{e.preventDefault();const v=i.value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLowerCase().replace(/\\s+/g,"").replace(/[^a-z0-9-]/g,"");
 if(!v){a.textContent="";i.setAttribute("aria-invalid","true");i.focus();setTimeout(()=>{a.textContent=a.dataset.msg},50);return}ok();window.open("https://undrlighted.pixieset.com/"+v+"/","_blank","noopener")});
-i.addEventListener("input",()=>{if(a.textContent)ok()})}})();'''
+i.addEventListener("input",()=>{if(a.textContent)ok()})}
+if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".bloque>.wrap>.sec-t,.bloque>.wrap>.sec-p,.lineas>li,.hermanas>li,.pasos>li,.sobre .wrap>*,.opinion blockquote,.serie:not(.primera) .fotos-col>*,.prosa-wrap>*,.faq-wrap>*,.contacto .wrap>*,.guia-foto").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;
+el.classList.add("rv");el.style.setProperty("--d",[...el.parentNode.children].indexOf(el)%4*80+"ms");o.observe(el)})}})();'''
+
+# Entrada de la portada con la cámara (solo «/», «/es/» y «/en/»). La web anterior la tenía desde el 2-dic (PR #16 y #17).
+# La cámara (ilustración, img/camera.webp) gira con la foto desenfocada en la pantalla, enfoca (cuadro blanco → verde),
+# salta el flash y la foto de la pantalla vuela a su sitio: la foto oscura del díptico, la misma imagen que ya ha cargado.
+# La portada se pinta normal debajo (el LCP es la foto real) y la capa se monta después, encima, con JS.
+# No corre con movimiento reducido, para los bots, si se viene de otra página del sitio (document.referrer), al recargar
+# o volver atrás, con #ancla o con la página bajada. Dura 2,4 s y se salta con un toque, un clic, la rueda o una tecla.
+# Sin sonido y sin guardar nada. La cámara se dibuja en un <canvas>, que no cuenta para el LCP.
+INTRO_JS = '''(()=>{const d=document,H=d.documentElement,o=d.querySelector(".diptico .o"),im=o&&o.querySelector("img"),n=performance.getEntriesByType("navigation")[0];
+if(!im||matchMedia("(prefers-reduced-motion:reduce)").matches||/bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent)||location.hash.length>1||scrollY>10||(n&&n.type!=="navigate"))return;
+try{if(d.referrer&&new URL(d.referrer).host===location.host)return}catch(e){}
+const cam=new Image();cam.src="/img/camera.webp";
+const SX=313,SY=366,LW=426,LH=284,FL=1.3,DUR=.95,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),lp=(a,b,t)=>a+(b-a)*t;
+let el,raf=0,t0=0,done=false;const EV=["pointerdown","keydown","wheel","touchstart","resize"];
+function fin(){if(done)return;done=true;cancelAnimationFrame(raf);EV.forEach(v=>removeEventListener(v,fin));if(!el)return;
+el.style.transition="opacity .3s";el.style.opacity=0;o.style.opacity="";H.classList.remove("intro-on");setTimeout(()=>el.remove(),350)}
+EV.forEach(v=>addEventListener(v,fin,{passive:true}));
+Promise.race([Promise.all([cam.decode(),im.decode()]),new Promise((_,k)=>setTimeout(k,1500))]).then(()=>{if(done)return;
+const src=im.currentSrc||im.src;el=d.createElement("div");el.className="camintro";el.setAttribute("aria-hidden","true");
+el.innerHTML=`<div class="icam"><canvas width="1000" height="700"></canvas><div class="ilive"><img alt="" src="${src}"></div></div><div class="ifoto"><img alt="" src="${src}"></div><div class="iaf"></div><div class="iflash"></div>`;
+const c=el.querySelector(".icam"),cv=c.querySelector("canvas"),lv=c.querySelector(".ilive img"),ft=el.querySelector(".ifoto"),af=el.querySelector(".iaf"),fl=el.querySelector(".iflash");
+cv.getContext("2d").drawImage(cam,0,0,1000,700);d.body.appendChild(el);H.classList.add("intro-on");
+function tick(now){if(done)return;const t=(now-t0)/1000,vw=innerWidth,vh=H.clientHeight,T=o.getBoundingClientRect(),cx=vw/2,cy=vh/2+20;
+const s0=Math.min(vh*.6/800,vw*.84/560),S={x:cx-LH*s0/2,y:cy-LW*s0/2,w:LH*s0,h:LW*s0},e=out(cl(t/.75,0,1));
+let a=lp(10,-90,e),s=s0*lp(.8,1,e),op=e,X=cx,Y=cy;
+const r=Math.abs(a)*Math.PI/180,co=Math.abs(Math.cos(r)),si=Math.abs(Math.sin(r)),q=Math.max((LW*co+LH*si)/T.width,(LW*si+LH*co)/T.height),bl=1-cl((t-.7)/.4,0,1);
+lv.style.width=T.width*q+"px";lv.style.height=T.height*q+"px";lv.style.transform=`translate(-50%,-50%) rotate(${-a}deg)`;lv.style.filter=bl>.01?`blur(${bl*8/s}px)`:"none";
+el.style.backgroundColor=`rgba(21,27,36,${cl(t/.15,0,1)})`;
+if(t>=FL){const f=io(cl((t-FL)/DUR,0,1)),P={x:lp(S.x,T.left,f),y:lp(S.y,T.top,f),w:lp(S.w,T.width,f),h:lp(S.h,T.height,f)};
+ft.style.cssText=`opacity:1;transform:translate(${P.x}px,${P.y}px);width:${P.w}px;height:${P.h}px`;c.querySelector(".ilive").style.opacity=0;
+s=Math.max(P.h/LW,P.w/LH);X=P.x+P.w/2;Y=P.y+P.h/2;a=-90;op=1-cl(f/.4,0,1);el.style.backgroundColor=`rgba(21,27,36,${1-cl((f-.2)/.7,0,1)})`}
+c.style.opacity=op;c.style.transform=`translate(${X}px,${Y}px) rotate(${a}deg) scale(${s}) translate(${-SX}px,${-SY}px)`;
+if(t>=.6&&t<FL){const z=S.w*.32,lk=t>=1.1,p=lk?1+.12*Math.max(0,1-(t-1.1)/.12):1;af.style.cssText=`opacity:1;width:${z}px;height:${z}px;border-color:${lk?"#5BEA6E":"#fff"};transform:translate(${S.x+S.w/2-z/2}px,${S.y+S.h*.36-z/2}px) scale(${p})`}else af.style.opacity=0;
+const k=t-FL;fl.style.opacity=k>0&&k<.5?(k<.05?k/.05:1-(k-.05)/.45)*.95:0;
+if(t<FL+DUR)raf=requestAnimationFrame(tick);else{o.style.opacity="";fin()}}
+o.style.opacity=0;t0=performance.now();raf=requestAnimationFrame(tick)}).catch(fin)})();'''
 
 
 # ---------------------------------------------------------------- JSON-LD
@@ -307,7 +346,7 @@ def cabecera(L, alts):
 '''
 
 
-def pie(L):
+def pie(L, extra=''):
     C = P.COMUN[L]
     if L == 'en':
         links = [('/en/legal/', C['aviso']), ('/en/legal/#privacy', C['privacidad']), ('/en/legal/#cookies', C['cookies']),
@@ -323,7 +362,7 @@ def pie(L):
 <nav aria-label="{C['legal']}"><ul>{li}</ul></nav>
 </div>
 </footer>
-<script>{JS}</script>
+<script>{JS}</script>{extra}
 </body>
 </html>
 '''
@@ -353,6 +392,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None):
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/bodoni-moda-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <style>{CSS}</style>
 {ld}
 </head>
@@ -553,7 +593,7 @@ def portada(L):
     nodes.append(webpage(path, L, title, desc, primary='retrato-77', migas_id=False))
     nodes += [img_ld(n, L) for n in pg.fotos]
     alts = [('eu', '/'), ('es', '/es/'), ('en', '/en/'), ('x-default', '/')]
-    html_ = head(L, path, title, desc, alts, ld_script(nodes), 'retrato-77') + cabecera(L, ('/es/', '/', '/en/')) + body + pie(L)
+    html_ = head(L, path, title, desc, alts, ld_script(nodes), 'retrato-77') + cabecera(L, ('/es/', '/', '/en/')) + body + pie(L, f'\n<script>{INTRO_JS}</script>')
     escribe(path, html_); REG[path] = (L, pg.fotos, alts)
 
 
@@ -597,7 +637,7 @@ def linea(k, L):
         ancha = ' ancha' if all(b[0] == 'd' for b in bloques) else ''
         out.append(f'''<section class="serie{' primera' if i == 0 else ''}" aria-labelledby="h-s{i + 1}">
 <div class="wrap">
-<header><h2 class="sec-t" id="h-s{i + 1}">{E(s['t'])}</h2><p>{E(s['p'])}</p><p class="mono anio">{C['anio']}</p></header>
+<header><span class="num" aria-hidden="true">{i + 1:02d}</span><h2 class="sec-t" id="h-s{i + 1}">{E(s['t'])}</h2><p>{E(s['p'])}</p><p class="mono anio">{C['anio']}</p></header>
 <div class="fotos-col{ancha}">{cols}</div>
 </div>
 </section>
