@@ -33,7 +33,7 @@ LASTMOD = "2026-11-12"
 GSC_TOKEN = ""
 # Token de Cloudflare Web Analytics: solo el valor de "token" (32 caracteres hexadecimales).
 # Sin cookies y sin banner de consentimiento. Vacío = no se añade nada.
-CF_BEACON = "b2dbe46112e94b80b2de7ece2a2044a9"
+CF_BEACON = ""  # Estadística de Cloudflare quitada (decisión de Adur, 14-dic-2026): sin cookies ni seguimiento
 # Ficha del Perfil de Empresa de Google: enlace corto (https://g.page/…) o maps.app.goo.gl/…
 # Se añade a sameAs del JSON-LD para unir la web con la ficha del mapa.
 GBP_URL = ""
