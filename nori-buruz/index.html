@@ -34,11 +34,10 @@ color-scheme:dark;
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--fo,var(--noche));color:var(--crema);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--noche);color:var(--crema);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 picture{display:block}
-a{color:var(--crema);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--ambar)}
-a:hover{text-decoration-color:currentColor}
+a{color:var(--crema);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
@@ -49,7 +48,7 @@ p{margin:0;text-wrap:pretty}
 .skip{position:absolute;left:var(--m);top:-60px;z-index:60;display:flex;align-items:center;min-height:44px;background:var(--crema);color:var(--noche);padding:0 16px;text-decoration:none}
 .skip:focus{top:8px}
 .suelto{display:inline-flex;align-items:center;min-height:44px}
-.cab{position:sticky;top:0;z-index:50;background:var(--fo,var(--noche));border-bottom:1px solid var(--linea)}
+.cab{position:sticky;top:0;z-index:50;background:var(--noche);border-bottom:1px solid var(--linea)}
 .cab>.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .logo .ul{width:44px;height:44px;border-radius:50%;border:1px solid var(--crema);display:grid;place-items:center;flex:none}
@@ -63,7 +62,7 @@ p{margin:0;text-wrap:pretty}
 .menu-btn{min-height:44px;min-width:96px;padding:0 14px;margin-left:4px;background:none;color:var(--crema);border:1px solid var(--crema-3);font:500 15px var(--texto);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .menu-btn i{position:relative;width:16px;height:9px;border-block:1px solid currentColor;transition:transform .2s}
 .menu-btn[aria-expanded="true"] i{transform:scaleY(.2)}
-.panel{background:var(--fo,var(--noche));border-top:1px solid var(--linea);max-height:calc(100svh - 68px);overflow:auto}
+.panel{background:var(--noche);border-top:1px solid var(--linea);max-height:calc(100svh - 68px);overflow:auto}
 .panel[hidden]{display:none}
 .panel .wrap{display:grid;gap:28px;padding-block:28px 36px}
 .panel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 24px}
@@ -82,12 +81,61 @@ p{margin:0;text-wrap:pretty}
 .panel .idiomas-m{display:block}
 .logo .nom{font-size:17px}
 }
+.portada{padding-block:clamp(20px,3.5vw,56px) clamp(64px,9vw,128px)}
+.portada .wrap{display:grid;gap:20px}
+.portada .diptico{order:-1}
+.portada h1{font-size:clamp(1.9rem,1.2rem + 2.2vw,3.4rem);line-height:1.06;letter-spacing:-.01em;max-width:14ch}
+.lema{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1rem + .6vw,1.55rem);line-height:1.3;color:var(--crema-2);margin-top:10px}
+.entrada{max-width:36ch;color:var(--crema-2)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--crema);color:var(--noche);text-decoration:none;font-weight:500}
+.btn:hover{background:#fff}
+.diptico{position:relative;padding-bottom:14%}
+.diptico picture{overflow:hidden;background:var(--noche-2);aspect-ratio:2/3}
+.diptico img{width:100%;height:100%;object-fit:cover}
+.diptico .o{width:56%}
+.diptico .l{position:absolute;right:0;bottom:0;width:52%;outline:6px solid var(--noche)}
+.diptico .l img{animation:revela 1.8s cubic-bezier(.2,.6,.2,1) .25s both}
+@keyframes revela{from{filter:brightness(.06) contrast(1.4)}to{filter:none}}
+@media (prefers-reduced-motion:reduce){.diptico .l img{animation:none}}
+@media (min-width:600px){
+.diptico{padding-bottom:15%}
+.diptico picture{aspect-ratio:4/5}
+.portada .wrap>*{width:100%;justify-self:stretch}
+.portada .diptico{max-width:640px}
+}
+@media (min-width:900px){
+.portada .wrap{grid-template-columns:5fr 7fr;gap:28px 56px}
+.portada .wrap>*{width:auto;justify-self:stretch}
+.portada .texto{grid-column:1;grid-row:1;align-self:end}
+.portada .texto2{grid-column:1;grid-row:2;align-self:start}
+.portada .diptico{grid-column:2;grid-row:1/3;width:min(100%,calc((100svh - 150px)/.85));justify-self:end;order:0}
+}
 .sec-t{font-size:clamp(2rem,1.4rem + 2.2vw,3.25rem);line-height:1.08}
 .sec-p{color:var(--crema-2);max-width:52ch;margin-top:12px}
-.bloque{padding-block:clamp(56px,8vw,112px)}
+.bloque{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--linea)}
 @media (min-width:960px){
 .portada h1,.cabeza h1,.sec-t,.opinion blockquote p{font-family:"Bodoni Moda Display",var(--display);font-optical-sizing:auto}
 }
+.lineas{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 14px}
+@media (min-width:900px){.lineas{grid-template-columns:repeat(4,1fr);gap:48px 24px}}
+.linea{display:block;text-decoration:none}
+.linea picture{aspect-ratio:4/5;overflow:hidden;background:var(--noche-2)}
+.linea img{width:100%;height:100%;object-fit:cover}
+.linea h3{font-size:clamp(1.3rem,1.1rem + .6vw,1.6rem);line-height:1.15;margin-top:12px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.2em;transition:text-decoration-color .2s}
+.linea:hover h3,.linea:focus-visible h3{text-decoration-color:currentColor}
+.linea p{color:var(--crema-2);font-size:15px;line-height:1.5;margin-top:4px}
+.sobre .wrap{display:grid;gap:28px;align-items:end}
+.sobre picture{max-width:400px;aspect-ratio:4/5;overflow:hidden;background:var(--noche-2)}
+.sobre picture img{width:100%;height:100%;object-fit:cover}
+.sobre p{max-width:46ch}
+.sobre p+p{margin-top:14px}
+.sobre .cierre{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.35;color:var(--crema)}
+@media (min-width:900px){.sobre .wrap{grid-template-columns:5fr 7fr;gap:64px}.sobre .wrap>div{padding-bottom:12px}}
+.opinion{background:var(--noche-2);padding-block:clamp(64px,10vw,144px)}
+.opinion blockquote{margin:0;text-align:center}
+.opinion blockquote p{max-width:22ch;margin-inline:auto;font-family:var(--display);font-size:clamp(1.7rem,1.1rem + 2.2vw,3.1rem);line-height:1.18;text-wrap:balance}
+.opinion cite{display:block;margin-top:22px;font-style:normal}
 .contacto{padding-block:clamp(72px,10vw,152px) clamp(56px,8vw,112px)}
 .contacto .wrap{display:grid;gap:28px}
 .contacto dl{margin:0;display:grid;gap:18px;align-content:start}
@@ -109,7 +157,34 @@ p{margin:0;text-wrap:pretty}
 .cabeza h1{font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem);line-height:1.06;letter-spacing:-.01em;max-width:21ch}
 .cabeza .intro{display:grid;gap:10px;max-width:50ch;color:var(--crema-2)}
 .cabeza .intro p:first-child{color:var(--crema);font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
-@media (min-width:900px){.cabeza{grid-template-columns:minmax(0,7fr) minmax(300px,5fr);gap:56px;align-items:end}}
+@media (min-width:900px){.cabeza{grid-template-columns:minmax(0,calc((100svh - 140px)*1.2)) minmax(300px,1fr);gap:56px;align-items:end}}
+.serie{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--linea)}
+.serie.primera{padding-top:clamp(24px,3vw,36px)}
+.serie .wrap{display:grid;gap:16px}
+.serie header{display:contents}
+.serie header h2{order:0}
+.serie header p{order:2;color:var(--crema-2);max-width:48ch}
+.serie .fotos-col{order:1}
+@media (min-width:900px){
+.serie .wrap{grid-template-columns:minmax(0,calc((100svh - 140px)*1.2)) minmax(300px,1fr);gap:24px 56px}
+.serie header{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:1;align-self:start;position:sticky;top:100px}
+.serie header p{max-width:30ch}
+.serie .fotos-col{grid-column:1;grid-row:1}
+}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fotos picture{aspect-ratio:4/5;overflow:hidden;background:var(--noche-2)}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos .g{grid-column:1/-1}
+@media (min-width:768px){
+.fotos{grid-template-columns:2fr 1fr;gap:16px}
+.fotos.inv{grid-template-columns:1fr 2fr}
+.fotos .g{grid-column:1;grid-row:1/3;height:100%;aspect-ratio:auto;position:relative}
+.fotos.inv .g{grid-column:2}
+.fotos .g img{position:absolute;inset:0}
+.fotos{max-width:calc((100svh - 140px)*1.2)}
+}
+.fotos.dos .g{grid-column:auto}
+@media (min-width:768px){.fotos.dos{grid-template-columns:1fr 1fr;max-width:calc((100svh - 140px)*1.6)}.fotos.dos .g{grid-column:auto;grid-row:auto;height:auto;aspect-ratio:4/5}}
 @media (max-width:899px){.cabeza .intro .geo{display:none}}
 .pasos{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:28px 18px;counter-reset:paso}
 @media (max-width:599px){.pasos h3{font-size:1.25rem}.pasos p{font-size:15px;line-height:1.5}}
@@ -131,6 +206,14 @@ p{margin:0;text-wrap:pretty}
 .hermanas{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px}
 @media (min-width:900px){.hermanas{max-width:none;grid-template-columns:repeat(4,1fr);gap:24px}}
 :lang(eu) .pasos li::before{content:counter(paso) " / 4"}
+.fotos-col{display:grid;gap:12px;align-content:start}
+@media (min-width:768px){
+.fotos-col{gap:16px;max-width:calc((100svh - 140px)*1.2)}
+.fotos-col.ancha{max-width:calc((100svh - 140px)*1.6)}
+.fotos-col .fotos,.fotos-col .fotos.dos{max-width:none}
+}
+.serie .anio{color:var(--crema-2)}
+@media (max-width:899px){.serie header .anio{order:3}}
 .prosa{max-width:62ch;display:grid;gap:14px;color:var(--crema-2)}
 .prosa a{color:var(--crema)}
 .prosa h2{margin-top:28px;font-size:clamp(1.6rem,1.3rem + 1.2vw,2.2rem);line-height:1.15;color:var(--crema)}
@@ -182,12 +265,21 @@ p{margin:0;text-wrap:pretty}
 .camintro .ifoto img{width:100%;height:100%;object-fit:cover}
 .camintro .iaf{position:absolute;left:0;top:0;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);opacity:0}
 .camintro .iflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 35%,rgba(255,255,255,.85) 70%);opacity:0;pointer-events:none}
+.diptico .o{position:relative}
+.diptico .o::after{content:"";position:absolute;inset:clamp(8px,2.2vw,14px);pointer-events:none;opacity:.9;--k:clamp(14px,3.5vw,22px);
+background:linear-gradient(var(--ambar),var(--ambar)) 0 0/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 0 0/1px var(--k),
+linear-gradient(var(--ambar),var(--ambar)) 100% 0/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 100% 0/1px var(--k),
+linear-gradient(var(--ambar),var(--ambar)) 0 100%/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 0 100%/1px var(--k),
+linear-gradient(var(--ambar),var(--ambar)) 100% 100%/var(--k) 1px,linear-gradient(var(--ambar),var(--ambar)) 100% 100%/1px var(--k);
+background-repeat:no-repeat}
+.serie .num{display:block;font-family:var(--display);font-style:italic;font-size:clamp(2.4rem,1.8rem + 2.4vw,4.2rem);line-height:.9;color:var(--ambar);font-variant-numeric:lining-nums}
+@media (max-width:899px){.serie header .num{order:-1;margin-bottom:-6px}}
 .linea img{transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.linea:hover img,.linea:focus-visible img{transform:scale(1.05)}}
 @media (prefers-reduced-motion:no-preference){
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.6,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.6,.2,1) var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-.fotos .vis img{animation:kb 12s cubic-bezier(.3,.1,.3,1) both}
+.serie.primera .fotos-col>.fotos:first-child>.g img,.serie.primera .fotos-col>.fotos.dos:first-child>picture:first-child img{animation:kb 12s cubic-bezier(.3,.1,.3,1) both}
 .panel:not([hidden]){animation:abre .3s cubic-bezier(.2,.6,.2,1)}
 .panel:not([hidden]) .wrap>*{animation:abre .45s cubic-bezier(.2,.6,.2,1) both}
 .panel:not([hidden]) .wrap>:nth-child(2){animation-delay:.06s}
@@ -195,145 +287,7 @@ p{margin:0;text-wrap:pretty}
 }
 @keyframes kb{from{transform:none}to{transform:scale(1.06)}}
 @keyframes abre{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@media print{.js .rv{opacity:1;transform:none}}
-:root{--bg:var(--fo);--card:var(--fo2);--ambar-h:#E8B878;--r:3px}
-main>section,main>.cabeza,main>.migas{background:var(--bg)}
-.claro{--bg:var(--fc);--card:var(--fc2);--crema:#151B24;--crema-2:#4A463F;--crema-3:#5A554D;--ambar:#7E4F17;--ambar-h:#653F12;--noche:#F2EEE7;--noche-2:var(--fc2);--linea:rgba(21,27,36,.18);color:var(--crema);color-scheme:light}
-.wrap.claro{border-image:conic-gradient(var(--bg) 0 0) fill 0//0 100vw}
-.cab{border-bottom-color:rgba(217,160,91,.35)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--ambar);color:var(--noche);text-decoration:none;font-weight:500;border-radius:999px}
-.btn:hover{background:var(--ambar-h)}
-.lema{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1rem + .6vw,1.55rem);line-height:1.3;color:var(--crema-2);margin-top:10px}
-.entrada{max-width:40ch;color:var(--crema-2);margin-top:18px}
-.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:22px}
-.portada{padding-bottom:clamp(64px,9vw,136px)}
-.hero .o{position:relative;height:min(125vw,calc(100svh - 160px));min-height:340px;background:var(--noche-2);overflow:hidden}
-.hero .o img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-.portada .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
-.portada .texto{grid-column:1/11;grid-row:1;position:relative;z-index:2;margin:-76px 0 0 calc(-1*var(--m));padding:24px 20px 0 var(--m);background:var(--bg)}
-.portada h1{font-size:clamp(2rem,1.2rem + 2.4vw,3.6rem);line-height:1.04;letter-spacing:-.01em;max-width:16ch}
-.portada .l{grid-column:6/13;grid-row:2;margin-top:36px;aspect-ratio:4/5;overflow:hidden;background:var(--noche-2);border-radius:var(--r)}
-.portada .l img{width:100%;height:100%;object-fit:cover;animation:revela 1.8s cubic-bezier(.2,.6,.2,1) .25s both}
-@keyframes revela{from{filter:brightness(.06) contrast(1.4)}to{filter:none}}
-@media (prefers-reduced-motion:reduce){.portada .l img{animation:none}}
-@media (min-width:900px){
-.hero .o{height:calc(100svh - 68px);min-height:560px;max-height:1200px}
-.portada .wrap{column-gap:24px}
-.portada .texto{grid-column:1/8;margin-top:calc(-1*clamp(150px,22svh,230px));padding:clamp(32px,3.5vw,56px) clamp(32px,3.5vw,56px) 0 var(--m)}
-.portada .l{grid-column:9/13;grid-row:1;position:relative;z-index:3;margin-top:calc(-1*clamp(240px,38svh,400px));outline:10px solid var(--bg);border-radius:0}
-}
-.hero .o::after,.fotos .vis::after{content:"";position:absolute;pointer-events:none;opacity:.95;--k:clamp(16px,3.4vw,40px);--a:var(--ambar);--g:2px;
-background:linear-gradient(var(--a),var(--a)) 0 0/var(--k) var(--g),linear-gradient(var(--a),var(--a)) 0 0/var(--g) var(--k),
-linear-gradient(var(--a),var(--a)) 100% 0/var(--k) var(--g),linear-gradient(var(--a),var(--a)) 100% 0/var(--g) var(--k),
-linear-gradient(var(--a),var(--a)) 0 100%/var(--k) var(--g),linear-gradient(var(--a),var(--a)) 0 100%/var(--g) var(--k),
-linear-gradient(var(--a),var(--a)) 100% 100%/var(--k) var(--g),linear-gradient(var(--a),var(--a)) 100% 100%/var(--g) var(--k);background-repeat:no-repeat}
-.hero .o::after{inset:clamp(14px,3vw,36px) var(--m) calc(76px + 16px) var(--m);--a:#D9A05B}
-@media (min-width:900px){.hero .o::after{bottom:calc(clamp(240px,38svh,400px) + 28px)}}
-.fotos .vis::after{inset:clamp(12px,2.2vw,28px);--k:clamp(14px,2.4vw,28px);--g:1.5px;--a:#D9A05B;opacity:.85}
-.lineas,.hermanas{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:44px 14px}
-.linea{display:block;text-decoration:none;position:relative}
-.linea picture{aspect-ratio:4/5;overflow:hidden;background:var(--noche-2);border-radius:var(--r)}
-.linea img{width:100%;height:100%;object-fit:cover}
-.linea h3{font-size:clamp(1.3rem,1.1rem + .6vw,1.7rem);line-height:1.15;margin-top:12px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.2em;transition:text-decoration-color .2s}
-.linea:hover h3,.linea:focus-visible h3{text-decoration-color:currentColor}
-.linea p{color:var(--crema-2);font-size:15px;line-height:1.5;margin-top:4px}
-.hermanas>li:nth-child(even){translate:0 32px}
-@media (max-width:899px){
-.lineas>li:first-child{grid-column:1/-1}
-.lineas>li:first-child picture{aspect-ratio:1/1}
-.lineas>li:last-child{grid-column:1/-1;justify-self:end;width:68%}
-.lineas>li:nth-child(odd):not(:first-child):not(:last-child){translate:0 32px}
-}
-.hermanas{max-width:none}
-@media (min-width:900px){
-.lineas{grid-template-columns:repeat(12,minmax(0,1fr));gap:72px 24px}
-.lineas>li:nth-child(1){grid-column:1/7;grid-row:1/3}
-.lineas>li:nth-child(2){grid-column:7/10;grid-row:1}
-.lineas>li:nth-child(3){grid-column:10/13;grid-row:1;translate:0 48px}
-.lineas>li:nth-child(4){grid-column:7/10;grid-row:2}
-.lineas>li:nth-child(5){grid-column:10/13;grid-row:2;translate:0 48px}
-.lineas>li:nth-child(6){grid-column:7/13;grid-row:3/5;translate:0 48px}
-.lineas>li:nth-child(7){grid-column:1/5;grid-row:3/5;align-self:start;margin-bottom:clamp(140px,16vw,220px)}
-.lineas>li:nth-child(8){grid-column:4/7;grid-row:3/5;align-self:end;z-index:1;outline:10px solid var(--bg)}
-.lineas>li:nth-child(1) .linea,.lineas>li:nth-child(6) .linea{height:100%}
-.lineas>li:nth-child(1) picture,.lineas>li:nth-child(6) picture{aspect-ratio:auto;height:100%;position:relative}
-.lineas>li:nth-child(1) img,.lineas>li:nth-child(6) img{position:absolute;inset:0}
-.hermanas{grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:56px}
-.hermanas>li:nth-child(even){translate:0 56px}
-.linea{display:grid;grid-template-rows:1fr auto auto;border-radius:var(--r);overflow:hidden}
-.linea>picture{grid-area:1/1/4/2;border-radius:0}
-.linea>picture::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(to top,rgba(8,10,14,.9),rgba(8,10,14,.78) 45%,rgba(8,10,14,0));pointer-events:none}
-.linea h3,.linea p{grid-column:1;z-index:1;padding-inline:clamp(16px,1.6vw,24px)}
-.linea h3{grid-row:2;color:#F2EEE7;margin-top:0}
-.linea p{grid-row:3;color:#DCD6CC;padding-bottom:clamp(14px,1.4vw,22px);max-width:40ch}
-}
-.sobre .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
-.sobre picture{grid-column:1/-1;grid-row:1;aspect-ratio:4/5;overflow:hidden;background:var(--noche-2);border-radius:var(--r)}
-.sobre picture img{width:100%;height:100%;object-fit:cover}
-.sobre .wrap>div{grid-column:1/12;grid-row:2;position:relative;margin-top:-64px;padding:24px 20px 0 0;background:var(--bg)}
-.sobre p{max-width:46ch}
-.sobre p+p{margin-top:14px}
-.sobre .cierre{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.35;color:var(--crema)}
-@media (min-width:600px){.sobre picture{grid-column:1/10}}
-@media (min-width:900px){
-.sobre .wrap{column-gap:24px}
-.sobre picture{grid-column:1/7;grid-row:1}
-.sobre .wrap>div{grid-column:6/12;grid-row:1;margin:0 0 clamp(40px,6vw,96px);padding:clamp(32px,3.5vw,56px);background:var(--card);border-radius:var(--r)}
-.sobre-pagina picture{align-self:start}
-.sobre-pagina .wrap>div{align-self:start;margin:clamp(48px,7vw,120px) 0 0}
-}
-.opinion{--bg:var(--fo2);padding-block:clamp(72px,11vw,160px)}
-.opinion.claro{--bg:var(--fc2)}
-.opinion blockquote{margin:0 0 0 clamp(0px,14vw,280px);padding-left:clamp(20px,2.4vw,36px);border-left:2px solid var(--ambar)}
-.opinion blockquote p{max-width:20ch;font-family:var(--display);font-size:clamp(1.8rem,1.1rem + 2.6vw,3.4rem);line-height:1.15;text-wrap:balance}
-.opinion cite{display:block;margin-top:22px;font-style:normal}
-.serie{padding-block:clamp(56px,8vw,128px)}
-.serie.primera{padding-top:clamp(20px,3vw,40px)}
-.fotos-col{display:grid;gap:clamp(48px,7vw,112px)}
-.fotos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.fotos picture{position:relative;overflow:hidden;background:var(--noche-2);aspect-ratio:4/5}
-.fotos img{width:100%;height:100%;object-fit:cover}
-.ficha{display:contents}
-.ficha>*{grid-column:1/-1;padding-inline:var(--m)}
-.ficha .num{grid-row:1;display:block;font-family:var(--display);font-style:italic;font-size:clamp(2.6rem,1.8rem + 2.6vw,4.6rem);line-height:.9;color:var(--ambar);font-variant-numeric:lining-nums}
-.ficha h2{grid-row:2;margin:4px 0 22px}
-.ficha .txt{grid-row:5;margin-top:24px;color:var(--crema-2);max-width:calc(48ch + 2*var(--m))}
-.ficha .anio{grid-row:6;margin-top:6px;color:var(--crema-2)}
-.fotos .g{grid-row:3;grid-column:1/-1}
-.fotos .s1{grid-row:4;grid-column:1/8;margin-top:14px}
-.fotos .s2{grid-row:4;grid-column:7/13;margin-top:calc(14px + 22vw);z-index:1;outline:6px solid var(--bg)}
-.fotos .a{grid-row:3;grid-column:1/10;margin-bottom:24vw}
-.fotos .b{grid-row:3;grid-column:7/13;align-self:end;z-index:1;outline:6px solid var(--bg)}
-.fotos.d:not(.con) .a{grid-column:4/13}
-.fotos.d:not(.con) .b{grid-column:1/7}
-@media (min-width:900px){
-.fotos{--h:clamp(460px,86svh,62vw);--u:calc(var(--h)/10);grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:repeat(10,minmax(var(--u),auto))}
-.fotos picture{aspect-ratio:auto;margin:0!important}
-.fotos img{position:absolute;inset:0}
-.ficha{display:flex;flex-direction:column;justify-content:end;gap:14px;padding:28px var(--m) 4px 36px}
-.ficha>*{padding-inline:0;margin:0!important;max-width:30ch}
-.ficha .num{margin-bottom:-4px!important}
-.fotos .s2,.fotos .s1,.fotos .b{outline-width:10px}
-.t .g{grid-column:1/12;grid-row:1/11}
-.t .s1{grid-column:11/17;grid-row:4/10;z-index:1;outline:10px solid var(--bg)}
-.t .s2{grid-column:18/25;grid-row:1/7}
-.t .ficha{grid-column:17/25;grid-row:7/11}
-.ti .g{grid-column:14/25;grid-row:1/11}
-.ti .s1{grid-column:9/15;grid-row:4/10;z-index:1;outline:10px solid var(--bg)}
-.ti .s2{grid-column:1/8;grid-row:1/7}
-.ti .ficha{grid-column:1/9;grid-row:7/11;padding:28px 36px 4px var(--m)}
-.d .a{grid-column:1/12;grid-row:1/11}
-.d .b{grid-column:11/18;grid-row:4/11;align-self:stretch}
-.d .ficha{grid-column:18/25;grid-row:1/11;justify-content:start;padding-top:0}
-.fotos.d:not(.con) .a{grid-column:14/25;grid-row:1/11}
-.fotos.d:not(.con) .b{grid-column:7/15;grid-row:2/10}
-.serie.primera .fotos-col>.fotos:first-child{--h:clamp(460px,calc(100svh - 120px),62vw)}
-}
-.pasos li{border-top:1px solid var(--ambar)}
-.pasos li::before{font-family:var(--display);font-style:italic;font-size:1.35rem;letter-spacing:0}
-@media (min-width:1100px){.pasos{padding-bottom:40px}.pasos li:nth-child(even){translate:0 40px}}
-.cl-row input{border-radius:var(--r)}
-.guia-foto{border-radius:var(--r)}:root{--fo:#151B24;--fo2:#1C2430;--fc:#F2EEE7;--fc2:#E6DFD3}</style>
+@media print{.js .rv{opacity:1;transform:none}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://undrlighted.es/#web","url":"https://undrlighted.es/","name":"Undrlighted","inLanguage":["eu","es","en"],"publisher":{"@id":"https://undrlighted.es/#negocio"}},{"@type":"Person","@id":"https://undrlighted.es/#adur","name":"Adur Juaristi","jobTitle":"Argazkilaria","url":"https://undrlighted.es/nori-buruz/","image":"https://undrlighted.es/img/about-01.jpg","worksFor":{"@id":"https://undrlighted.es/#negocio"},"homeLocation":{"@type":"City","name":"Eibar"},"knowsLanguage":["eu","es","en"],"knowsAbout":["Retrato","Book","Fotografía de moda","Fotografía editorial","Fotografía de pareja","Fotografía de familia","Fotografía deportiva","Fotografía de naturaleza","Fotografía de embarazo","Fotografía de marca","Fotografía de eventos"],"sameAs":["https://www.instagram.com/undrlighted/"]},{"@type":"ProfessionalService","@id":"https://undrlighted.es/#negocio","name":"Undrlighted","alternateName":"Undrlighted · Adur Juaristi","description":"Erretratua eta booka, moda eta editoriala, bikoteak, familia, kirola, natura, haurdunaldia, markak eta ekitaldiak. Eibartik Euskal Herri osora.","url":"https://undrlighted.es/","image":"https://undrlighted.es/img/retrato-moda-estudio-12.jpg","logo":"https://undrlighted.es/img/favicon-512.png","email":"undrlighted@gmail.com","founder":{"@id":"https://undrlighted.es/#adur"},"address":{"@type":"PostalAddress","addressLocality":"Eibar","addressRegion":"Gipuzkoa","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Eibar"},{"@type":"AdministrativeArea","name":"Gipuzkoa"},{"@type":"AdministrativeArea","name":"Bizkaia"},{"@type":"AdministrativeArea","name":"Araba"},{"@type":"AdministrativeArea","name":"Nafarroa"},{"@type":"AdministrativeArea","name":"Euskadi","alternateName":"País Vasco"},{"@type":"Place","name":"Euskal Herria"}],"knowsLanguage":["eu","es","en"],"sameAs":["https://www.instagram.com/undrlighted/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Argazki saioak","itemListElement":[{"@type":"Service","@id":"https://undrlighted.es/erretratua/#servicio","name":"Booka, erretratua eta moda","url":"https://undrlighted.es/erretratua/"},{"@type":"Service","@id":"https://undrlighted.es/bikoteak/#servicio","name":"Bikote argazki saioa","url":"https://undrlighted.es/bikoteak/"},{"@type":"Service","@id":"https://undrlighted.es/familia/#servicio","name":"Familia argazki saioa","url":"https://undrlighted.es/familia/"},{"@type":"Service","@id":"https://undrlighted.es/kirola/#servicio","name":"Kirol argazkilaritza","url":"https://undrlighted.es/kirola/"},{"@type":"Service","@id":"https://undrlighted.es/natura/#servicio","name":"Argazki saioa naturan","url":"https://undrlighted.es/natura/"},{"@type":"Service","@id":"https://undrlighted.es/haurdunaldia/#servicio","name":"Haurdunaldiko argazki saioa","url":"https://undrlighted.es/haurdunaldia/"},{"@type":"Service","@id":"https://undrlighted.es/markak/#servicio","name":"Argazkilaritza marketarako","url":"https://undrlighted.es/markak/"},{"@type":"Service","@id":"https://undrlighted.es/ekitaldiak/#servicio","name":"Ekitaldien argazkilaritza","url":"https://undrlighted.es/ekitaldiak/"}]}},{"@type":"AboutPage","@id":"https://undrlighted.es/nori-buruz/#pagina","url":"https://undrlighted.es/nori-buruz/","name":"Adur Juaristi, argazkilaria Eibarren · Undrlighted","description":"Adur Juaristi naiz, argazkilaria Eibarren. Nola lan egiten dudan, zein argirekin eta non: Euskal Herri osoan.","inLanguage":"eu","isPartOf":{"@id":"https://undrlighted.es/#web"},"about":{"@id":"https://undrlighted.es/#negocio"},"breadcrumb":{"@id":"https://undrlighted.es/nori-buruz/#migas"},"primaryImageOfPage":{"@id":"https://undrlighted.es/img/about-01.jpg#eu"}},{"@type":"BreadcrumbList","@id":"https://undrlighted.es/nori-buruz/#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Hasiera","item":"https://undrlighted.es/"},{"@type":"ListItem","position":2,"name":"Niri buruz","item":"https://undrlighted.es/nori-buruz/"}]},{"@type":"ImageObject","@id":"https://undrlighted.es/img/about-01.jpg#eu","contentUrl":"https://undrlighted.es/img/about-01.jpg","name":"Adur Juaristi betaurrekoekin eta eskua kokotsean, hondo beltzaren gainean","width":1400,"height":1050,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/retrato-71.jpg#eu","contentUrl":"https://undrlighted.es/img/r/retrato-71.jpg","name":"Emakumea alkandora gorriztarekin, besaulki horian eserita, hondo beltzaren gainean","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/parejas-133.jpg#eu","contentUrl":"https://undrlighted.es/img/r/parejas-133.jpg","name":"Bikote irribarretsua gauez kamerari begira, emakumea traje zuriarekin eta gizona larruzko jakarekin, argi gorri-laranjako burdin-sare baten aurrean","width":1200,"height":1500,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/familia-333.jpg#eu","contentUrl":"https://undrlighted.es/img/r/familia-333.jpg","name":"Haurra kaputxadun jertse grisarekin harkaitz handi baten gainean eserita, mendiak eta zeru hodeitsua atzean","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/deporte-14.jpg#eu","contentUrl":"https://undrlighted.es/img/deporte-14.jpg","name":"Korrikalaria behetik ikusita gora begira, ilunabarreko zeru gorrixka baten aurka","width":1080,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/naturaleza-282.jpg#eu","contentUrl":"https://undrlighted.es/img/r/naturaleza-282.jpg","name":"Emakumea jertse marroi ilunarekin belardi batean urre koloreko kontraargian, itsasargi lausotua atzean","width":1200,"height":1500,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/embarazo-09.jpg#eu","contentUrl":"https://undrlighted.es/img/embarazo-09.jpg","name":"Bikote irribarretsua eskuak emakumearen sabelaren gainean, kostaldearen aurrean","width":1013,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/marcas-01.jpg#eu","contentUrl":"https://undrlighted.es/img/marcas-01.jpg","name":"Korrikalari baten hankak baranda batean bermatuta, zapatila zuri-berdeak eta zeru gorria","width":1080,"height":1350,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"},{"@type":"ImageObject","@id":"https://undrlighted.es/img/r/eventos-358.jpg#eu","contentUrl":"https://undrlighted.es/img/r/eventos-358.jpg","name":"Mendi-korrikalaria txanoarekin eta kamiseta hori fluoreszentearekin, makilekin hosto lehorreko aldapa batean gora, behetik ikusita","width":1200,"height":1600,"creator":{"@id":"https://undrlighted.es/#adur"},"creditText":"Adur Juaristi · Undrlighted","copyrightNotice":"© Adur Juaristi","license":"https://undrlighted.es/lege-oharra/#irudiak"}]}</script>
 </head>
 <body>
@@ -355,10 +309,10 @@ linear-gradient(var(--a),var(--a)) 100% 100%/var(--k) var(--g),linear-gradient(v
 </nav>
 </header>
 <main id="contenido">
-<nav class="migas wrap claro" aria-label="Ogi-apurrak"><ol><li><a href="/">Hasiera</a></li><li aria-current="page">Niri buruz</li></ol></nav>
-<section class="bloque sobre sobre-pagina claro" aria-labelledby="h1">
+<nav class="migas wrap" aria-label="Ogi-apurrak"><ol><li><a href="/">Hasiera</a></li><li aria-current="page">Niri buruz</li></ol></nav>
+<section class="bloque sobre sobre-pagina" aria-labelledby="h1">
 <div class="wrap">
-<picture><source type="image/avif" srcset="/img/r/sobre-mi-360.avif 360w, /img/r/sobre-mi-480.avif 480w, /img/r/sobre-mi-640.avif 640w, /img/r/sobre-mi-800.avif 800w, /img/r/sobre-mi-840.avif 840w" sizes="(min-width:1440px) 760px, (min-width:900px) 52vw, 100vw"><source type="image/webp" srcset="/img/r/sobre-mi-360.webp 360w, /img/r/sobre-mi-480.webp 480w, /img/r/sobre-mi-640.webp 640w, /img/r/sobre-mi-800.webp 800w, /img/r/sobre-mi-840.webp 840w" sizes="(min-width:1440px) 760px, (min-width:900px) 52vw, 100vw"><img src="/img/about-01.jpg" width="840" height="1050" alt="Adur Juaristi betaurrekoekin eta eskua kokotsean, hondo beltzaren gainean" fetchpriority="high" decoding="async"></picture>
+<picture><source type="image/avif" srcset="/img/r/sobre-mi-360.avif 360w, /img/r/sobre-mi-480.avif 480w, /img/r/sobre-mi-640.avif 640w, /img/r/sobre-mi-800.avif 800w, /img/r/sobre-mi-840.avif 840w" sizes="(min-width:1440px) 400px, (min-width:900px) min(400px, calc(41.6vw - 69px)), min(90vw,400px)"><source type="image/webp" srcset="/img/r/sobre-mi-360.webp 360w, /img/r/sobre-mi-480.webp 480w, /img/r/sobre-mi-640.webp 640w, /img/r/sobre-mi-800.webp 800w, /img/r/sobre-mi-840.webp 840w" sizes="(min-width:1440px) 400px, (min-width:900px) min(400px, calc(41.6vw - 69px)), min(90vw,400px)"><img src="/img/about-01.jpg" width="840" height="1050" alt="Adur Juaristi betaurrekoekin eta eskua kokotsean, hondo beltzaren gainean" fetchpriority="high" decoding="async"></picture>
 <div>
 <h1 class="sec-t" id="h1">Adur Juaristi, argazkilaria Eibarren</h1>
 <div class="prosa"><p>Adur Juaristi naiz, Eibarko argazkilaria. Umetatik, atletismoa, mendi lasterketak eta nagusiagotan triatloia jorratu ditut. Kirola utzi nuenean, pandemian, ekitaldietara joaten hasi nintzen kamerarekin: kiroletik gertu jarraitzeko modua zen.</p><p>Hortik sortu zen Undrlighted. Gaur egun erretratua, booka eta moda, bikoteak, familia, kirola, natura, haurdunaldia, markak eta ekitaldiak egiten ditut, alokatutako estudioan, fondo eramangarriekin edo kanpoan, Euskal Herriko edozein txokotan.</p><p>Ingeniaritzatik nator: elektronika industriala UPV/EHUn eta energia berriztagarriak Galesko Wrexham Unibertsitatean. 15 urte daramatzat salmenta osteko zerbitzuan. Hortik dator nire lan egiteko modua: saio bakoitza ondo prestatu eta xehetasunak zaindu.</p><p>Online ikastaroekin, Olympusen aurrez aurreko ikastaroekin eta José García Photographyrekin flash-argiaren kudeaketari buruzko ikastaroekin formatu naiz.</p></div>
@@ -371,7 +325,7 @@ linear-gradient(var(--a),var(--a)) 100% 100%/var(--k) var(--g),linear-gradient(v
 <section class="bloque" aria-labelledby="h-lineas">
 <div class="wrap">
 <h2 class="sec-t" id="h-lineas">Lanak</h2>
-<ul class="lineas"><li><a class="linea" href="/erretratua/"><picture><source type="image/avif" srcset="/img/r/retrato-71-360.avif 360w, /img/r/retrato-71-480.avif 480w, /img/r/retrato-71-640.avif 640w, /img/r/retrato-71-800.avif 800w, /img/r/retrato-71-1200.avif 1200w" sizes="(min-width:1440px) 660px, (min-width:900px) 46vw, 100vw"><source type="image/webp" srcset="/img/r/retrato-71-360.webp 360w, /img/r/retrato-71-480.webp 480w, /img/r/retrato-71-640.webp 640w, /img/r/retrato-71-800.webp 800w, /img/r/retrato-71-1200.webp 1200w" sizes="(min-width:1440px) 660px, (min-width:900px) 46vw, 100vw"><img src="/img/r/retrato-71.jpg" width="1200" height="1600" alt="Emakumea alkandora gorriztarekin, besaulki horian eserita, hondo beltzaren gainean" loading="lazy" decoding="async"></picture><h3>Booka, erretratua eta moda</h3><p>Estudioan edo kalean, flasharekin edo argi naturalarekin.</p></a></li><li><a class="linea" href="/bikoteak/"><picture><source type="image/avif" srcset="/img/r/parejas-133-360.avif 360w, /img/r/parejas-133-480.avif 480w, /img/r/parejas-133-640.avif 640w, /img/r/parejas-133-800.avif 800w, /img/r/parejas-133-1200.avif 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><source type="image/webp" srcset="/img/r/parejas-133-360.webp 360w, /img/r/parejas-133-480.webp 480w, /img/r/parejas-133-640.webp 640w, /img/r/parejas-133-800.webp 800w, /img/r/parejas-133-1200.webp 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><img src="/img/r/parejas-133.jpg" width="1200" height="1500" alt="Bikote irribarretsua gauez kamerari begira, emakumea traje zuriarekin eta gizona larruzko jakarekin, argi gorri-laranjako burdin-sare baten aurrean" loading="lazy" decoding="async"></picture><h3>Bikoteak</h3><p>Gauez hirian edo kostaldeko lasaitasunean.</p></a></li><li><a class="linea" href="/familia/"><picture><source type="image/avif" srcset="/img/r/familia-333-360.avif 360w, /img/r/familia-333-480.avif 480w, /img/r/familia-333-640.avif 640w, /img/r/familia-333-800.avif 800w, /img/r/familia-333-1200.avif 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><source type="image/webp" srcset="/img/r/familia-333-360.webp 360w, /img/r/familia-333-480.webp 480w, /img/r/familia-333-640.webp 640w, /img/r/familia-333-800.webp 800w, /img/r/familia-333-1200.webp 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><img src="/img/r/familia-333.jpg" width="1200" height="1600" alt="Haurra kaputxadun jertse grisarekin harkaitz handi baten gainean eserita, mendiak eta zeru hodeitsua atzean" loading="lazy" decoding="async"></picture><h3>Familia</h3><p>Argi naturala, jolasa eta benetan gertatzen den zerbait.</p></a></li><li><a class="linea" href="/kirola/"><picture><source type="image/avif" srcset="/img/r/deporte-210-360.avif 360w, /img/r/deporte-210-480.avif 480w, /img/r/deporte-210-640.avif 640w, /img/r/deporte-210-800.avif 800w, /img/r/deporte-210-1200.avif 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><source type="image/webp" srcset="/img/r/deporte-210-360.webp 360w, /img/r/deporte-210-480.webp 480w, /img/r/deporte-210-640.webp 640w, /img/r/deporte-210-800.webp 800w, /img/r/deporte-210-1200.webp 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><img src="/img/deporte-14.jpg" width="1200" height="1500" alt="Korrikalaria behetik ikusita gora begira, ilunabarreko zeru gorrixka baten aurka" loading="lazy" decoding="async"></picture><h3>Kirola</h3><p>Runninga flasharekin, iragarki estiloan.</p></a></li><li><a class="linea" href="/natura/"><picture><source type="image/avif" srcset="/img/r/naturaleza-282-360.avif 360w, /img/r/naturaleza-282-480.avif 480w, /img/r/naturaleza-282-640.avif 640w, /img/r/naturaleza-282-800.avif 800w, /img/r/naturaleza-282-1200.avif 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><source type="image/webp" srcset="/img/r/naturaleza-282-360.webp 360w, /img/r/naturaleza-282-480.webp 480w, /img/r/naturaleza-282-640.webp 640w, /img/r/naturaleza-282-800.webp 800w, /img/r/naturaleza-282-1200.webp 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><img src="/img/r/naturaleza-282.jpg" width="1200" height="1500" alt="Emakumea jertse marroi ilunarekin belardi batean urre koloreko kontraargian, itsasargi lausotua atzean" loading="lazy" decoding="async"></picture><h3>Natura</h3><p>Basoa, mendia edo itsaslabarra, argi naturalarekin.</p></a></li><li><a class="linea" href="/haurdunaldia/"><picture><source type="image/avif" srcset="/img/r/embarazo-09-360.avif 360w, /img/r/embarazo-09-480.avif 480w, /img/r/embarazo-09-640.avif 640w, /img/r/embarazo-09-800.avif 800w, /img/r/embarazo-09-1013.avif 1013w" sizes="(min-width:1440px) 660px, (min-width:900px) 46vw, 47vw"><source type="image/webp" srcset="/img/r/embarazo-09-360.webp 360w, /img/r/embarazo-09-480.webp 480w, /img/r/embarazo-09-640.webp 640w, /img/r/embarazo-09-800.webp 800w, /img/r/embarazo-09-1013.webp 1013w" sizes="(min-width:1440px) 660px, (min-width:900px) 46vw, 47vw"><img src="/img/embarazo-09.jpg" width="1013" height="1350" alt="Bikote irribarretsua eskuak emakumearen sabelaren gainean, kostaldearen aurrean" loading="lazy" decoding="async"></picture><h3>Haurdunaldia</h3><p>Bakarrik, bikotean edo seme-alabekin.</p></a></li><li><a class="linea" href="/markak/"><picture><source type="image/avif" srcset="/img/r/marcas-209-360.avif 360w, /img/r/marcas-209-480.avif 480w, /img/r/marcas-209-640.avif 640w, /img/r/marcas-209-800.avif 800w, /img/r/marcas-209-1200.avif 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><source type="image/webp" srcset="/img/r/marcas-209-360.webp 360w, /img/r/marcas-209-480.webp 480w, /img/r/marcas-209-640.webp 640w, /img/r/marcas-209-800.webp 800w, /img/r/marcas-209-1200.webp 1200w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 47vw"><img src="/img/marcas-01.jpg" width="1200" height="1500" alt="Korrikalari baten hankak baranda batean bermatuta, zapatila zuri-berdeak eta zeru gorria" loading="lazy" decoding="async"></picture><h3>Markak</h3><p>Lookbooka, produktua modeloarekin eta sareetarako argazkiak.</p></a></li><li><a class="linea" href="/ekitaldiak/"><picture><source type="image/avif" srcset="/img/r/eventos-358-360.avif 360w, /img/r/eventos-358-480.avif 480w, /img/r/eventos-358-640.avif 640w, /img/r/eventos-358-800.avif 800w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 62vw"><source type="image/webp" srcset="/img/r/eventos-358-360.webp 360w, /img/r/eventos-358-480.webp 480w, /img/r/eventos-358-640.webp 640w, /img/r/eventos-358-800.webp 800w" sizes="(min-width:1440px) 320px, (min-width:900px) 23vw, 62vw"><img src="/img/r/eventos-358.jpg" width="800" height="1067" alt="Mendi-korrikalaria txanoarekin eta kamiseta hori fluoreszentearekin, makilekin hosto lehorreko aldapa batean gora, behetik ikusita" loading="lazy" decoding="async"></picture><h3>Ekitaldiak</h3><p>Lasterketak eta lehiaketak, argi gutxirekin ere.</p></a></li></ul>
+<ul class="lineas"><li><a class="linea" href="/erretratua/"><picture><source type="image/avif" srcset="/img/r/retrato-71-360.avif 360w, /img/r/retrato-71-480.avif 480w, /img/r/retrato-71-640.avif 640w, /img/r/retrato-71-800.avif 800w, /img/r/retrato-71-1200.avif 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/retrato-71-360.webp 360w, /img/r/retrato-71-480.webp 480w, /img/r/retrato-71-640.webp 640w, /img/r/retrato-71-800.webp 800w, /img/r/retrato-71-1200.webp 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/r/retrato-71.jpg" width="1200" height="1600" alt="Emakumea alkandora gorriztarekin, besaulki horian eserita, hondo beltzaren gainean" loading="lazy" decoding="async"></picture><h3>Booka, erretratua eta moda</h3><p>Estudioan edo kalean, flasharekin edo argi naturalarekin.</p></a></li><li><a class="linea" href="/bikoteak/"><picture><source type="image/avif" srcset="/img/r/parejas-133-360.avif 360w, /img/r/parejas-133-480.avif 480w, /img/r/parejas-133-640.avif 640w, /img/r/parejas-133-800.avif 800w, /img/r/parejas-133-1200.avif 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/parejas-133-360.webp 360w, /img/r/parejas-133-480.webp 480w, /img/r/parejas-133-640.webp 640w, /img/r/parejas-133-800.webp 800w, /img/r/parejas-133-1200.webp 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/r/parejas-133.jpg" width="1200" height="1500" alt="Bikote irribarretsua gauez kamerari begira, emakumea traje zuriarekin eta gizona larruzko jakarekin, argi gorri-laranjako burdin-sare baten aurrean" loading="lazy" decoding="async"></picture><h3>Bikoteak</h3><p>Gauez hirian edo kostaldeko lasaitasunean.</p></a></li><li><a class="linea" href="/familia/"><picture><source type="image/avif" srcset="/img/r/familia-333-360.avif 360w, /img/r/familia-333-480.avif 480w, /img/r/familia-333-640.avif 640w, /img/r/familia-333-800.avif 800w, /img/r/familia-333-1200.avif 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/familia-333-360.webp 360w, /img/r/familia-333-480.webp 480w, /img/r/familia-333-640.webp 640w, /img/r/familia-333-800.webp 800w, /img/r/familia-333-1200.webp 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/r/familia-333.jpg" width="1200" height="1600" alt="Haurra kaputxadun jertse grisarekin harkaitz handi baten gainean eserita, mendiak eta zeru hodeitsua atzean" loading="lazy" decoding="async"></picture><h3>Familia</h3><p>Argi naturala, jolasa eta benetan gertatzen den zerbait.</p></a></li><li><a class="linea" href="/kirola/"><picture><source type="image/avif" srcset="/img/r/deporte-210-360.avif 360w, /img/r/deporte-210-480.avif 480w, /img/r/deporte-210-640.avif 640w, /img/r/deporte-210-800.avif 800w, /img/r/deporte-210-1200.avif 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/deporte-210-360.webp 360w, /img/r/deporte-210-480.webp 480w, /img/r/deporte-210-640.webp 640w, /img/r/deporte-210-800.webp 800w, /img/r/deporte-210-1200.webp 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/deporte-14.jpg" width="1200" height="1500" alt="Korrikalaria behetik ikusita gora begira, ilunabarreko zeru gorrixka baten aurka" loading="lazy" decoding="async"></picture><h3>Kirola</h3><p>Runninga flasharekin, iragarki estiloan.</p></a></li><li><a class="linea" href="/natura/"><picture><source type="image/avif" srcset="/img/r/naturaleza-282-360.avif 360w, /img/r/naturaleza-282-480.avif 480w, /img/r/naturaleza-282-640.avif 640w, /img/r/naturaleza-282-800.avif 800w, /img/r/naturaleza-282-1200.avif 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/naturaleza-282-360.webp 360w, /img/r/naturaleza-282-480.webp 480w, /img/r/naturaleza-282-640.webp 640w, /img/r/naturaleza-282-800.webp 800w, /img/r/naturaleza-282-1200.webp 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/r/naturaleza-282.jpg" width="1200" height="1500" alt="Emakumea jertse marroi ilunarekin belardi batean urre koloreko kontraargian, itsasargi lausotua atzean" loading="lazy" decoding="async"></picture><h3>Natura</h3><p>Basoa, mendia edo itsaslabarra, argi naturalarekin.</p></a></li><li><a class="linea" href="/haurdunaldia/"><picture><source type="image/avif" srcset="/img/r/embarazo-09-360.avif 360w, /img/r/embarazo-09-480.avif 480w, /img/r/embarazo-09-640.avif 640w, /img/r/embarazo-09-800.avif 800w, /img/r/embarazo-09-1013.avif 1013w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/embarazo-09-360.webp 360w, /img/r/embarazo-09-480.webp 480w, /img/r/embarazo-09-640.webp 640w, /img/r/embarazo-09-800.webp 800w, /img/r/embarazo-09-1013.webp 1013w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/embarazo-09.jpg" width="1013" height="1350" alt="Bikote irribarretsua eskuak emakumearen sabelaren gainean, kostaldearen aurrean" loading="lazy" decoding="async"></picture><h3>Haurdunaldia</h3><p>Bakarrik, bikotean edo seme-alabekin.</p></a></li><li><a class="linea" href="/markak/"><picture><source type="image/avif" srcset="/img/r/marcas-209-360.avif 360w, /img/r/marcas-209-480.avif 480w, /img/r/marcas-209-640.avif 640w, /img/r/marcas-209-800.avif 800w, /img/r/marcas-209-1200.avif 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/marcas-209-360.webp 360w, /img/r/marcas-209-480.webp 480w, /img/r/marcas-209-640.webp 640w, /img/r/marcas-209-800.webp 800w, /img/r/marcas-209-1200.webp 1200w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/marcas-01.jpg" width="1200" height="1500" alt="Korrikalari baten hankak baranda batean bermatuta, zapatila zuri-berdeak eta zeru gorria" loading="lazy" decoding="async"></picture><h3>Markak</h3><p>Lookbooka, produktua modeloarekin eta sareetarako argazkiak.</p></a></li><li><a class="linea" href="/ekitaldiak/"><picture><source type="image/avif" srcset="/img/r/eventos-358-360.avif 360w, /img/r/eventos-358-480.avif 480w, /img/r/eventos-358-640.avif 640w, /img/r/eventos-358-800.avif 800w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><source type="image/webp" srcset="/img/r/eventos-358-360.webp 360w, /img/r/eventos-358-480.webp 480w, /img/r/eventos-358-640.webp 640w, /img/r/eventos-358-800.webp 800w" sizes="(min-width:1440px) 310px, (min-width:900px) calc((100vw - 200px)/4), 46vw"><img src="/img/r/eventos-358.jpg" width="800" height="1067" alt="Mendi-korrikalaria txanoarekin eta kamiseta hori fluoreszentearekin, makilekin hosto lehorreko aldapa batean gora, behetik ikusita" loading="lazy" decoding="async"></picture><h3>Ekitaldiak</h3><p>Lasterketak eta lehiaketak, argi gutxirekin ere.</p></a></li></ul>
 </div>
 </section>
 </main>
