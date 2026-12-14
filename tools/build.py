@@ -9,7 +9,21 @@ Cada idioma y cada servicio tiene su propia URL. Toda la web sigue siendo la mis
 página con secciones por #hash; lo que cambia es el idioma, la sección inicial y la
 cabecera (título, descripción, hreflang, og y JSON-LD).
 """
-import html, json, pathlib
+import html, json, pathlib, re
+
+# Guardia de la versión A: sin precios, sin bodas, sin preboda, sin WhatsApp.
+# GitHub Pages publica la raíz del repo: src/template.html también es público.
+PROHIBIDO = ["WhatsApp", "wa.me", "bodas:", "/img/bodas-", "preboda", "ezkontza aurreko", "Ezkontza aurreko",
+             "price-only", 'data-page="packs"', "nav_packs", "packs_h", 'book:"',
+             "Reservar", "Erreserbatu", "€", "SHOW_PRICES=true"]
+SOLO_EN_JSONLD = ["Euskadi", "País Vasco", "Basque Country"]
+LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
+
+
+def guardia(nombre, texto):
+    fuera = [p for p in PROHIBIDO if p in texto]
+    fuera += [p for p in SOLO_EN_JSONLD if p in LD.sub("", texto)]
+    assert not fuera, f"{nombre}: {fuera}"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://undrlighted.es"
@@ -19,7 +33,7 @@ LASTMOD = "2026-11-12"
 GSC_TOKEN = ""
 # Token de Cloudflare Web Analytics: solo el valor de "token" (32 caracteres hexadecimales).
 # Sin cookies y sin banner de consentimiento. Vacío = no se añade nada.
-CF_BEACON = "b2dbe46112e94b80b2de7ece2a2044a9"
+CF_BEACON = ""  # Estadística de Cloudflare quitada (decisión de Adur, 14-dic-2026): sin cookies ni seguimiento
 # Ficha del Perfil de Empresa de Google: enlace corto (https://g.page/…) o maps.app.goo.gl/…
 # Se añade a sameAs del JSON-LD para unir la web con la ficha del mapa.
 GBP_URL = ""
@@ -63,8 +77,8 @@ META = {
                "Erretratua, booka, bikoteak, haurdunaldia eta kirola, flasharekin edo argi naturalarekin, Eibartik Euskal Herri osora. Saio bakoitza xehetasunez prestatua."),
         "es": ("Fotógrafo en Eibar y Euskal Herria · Undrlighted",
                "Fotógrafo en Eibar: retrato, book, parejas, embarazo y deporte, con flash o luz natural. Cada sesión preparada al detalle, en toda Euskal Herria."),
-        "en": ("Photographer in Eibar, Basque Country · Undrlighted",
-               "Portrait, couples, maternity and sports photography with flash or natural light, from Eibar across the Basque Country. Every session planned in detail."),
+        "en": ("Photographer in Eibar, Gipuzkoa and Bizkaia · Undrlighted",
+               "Portrait, fashion and editorial, couples, family, sports, nature, maternity, brands and events. From Eibar across Euskal Herria."),
     },
     "retrato": {
         "eu": ("Booka eta erretratua Euskal Herrian · Undrlighted",
@@ -130,7 +144,6 @@ BUSINESS = {
     "url": SITE + "/",
     "image": SITE + "/img/retrato-moda-exteriores-01.jpg",
     "logo": SITE + "/img/favicon-512.png",
-    "telephone": "+34623828791",
     "email": "undrlighted@gmail.com",
     "address": {"@type": "PostalAddress", "addressLocality": "Eibar", "addressRegion": "Gipuzkoa", "addressCountry": "ES"},
     "areaServed": ["Eibar", "Gipuzkoa", "Bizkaia", "Araba", "Nafarroa", "Euskal Herria"],
@@ -236,10 +249,12 @@ def load_texts(tpl):
 
 def main():
     tpl = (ROOT / "src/template.html").read_text(encoding="utf-8")
+    assert not list((ROOT / "img").glob("**/bodas-*")), "borra img/bodas-* e img/m/bodas-*"
+    guardia("src/template.html", tpl)
     texts = load_texts(tpl)
     svc_js = {k: {"cat": c["cat"], "ph": c["ph"], "url": c["url"]} for k, c in SVC.items()}
     tpl = tpl.replace("/*SVC*/{}", json.dumps(svc_js, ensure_ascii=False), 1)
-    written = []
+    built = []
     for group, L, url, route in pages():
         page = tpl.replace("<!--HEAD-->", head(group, L, url, texts), 1)
         page = page.replace('<html lang="eu" data-lang="eu" data-route="inicio">',
@@ -250,6 +265,11 @@ def main():
             assert HERO_H1 in page, "no encuentro el titular de portada"
             page = page.replace(HERO_H1, HERO_P, 1)
         dest = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
+        guardia(url, page)
+        built.append((dest, page, url))
+    # Si alguna página no pasa el guardia, no se escribe ninguna.
+    written = []
+    for dest, page, url in built:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
         written.append(url)
