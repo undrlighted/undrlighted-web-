@@ -1,0 +1,1342 @@
+{
+ "retrato": {
+  "es": {
+   "series": [
+    {
+     "t": "Clave baja",
+     "p": "Estudio, fondo negro y una sola luz lateral que dibuja la cara."
+    },
+    {
+     "t": "Calle y grafiti",
+     "p": "Muros desconchados por la tarde y, en la hora azul, flash junto a la ría."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me cuentas para qué son las fotos y qué quieres transmitir."
+    ],
+    [
+     "Dossier",
+     "Te envío la idea, referencias, looks, el lugar, la hora y un plan B por si llueve."
+    ],
+    [
+     "Sesión",
+     "Yo me ocupo de la luz y te dirijo. No hace falta experiencia."
+    ],
+    [
+     "Entrega",
+     "Recibes las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Vale este book para castings?",
+     "Sí. Partimos de un primer plano limpio y añadimos dos o tres registros distintos, que es lo que suelen pedir las agencias."
+    ],
+    [
+     "¿Cuántos cambios de ropa puedo llevar?",
+     "Entre dos y cuatro, según lo larga que sea la sesión."
+    ],
+    [
+     "¿Hace falta estudio?",
+     "No siempre. Muchos de los mejores retratos salen de noche en la calle, con flash."
+    ]
+   ],
+   "cards": [
+    [
+     "Naturaleza",
+     "Bosque, monte o acantilado, con luz natural."
+    ],
+    [
+     "Marcas",
+     "Lookbook, producto con modelo y fotos para tus redes."
+    ],
+    [
+     "Parejas",
+     "De noche en la ciudad o en la calma de la costa."
+    ],
+    [
+     "Deporte",
+     "Running con flash y estilo de anuncio."
+    ]
+   ],
+   "donde": [
+    "En estudio controlo el fondo, las sombras y la potencia. Es lo que conviene para un book de casting o un retrato para la web, cuando necesitas una imagen limpia. Trabajo en estudio alquilado o con fondos portátiles.",
+    "En la calle, el entorno entra en la foto. De noche, con flash, funcionan muy bien Bilbao, Donostia, Gasteiz e Iruñea, o el sitio que pida tu idea. Si prefieres luz natural, la última hora de la tarde es cálida y lateral y favorece la piel. En invierno anochece pronto: la sesión se adelanta.",
+    "También hago retrato en el bosque o frente al mar, con la persona dentro de su paisaje, en las sesiones de [naturaleza](/es/naturaleza/). Y si el retrato es para tu marca, con producto o para un lookbook, mira [fotografía para marcas](/es/marcas/).",
+    "Cada sesión lleva un plan B por si llueve: un sitio cubierto cerca, el estudio u otra fecha que te venga bien."
+   ],
+   "moda": [
+    "Una serie de moda empieza antes de la sesión, con una idea: un look, un lugar y una luz que encajen entre sí. En el dossier van las referencias, la ropa de cada cambio, la localización y la hora, para que el día de la sesión solo quede hacer fotos.",
+    "Trabajo la moda con las mismas dos luces que el resto. El flash, en estudio o en la calle de noche, separa la figura del fondo y convierte las farolas y los escaparates en color. La otra es la última luz, más suave. Un puente de hormigón, una ría con reflejos o un muro con grafitis dan más atmósfera que cualquier fondo de papel.",
+    "Es para modelos que empiezan, para diseñadores y tiendas que quieren enseñar una colección con modelo y para quien quiera convertir una idea de estilo en una serie. Si ya tienes agencia, dime qué te piden y lo montamos así."
+   ],
+   "h1": "Book, retrato y moda en Bizkaia y Gipuzkoa",
+   "intro": "Un book para castings, un retrato para tu web o una serie de moda con una idea detrás. Preparo cada sesión según para qué vas a usar las fotos y te dirijo de principio a fin.",
+   "geo": "Desde Eibar a Bilbao, Donostia y toda Euskal Herria.",
+   "opinion": {
+    "q": "«[…] te transmite tranquilidad y mucha confianza […]»",
+    "c": "Olatz, sesión de retrato"
+   },
+   "h2": {
+    "moda": "Moda y editorial",
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Tu sesión? Escríbeme.",
+    "Cuéntame para qué son las fotos y qué fecha te viene bien."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Argi gutxirekin",
+     "p": "Estudioa, hondo beltza eta aurpegia marrazten duen alboko argi bakarra."
+    },
+    {
+     "t": "Kalea eta grafitiak",
+     "p": "Horma zaharrak arratsaldean eta ordu urdinean, flasha itsasadarraren ondoan."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Argazkiak zertarako diren eta zer transmititu nahi duzun kontatuko didazu."
+    ],
+    [
+     "Dosierra",
+     "Ideia, erreferentziak, jantziak, lekua, ordua eta, euria eginez gero, B plana bidaliko dizkizut."
+    ],
+    [
+     "Saioa",
+     "Argiaz ni arduratzen naiz eta neuk zuzenduko zaitut. Ez duzu esperientziarik behar."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzu, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Balio du book honek castingetarako?",
+     "Bai. Lehen plano garbi batetik abiatzen gara eta bi edo hiru erregistro ezberdin gehitzen ditugu, hori baita agentziek eskatu ohi dutena."
+    ],
+    [
+     "Zenbat arropa aldaketa eraman ditzaket?",
+     "Bi eta lau artean, saioaren luzeraren arabera."
+    ],
+    [
+     "Estudioa beharrezkoa da?",
+     "Ez beti. Erretratu onenetako asko kalean ateratzen dira gauez, flasharekin."
+    ]
+   ],
+   "cards": [
+    [
+     "Natura",
+     "Basoa, mendia edo itsaslabarra, argi naturalarekin."
+    ],
+    [
+     "Markak",
+     "Lookbooka, produktua modeloarekin eta sareetarako argazkiak."
+    ],
+    [
+     "Bikoteak",
+     "Gauez hirian edo kostaldeko lasaitasunean."
+    ],
+    [
+     "Kirola",
+     "Runninga flasharekin, iragarki estiloan."
+    ]
+   ],
+   "donde": [
+    "Estudioan hondoa, itzalak eta potentzia kontrolatzen ditut. Hori komeni da castingeko booka edo webgunerako erretratua egiteko, irudi garbi bat behar duzunean. Alokatutako estudioan edo hondo eramangarriekin egiten dut lan.",
+    "Kalean ingurua argazkiaren parte da. Gauez, Bilbon, Donostian, Gasteizen eta Iruñean edo zure ideiarako zentzua duen lekuan, flashak oso ondo funtzionatzen du. Argi naturala nahiago baduzu, arratsaldeko azken ordua beroa eta albokoa da, eta azalari mesede egiten dio. Neguan goiz iluntzen du: saioa aurreratu egiten da.",
+    "Basoan edo itsasoaren aurrean ere egiten dut erretratua, pertsona bere paisaian sartuta, [natura](/natura/) saioetan. Eta erretratua zure markarako bada, produktuarekin edo lookbook baterako, begiratu [marketarako argazkilaritza](/markak/).",
+    "Saio bakoitzak B plan bat du euria eginez gero: inguruko leku estali bat, estudioa edo ondo datorkizun beste data bat."
+   ],
+   "moda": [
+    "Modako argazkiak saioa baino lehenago hasten dira, ideia batekin: elkarrekin bat egiten duen jantzia, leku aproposa eta argia. Dosierrean erreferentziak, arropa aldaketa bakoitza, lekua eta ordua izango dituzu. Saioaren egunean argazkiak ateratzea besterik ez da geratuko.",
+    "Moda gainerako lanaren bi argi berberekin lantzen dut. Flashak, estudioan edo kalean gauez, irudia hondotik bereizten du eta farolak eta erakusleihoak kolore bihurtzen ditu. Bestea azken argia da, leunagoa. Hormigoizko zubi batek, islaz betetako itsasadar batek edo grafitidun horma batek paperezko edozein hondok baino giro gehiago ematen du.",
+    "Hasten ari diren modeloentzat da, bilduma bat modeloarekin erakutsi nahi duten diseinatzaile eta dendentzat, eta estilo ideia bat sail bihurtu nahi duen edonorentzat. Agentziarik baduzu, esadazu zer eskatzen dizuten eta horrela prestatuko dugu."
+   ],
+   "h1": "Booka, erretratua eta moda Bizkaian eta Gipuzkoan",
+   "intro": "Castingetarako booka, zure webgunerako erretratuak edo helburu jakin bat duen moda saioa. Saio bakoitza helburua kontuan hartuta prestatzen dut, eta hasieratik bukaera arte zuzenduko zaitut.",
+   "geo": "Eibartik Bilbora, Donostiara eta Euskal Herri osora.",
+   "opinion": {
+    "q": "«[…] te transmite tranquilidad y mucha confianza […]»",
+    "c": "Olatz, erretratu saioa"
+   },
+   "h2": {
+    "moda": "Moda eta editoriala",
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zure saioa? Idatz iezadazu.",
+    "Kontatu argazkiak zertarako diren eta zein data datorkizun ondo."
+   ]
+  }
+ },
+ "parejas": {
+  "es": {
+   "series": [
+    {
+     "t": "Noche con flash",
+     "p": "Un muro rojo y una escalera de metal. El flash separa a la pareja de la ciudad."
+    },
+    {
+     "t": "La ría, de la tarde al atardecer",
+     "p": "La misma pareja, dos looks y la última luz del día."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me contáis qué buscáis y qué fecha os viene bien."
+    ],
+    [
+     "Dossier",
+     "Os envío la idea, referencias, ropa, lugar, hora y un plan B por si llueve."
+    ],
+    [
+     "Sesión",
+     "Yo me ocupo de la luz y os voy guiando. No hace falta saber posar."
+    ],
+    [
+     "Entrega",
+     "Recibís las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Y si nos da vergüenza o no sabemos posar?",
+     "Es lo normal. Empiezo por cosas fáciles, caminar y hablar entre vosotros, y os voy diciendo qué hacer en cada momento."
+    ],
+    [
+     "¿Se puede hacer de noche?",
+     "Sí. Con flash las luces de la ciudad se convierten en el fondo y la foto gana carácter."
+    ],
+    [
+     "¿Qué ropa llevamos?",
+     "Algo que combine sin ir iguales: un color en común y el mismo nivel de formalidad. Mejor colores lisos que logotipos. En el dossier van ideas para cada sitio."
+    ]
+   ],
+   "cards": [
+    [
+     "Embarazo",
+     "Sola, en pareja o con tus hijos."
+    ],
+    [
+     "Naturaleza",
+     "Bosque, monte o acantilado, con luz natural."
+    ],
+    [
+     "Familia",
+     "Luz natural, juego y algo que pase de verdad."
+    ],
+    [
+     "Book, retrato y moda",
+     "En estudio o en la calle, con flash o con luz natural."
+    ]
+   ],
+   "donde": [
+    "Para la noche, la ciudad: Bilbao, Donostia, Gasteiz o Iruñea después de la puesta de sol, con flash para separaros del fondo. Para la costa, el atardecer en Zumaia, Getaria, Barrika o Gorliz, con luz baja y algo de viento, que en las fotos siempre ayuda. Si preferís el monte, Urkiola, Gorbeia, Pagoeta o cualquier hayedo dan luz filtrada y calma. En las sesiones de [naturaleza](/es/naturaleza/) tenéis más de ese paisaje.",
+    "La mejor luz suele ser la luz baja de antes de la puesta de sol. En verano eso son sesiones a última hora de la tarde; en invierno se adelantan. Una sesión dura entre una hora y hora y media. Si es más larga, da tiempo a un segundo look y a otro sitio.",
+    "Si llueve, hay plan B: un sitio cubierto cerca u otra fecha. Y muchas veces el mejor lugar es uno vuestro, como el bar donde os conocisteis o vuestra propia casa.",
+    "Si estáis esperando un bebé, también hago [sesiones de embarazo](/es/embarazo/) en pareja, en estudio o en la naturaleza."
+   ],
+   "moda": [],
+   "h1": "Sesión de fotos de pareja en Bizkaia y Gipuzkoa",
+   "intro": "Vuestra forma de estar juntos, de noche en la ciudad o en la calma de la costa. Sin poses de catálogo: yo me ocupo de la luz y os voy diciendo qué hacer.",
+   "geo": "Desde Eibar a Bilbao, Donostia y toda Euskal Herria.",
+   "opinion": {
+    "q": "«Desde el primer contacto fue una persona muy cercana y profesional»",
+    "c": "Adriana, sesión de pareja"
+   },
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Vuestra sesión? Escribidme.",
+    "Contadme la idea, la fecha y el sitio que os gusta."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Hiria gauez",
+     "p": "Flasharekin hondotik bereizten zaituztet eta kaleko argiak giro bihurtzen dira.",
+     "nota": "T.js eu svc.parejas"
+    },
+    {
+     "t": "Itsasadarra, arratsaldetik ilunabarrera",
+     "p": "Bikote bera, bi jantzi eta eguneko azken argia.",
+     "nota": "SIN TEXTO EU APROBADO: traducción de la maqueta"
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Zer bilatzen duzuen, argazkiak zertarako diren eta zein data datorkizuen ondo kontatuko didazue."
+    ],
+    [
+     "Dosierra",
+     "Ideia, erreferentziak, gomendatutako jantziak, lekua, ordu zehatza eta, euria eginez gero, B plana bidaliko dizkizuet."
+    ],
+    [
+     "Saioa",
+     "Argiaz ni arduratzen naiz eta neuk gidatuko zaituztet. Ez duzue esperientziarik behar."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzue, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Eta lotsa ematen badigu edo jarrerak egiten ez badakigu?",
+     "Normala da. Gauza errazetatik hasten naiz, oinez ibiltzetik eta zuen artean hitz egitetik, eta une bakoitzean zer egin esango dizuet."
+    ],
+    [
+     "Gauez egin daiteke?",
+     "Bai. Flasharekin hiriko argiak hondo bihurtzen dira eta argazkiak izaera handiagoa hartzen du."
+    ],
+    [
+     "Zer jantzi?",
+     "Zuen arropek elkarrekin bat egin dezatela, berdin joan gabe: kolore komun bat eta formaltasun maila bera nahikoa dira. Saioaren aurretik gomendio zehatzak bidaliko dizkizuet."
+    ]
+   ],
+   "cards": [
+    [
+     "Haurdunaldia",
+     "Bakarrik, bikotean edo seme-alabekin."
+    ],
+    [
+     "Natura",
+     "Basoa, mendia edo itsaslabarra, argi naturalarekin."
+    ],
+    [
+     "Familia",
+     "Argi naturala, jolasa eta benetan gertatzen den zerbait."
+    ],
+    [
+     "Booka, erretratua eta moda",
+     "Estudioan edo kalean, flasharekin edo argi naturalarekin."
+    ]
+   ],
+   "donde": [
+    "Gauerako, hiria: Bilbo, Donostia, Gasteiz edo Iruñea eguzkia sartu ondoren, flasharekin hondotik bereizteko. Kostalderako, ilunabarra Zumaian, Getarian, Barrikan edo Gorlizen, argi baxuarekin eta haize pixka batekin, argazkietan beti laguntzen baitu. Mendia nahiago baduzue, Urkiolak, Gorbeiak, Pagoetak edo edozein pagadik argi iragazia eta lasaitasuna ematen dute. [Natura](/natura/) saioetan paisaia horretatik gehiago duzue.",
+    "Argirik onena eguzkia sartu aurreko argi baxua izan ohi da. Udan arratsalde amaierako saioak dira; neguan aurreratu egiten dira. Saio batek ordubete eta ordu eta erdi artean irauten du. Luzeagoa bada, bigarren jantzi baterako eta beste leku baterako astia dago.",
+    "Euria egiten badu, B plana dago: inguruko leku estali bat edo beste data bat. Eta askotan lekurik onena zuena da, elkar ezagutu zenuten taberna edo zuen etxea.",
+    "Haurra espero baduzue, [haurdunaldiko saioak](/haurdunaldia/) ere egiten ditut bikotean, estudioan edo naturan."
+   ],
+   "moda": [],
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "h1": "Bikote argazki saioa Bizkaian eta Gipuzkoan",
+   "intro": "Elkarrekin egoteko zuen modua, gauez hirian edo kostaldeko lasaitasunean. Katalogoko jarrerarik gabe: argiaz ni arduratzen naiz eta zuek gidatuko zaituztet.",
+   "geo": "Eibartik Bilbora, Donostiara eta Euskal Herri osora.",
+   "opinion": {
+    "q": "«Desde el primer contacto fue una persona muy cercana y profesional»",
+    "c": "Adriana, bikote saioa"
+   },
+   "cta": [
+    "Zuen saioa? Idatz iezadazue.",
+    "Idatzi posta elektronikoz edo Instagramen buruan duzuen datarekin eta erakartzen zaituen leku motarekin, hirikoa edo mendikoa, eta dosierrarekin hasiko gara."
+   ]
+  }
+ },
+ "familia": {
+  "es": {
+   "series": [
+    {
+     "t": "Otoño en el monte",
+     "p": "Un monte en otoño, una roca para trepar y tiempo para explorarlo a su ritmo."
+    },
+    {
+     "t": "En bici",
+     "p": "Por la carretera con su bici, casco y bidón."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me contáis qué edades tienen, qué les gusta hacer y qué fecha os viene bien."
+    ],
+    [
+     "Dossier",
+     "Os envío la idea, la ropa, el lugar, la hora y un plan B por si llueve."
+    ],
+    [
+     "Sesión",
+     "Yo propongo juegos y vosotros jugáis. La foto de grupo, al principio, mientras hay paciencia."
+    ],
+    [
+     "Entrega",
+     "Recibís las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿A partir de qué edad?",
+     "Desde que andan, corren y juegan solos. Propongo un juego y fotografío lo que pasa, así que necesito que puedan participar."
+    ],
+    [
+     "¿Haces fotos de recién nacidos?",
+     "No. Las sesiones de bebé en estudio, con montajes y poses, no son lo mío."
+    ],
+    [
+     "¿Y si mi hijo no colabora?",
+     "Es lo más normal. Cambiamos de juego o le damos su espacio, y las fotos salen igual."
+    ]
+   ],
+   "cards": [
+    [
+     "Eventos",
+     "Carreras y competiciones, también con poca luz."
+    ],
+    [
+     "Embarazo",
+     "Sola, en pareja o con tus hijos."
+    ],
+    [
+     "Deporte",
+     "Running con flash y estilo de anuncio."
+    ],
+    [
+     "Parejas",
+     "De noche en la ciudad o en la calma de la costa."
+    ]
+   ],
+   "donde": [
+    "Los sitios abiertos son los que mejor funcionan: una campa, un camino de monte, un parque grande o una playa fuera de temporada. En Gipuzkoa, Pagoeta, Aiako Harria, Arantzazu o los hayedos del interior dan luz filtrada y calma. En la costa, Zumaia, Getaria o Mutriku quedan muy bien al atardecer. Y muchas veces el mejor sitio es uno vuestro, como el parque al que vais cada domingo.",
+    "La hora manda más que el sitio, y por ellos más que por la luz: conviene una franja en la que estén descansados y comidos. Si cuadra con la hora antes de que se ponga el sol, mejor. Con niños pequeños, una hora suele ser suficiente. Si son más mayores, la sesión puede alargarse.",
+    "Si llueve, hay plan B: un sitio cubierto cerca u otra fecha.",
+    "Si estáis esperando otro, la [sesión de embarazo](/es/embarazo/) se puede hacer con los peques dentro. Y si corren o van en bici con su club, en [eventos](/es/eventos/) fotografío carreras y competiciones."
+   ],
+   "moda": [],
+   "h1": "Sesión de fotos de familia en Bizkaia y Gipuzkoa",
+   "intro": "Luz natural y juego. Propongo algo que hacer y fotografío lo que pasa cuando los niños se olvidan de que estoy ahí. Trabajo con niños que ya andan, corren y juegan, y no hago recién nacidos.",
+   "geo": "Desde Eibar a Bilbao, Donostia y toda Euskal Herria.",
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Vuestra sesión? Escribidme.",
+    "Contadme las edades de los niños y la fecha que tenéis en mente."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Udazkena mendian",
+     "p": "Udazkeneko mendi bat, igotzeko harkaitz bat eta bere erritmoan ezagutzeko astia."
+    },
+    {
+     "t": "Bizikletan",
+     "p": "Errepidean bere bizikletarekin, kaskoa jantzita eta bidoia eskuan."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Zer adin duten, zer gustatzen zaien egitea eta zein data datorkizuen ondo kontatuko didazue."
+    ],
+    [
+     "Dosierra",
+     "Ideia, arropa, lekua, ordua eta, euria eginez gero, B plana bidaliko dizkizuet."
+    ],
+    [
+     "Saioa",
+     "Nik jolasak proposatzen ditut eta zuek jolasten duzue. Talde argazkia hasieran, oraindik pazientzia dagoen bitartean."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzue, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Zein adinetatik aurrera?",
+     "Beren kabuz ibili, korrika egin eta jolasten dutenetik. Jolas bat proposatu eta gertatzen dena argazkitzen dut, beraz parte hartu ahal izatea behar dut."
+    ],
+    [
+     "Jaioberrien argazkiak egiten dituzu?",
+     "Ez. Estudioko haurtxo saioak, muntaia eta jarrerekin, ez dira nire arloa."
+    ],
+    [
+     "Eta nire haurrak ez badu lagundu nahi?",
+     "Normalena da. Jolasa aldatzen dugu edo bere tartea ematen diogu, eta argazkiak berdin ateratzen dira."
+    ]
+   ],
+   "cards": [
+    [
+     "Ekitaldiak",
+     "Lasterketak eta lehiaketak, argi gutxirekin ere."
+    ],
+    [
+     "Haurdunaldia",
+     "Bakarrik, bikotean edo seme-alabekin."
+    ],
+    [
+     "Kirola",
+     "Runninga flasharekin, iragarki estiloan."
+    ],
+    [
+     "Bikoteak",
+     "Gauez hirian edo kostaldeko lasaitasunean."
+    ]
+   ],
+   "donde": [
+    "Leku irekiak dira hobekien funtzionatzen dutenak: zelai bat, mendi bide bat, parke handi bat edo denboraldiz kanpoko hondartza bat. Gipuzkoan, Pagoetak, Aiako Harriak, Arantzazuk edo barnealdeko pagadiek argi iragazia eta lasaitasuna ematen dute. Kostaldean, Zumaia, Getaria edo Mutriku oso ederrak dira ilunabarrean. Eta askotan lekurik onena zuena da, igandero joaten zareten parkea, adibidez.",
+    "Ordua lekua baino garrantzitsuagoa da, eta argiagatik baino gehiago haiengatik: atseden hartuta eta janda dauden tarte bat komeni da. Eguzkia sartu aurreko orduarekin bat badator, hobeto. Haur txikiekin ordubete nahikoa izan ohi da. Handiagoak badira, saioa luza daiteke.",
+    "Euria egiten badu, B plana dago: inguruko leku estali bat edo beste data bat.",
+    "Beste bat espero baduzue, [haurdunaldiko saioa](/haurdunaldia/) txikiekin batera egin daiteke. Eta klubarekin korrika edo bizikletan ibiltzen badira, [ekitaldietan](/ekitaldiak/) lasterketak eta lehiaketak argazkitzen ditut."
+   ],
+   "moda": [],
+   "h1": "Familia argazki saioa Bizkaian eta Gipuzkoan",
+   "intro": "Argi naturala eta jolasa. Zer egin proposatzen dut, eta haurrek ni hor nagoela ahazten dutenean gertatzen dena argazkitzen dut. Dagoeneko ibili, korrika egin eta jolasten duten haurrekin egiten dut lan, eta ez dut jaioberrien argazkirik egiten.",
+   "geo": "Eibartik Bilbora, Donostiara eta Euskal Herri osora.",
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zuen saioa? Idatz iezadazue.",
+    "Kontatu haurren adinak eta buruan duzuen data."
+   ]
+  }
+ },
+ "deporte": {
+  "es": {
+   "series": [
+    {
+     "t": "Ciudad al anochecer",
+     "p": "Contrapicados y cielo rojizo: el flash ilumina al corredor y oscurece el resto."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me cuentas dónde entrenas y para qué quieres las fotos."
+    ],
+    [
+     "Dossier",
+     "Te envío la idea, las referencias, el lugar, la hora y un plan por si cambia el tiempo."
+    ],
+    [
+     "Sesión",
+     "Monto la luz y te digo cuándo. Tú corres."
+    ],
+    [
+     "Entrega",
+     "Recibes las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Es una sesión preparada o me sigues en una carrera?",
+     "Es una sesión preparada. Elegimos el sitio, la hora y el ángulo, y repetimos el gesto hasta que la foto sea la que buscábamos."
+    ],
+    [
+     "¿Valen para mandárselas a un patrocinador?",
+     "Sí, si lo acordamos antes de la sesión, porque el uso comercial se pacta aparte. Si hay logotipos que tienen que verse, lo tengo en cuenta al encuadrar."
+    ],
+    [
+     "¿Hace falta que sea de día?",
+     "No. De noche o a última hora es cuando más destaca el flash, porque el fondo se va a negro y todo el peso queda en ti."
+    ]
+   ],
+   "cards": [
+    [
+     "Marcas",
+     "Lookbook, producto con modelo y fotos para tus redes."
+    ],
+    [
+     "Eventos",
+     "Carreras y competiciones, también con poca luz."
+    ],
+    [
+     "Book, retrato y moda",
+     "En estudio o en la calle, con flash o con luz natural."
+    ],
+    [
+     "Familia",
+     "Luz natural, juego y algo que pase de verdad."
+    ]
+   ],
+   "donde": [
+    "Tú conoces tu terreno mejor que yo: el tramo donde entrenas, la cuesta, el puente. Mándame fotos o la ubicación y lo miro antes. En la ciudad funcionan los puentes, las barandillas junto al agua y las grúas. Fuera de ella, un camino al amanecer o en la última hora, con el horizonte bajo.",
+    "La mejor hora es el anochecer, cuando el flash ya puede más que la luz del cielo. La lluvia y la niebla muchas veces mejoran la foto, porque con flash las gotas a contraluz entran en la imagen. Si el sitio no es seguro, buscamos otro punto.",
+    "El mismo gesto se repite varias veces, hasta que la luz y la posición coinciden. Trae ganas y la equipación limpia, porque con flash se ve todo.",
+    "Si las fotos son para una marca de deporte, mira cómo trabajo el producto en [fotografía para marcas](/es/marcas/). Y si lo que buscas son fotos de una carrera de trail o de BTT, eso va en [eventos](/es/eventos/)."
+   ],
+   "moda": [],
+   "h1": "Fotografía deportiva en Bizkaia y Gipuzkoa",
+   "intro": "Running contado como una campaña: flash, ángulos bajos y el esfuerzo en la cara. Es una sesión preparada, con el sitio, la hora y la luz elegidos antes, para que tú solo tengas que correr. El deporte me acompaña desde niño, y sé cuándo se tensa el gesto.",
+   "geo": "Desde Eibar a toda Euskal Herria.",
+   "opinion": {
+    "q": "«[…] el resultado de las fotos fue espectacular, parecian de anuncio»",
+    "c": "Ibai, sesión de deporte"
+   },
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Tu sesión? Escríbeme.",
+    "Cuéntame dónde entrenas y para qué quieres las fotos."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Hiria ilunabarrean",
+     "p": "Behetik hartutako planoak eta zeru gorrixka: flashak korrikalaria argitzen du eta gainerakoa iluntzen."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Non entrenatzen duzun eta argazkiak zertarako nahi dituzun kontatuko didazu."
+    ],
+    [
+     "Dosierra",
+     "Ideia, erreferentziak, lekua, ordua eta, eguraldia aldatuz gero, plana bidaliko dizkizut."
+    ],
+    [
+     "Saioa",
+     "Argia prestatzen dut eta noiz hasi esango dizut. Zuk korrika egiten duzu."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzu, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Prestatutako saio bat da edo lasterketa batean jarraitzen didazu?",
+     "Prestatutako saio bat da. Lekua, ordua eta angelua aukeratzen ditugu, eta keinua errepikatzen dugu argazkia bilatzen genuena izan arte."
+    ],
+    [
+     "Babesle bati bidaltzeko balio du?",
+     "Bai, saioaren aurretik adosten badugu, erabilera komertziala aparte hitzartzen baita. Ikusi behar den logotiporik badago, kontuan izango dut enkoadratzean."
+    ],
+    [
+     "Egunez izan behar du?",
+     "Ez. Gauez edo azken orduan nabarmentzen da gehien flasha, hondoa beltzera joaten delako eta pisu guztia zugan geratzen delako."
+    ]
+   ],
+   "cards": [
+    [
+     "Markak",
+     "Lookbooka, produktua modeloarekin eta sareetarako argazkiak."
+    ],
+    [
+     "Ekitaldiak",
+     "Lasterketak eta lehiaketak, argi gutxirekin ere."
+    ],
+    [
+     "Booka, erretratua eta moda",
+     "Estudioan edo kalean, flasharekin edo argi naturalarekin."
+    ],
+    [
+     "Familia",
+     "Argi naturala, jolasa eta benetan gertatzen den zerbait."
+    ]
+   ],
+   "donde": [
+    "Zuk ezagutzen duzu zure ingurua ni baino hobeto: entrenatzen duzun tartea, aldapa, zubia. Bidali argazkiak edo kokapena eta aurretik begiratuko dut. Hirian zubiek, ur ondoko barandek eta garabiek ondo funtzionatzen dute. Hiritik kanpo, bide bat egunsentian edo azken orduan, zerumuga baxuarekin.",
+    "Ordurik onena ilunabarra da, flashak zeruko argiari irabazten dionean. Euriak eta lainoak askotan argazkia hobetzen dute, flasharekin tantak kontraargian irudiaren parte bihurtzen direlako. Lekua segurua ez bada, beste puntu bat bilatuko dugu.",
+    "Keinu bera hainbat aldiz errepikatzen da, argia eta posizioa bat etorri arte. Etorri gogotsu, ekipamendu garbiarekin, flasharekin dena ikusten baita.",
+    "Argazkiak kirol marka baterako badira, begiratu nola lantzen dudan produktua [marketarako argazkilaritzan](/markak/). Eta trail edo BTT lasterketa bateko argazkiak bilatzen badituzu, hori [ekitaldietan](/ekitaldiak/) dago."
+   ],
+   "moda": [],
+   "h1": "Kirol argazkilaritza Bizkaian eta Gipuzkoan",
+   "intro": "Runninga, kanpaina batean bezala kontatua: flasha, angelu baxuak eta ahalegina aurpegian. Prestatutako saioa da, lekua, ordua eta argia aurretik aukeratuta, zuk korrika egitea besterik ez dezazun. Kirola txikitatik dut lagun, eta badakit noiz tenkatzen den keinua.",
+   "geo": "Eibartik Euskal Herri osora.",
+   "opinion": {
+    "q": "«[…] el resultado de las fotos fue espectacular, parecian de anuncio»",
+    "c": "Ibai, kirol saioa"
+   },
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zure saioa? Idatz iezadazu.",
+    "Kontatu non entrenatzen duzun eta argazkiak zertarako nahi dituzun."
+   ]
+  }
+ },
+ "naturaleza": {
+  "es": {
+   "series": [
+    {
+     "t": "Acantilado y prado",
+     "p": "Hierba alta, un faro a lo lejos y el mar abajo, con la última luz de la tarde."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me cuentas qué sitio te atrae y para qué son las fotos."
+    ],
+    [
+     "Dossier",
+     "Te envío la idea, la ropa, el acceso, la hora y un plan B."
+    ],
+    [
+     "Sesión",
+     "Caminamos a tu ritmo. Yo me ocupo de la luz y te guío."
+    ],
+    [
+     "Entrega",
+     "Recibes las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Y si el día sale nublado?",
+     "La niebla y las nubes suelen quedar muy bien en el bosque."
+    ],
+    [
+     "¿Puede venir mi perro?",
+     "Claro. Si está acostumbrado al monte, suele dar algunas de las mejores fotos de la sesión."
+    ],
+    [
+     "¿Puedo hacerla embarazada?",
+     "Sí. Lo ideal es entre las semanas 28 y 34, cuando la tripa ya se ve y todavía estás cómoda para caminar."
+    ]
+   ],
+   "cards": [
+    [
+     "Parejas",
+     "De noche en la ciudad o en la calma de la costa."
+    ],
+    [
+     "Book, retrato y moda",
+     "En estudio o en la calle, con flash o con luz natural."
+    ],
+    [
+     "Embarazo",
+     "Sola, en pareja o con tus hijos."
+    ],
+    [
+     "Marcas",
+     "Lookbook, producto con modelo y fotos para tus redes."
+    ]
+   ],
+   "donde": [
+    "En la costa, Zumaia, Getaria, Mutriku, Barrika o Gorliz reúnen acantilado, prado y mar en poco espacio. En el monte, Urkiola, Gorbeia, Pagoeta, Aiako Harria o cualquier hayedo dan luz filtrada y calma. Hay sitios con el coche al lado y otros con media hora de subida, y lo elegimos según lo que te apetezca caminar.",
+    "La mejor luz es la de la última hora antes de la puesta de sol, cálida y lateral. En verano eso es a última hora de la tarde; en invierno la sesión se adelanta. En la costa el viento cambia rápido, así que conviene una capa de abrigo que quede bien en foto.",
+    "El plan B depende del tiempo. Con lluvia fuerte o viento peligroso, cambiamos la fecha.",
+    "Si vienes en pareja, mira las [sesiones de pareja](/es/parejas/), que también salen al monte y a la costa. Y si buscas un retrato más cerrado, en estudio o en la calle, mira [book y retrato](/es/book-retrato/)."
+   ],
+   "moda": [],
+   "h1": "Sesión de fotos en la naturaleza en Bizkaia y Gipuzkoa",
+   "intro": "Bosque, monte o acantilado, con luz natural y la persona dentro de su paisaje. Sirve para un retrato a solas, en pareja o de embarazo, y funciona mejor en un sitio que diga algo de ti: el monte al que subes siempre o la costa donde creciste.",
+   "geo": "Desde Eibar a toda Euskal Herria.",
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Tu sesión? Escríbeme.",
+    "Cuéntame qué sitio te atrae y qué fecha te viene bien."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Itsaslabarra eta belardia",
+     "p": "Belar altua, itsasargi bat urrunean eta itsasoa behean, arratsaldeko azken argiarekin."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Zein lekuk erakartzen zaituen eta argazkiak zertarako diren kontatuko didazu."
+    ],
+    [
+     "Dosierra",
+     "Ideia, arropa, sarbidea, ordua eta B plana bidaliko dizkizut."
+    ],
+    [
+     "Saioa",
+     "Zure erritmoan ibiliko gara. Argiaz ni arduratzen naiz eta neuk gidatuko zaitut."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzu, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Eta eguna hodeitsu ateratzen bada?",
+     "Lainoak eta hodeiek oso itxura ona ematen dute basoan."
+    ],
+    [
+     "Nire txakurra etor daiteke?",
+     "Noski. Mendira ohituta badago, saioko argazkirik onenetako batzuk eman ohi ditu."
+    ],
+    [
+     "Haurdun nagoela egin dezaket?",
+     "Bai. Egokiena 28. eta 34. asteen artean da, sabela dagoeneko ikusten denean eta oraindik eroso zaudenean oinez ibiltzeko."
+    ]
+   ],
+   "cards": [
+    [
+     "Bikoteak",
+     "Gauez hirian edo kostaldeko lasaitasunean."
+    ],
+    [
+     "Booka, erretratua eta moda",
+     "Estudioan edo kalean, flasharekin edo argi naturalarekin."
+    ],
+    [
+     "Haurdunaldia",
+     "Bakarrik, bikotean edo seme-alabekin."
+    ],
+    [
+     "Markak",
+     "Lookbooka, produktua modeloarekin eta sareetarako argazkiak."
+    ]
+   ],
+   "donde": [
+    "Kostaldean, Zumaiak, Getariak, Mutrikuk, Barrikak edo Gorlizek itsaslabarra, belardia eta itsasoa biltzen dituzte leku txikian. Mendian, Urkiolak, Gorbeiak, Pagoetak, Aiako Harriak edo edozein pagadik argi iragazia eta lasaitasuna ematen dute. Badaude autoa ondoan duten lekuak eta ordu erdiko igoera dutenak, eta zuk zenbat ibili nahi duzun kontuan hartuta aukeratuko dugu.",
+    "Argirik onena eguzkia sartu aurreko azken ordukoa da, beroa eta albokoa. Udan arratsalde amaieran izaten da; neguan saioa aurreratu egiten da. Kostaldean haizea azkar aldatzen da, eta komeni da argazkian ondo geratzen den beroki geruza bat ekartzea.",
+    "B plana eguraldiaren araberakoa da. Euri handia edo haize arriskutsua badago, data aldatuko dugu.",
+    "Bikotean bazatoz, begiratu [bikote saioak](/bikoteak/), mendira eta kostaldera ere ateratzen baitira. Eta erretratu itxiagoa nahi baduzu, estudioan edo kalean, begiratu [booka eta erretratua](/erretratua/)."
+   ],
+   "moda": [],
+   "h1": "Argazki saioa naturan, Bizkaian eta Gipuzkoan",
+   "intro": "Basoa, mendia edo itsaslabarra, argi naturalarekin eta pertsona bere paisaian sartuta. Bakarrik, bikotean edo haurdun zaudela egiteko balio du, eta hobeto funtzionatzen du zutaz zerbait esaten duen leku batean: beti igotzen zaren mendia edo hazi zinen kostaldea.",
+   "geo": "Eibartik Euskal Herri osora.",
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zure saioa? Idatz iezadazu.",
+    "Kontatu zein lekuk erakartzen zaituen eta zein data datorkizun ondo."
+   ]
+  }
+ },
+ "embarazo": {
+  "es": {
+   "series": [
+    {
+     "t": "Estudio en clave baja",
+     "p": "Fondo negro, una luz lateral y la silueta dibujada."
+    },
+    {
+     "t": "Piedra y costa",
+     "p": "Una ruina de piedra y el mar, sola y en pareja, con luz de día."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me cuentas de cuántas semanas estás, qué te apetece y qué fecha te viene bien."
+    ],
+    [
+     "Dossier",
+     "Te envío la idea, las referencias, la ropa, el lugar, la hora y el plan B."
+    ],
+    [
+     "Sesión",
+     "Vamos a tu ritmo, con pausas. Yo me ocupo de la luz y te guío."
+    ],
+    [
+     "Entrega",
+     "Recibes las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Pueden venir mi pareja o mis hijos?",
+     "Claro. La sesión puede ser solo tuya, en pareja o con los peques, y se puede combinar: unas fotos a solas y otras con ellos."
+    ],
+    [
+     "¿Qué me pongo?",
+     "Prendas ajustadas que marquen la silueta y colores lisos, neutros o tierra. En el dossier te mando los looks concretos."
+    ],
+    [
+     "¿Y si me canso durante la sesión?",
+     "Paramos. Vamos a tu ritmo, con las pausas que necesites."
+    ]
+   ],
+   "cards": [
+    [
+     "Familia",
+     "Luz natural, juego y algo que pase de verdad."
+    ],
+    [
+     "Parejas",
+     "De noche en la ciudad o en la calma de la costa."
+    ],
+    [
+     "Eventos",
+     "Carreras y competiciones, también con poca luz."
+    ],
+    [
+     "Naturaleza",
+     "Bosque, monte o acantilado, con luz natural."
+    ]
+   ],
+   "donde": [
+    "Lo ideal es entre la semana 28 y la 34: la tripa ya se ve en foto y todavía estás cómoda para caminar, agacharte y cambiarte. Si esperas gemelos, mejor entre la 26 y la 30. Escríbeme con un par de semanas de margen para elegir la fecha con calma.",
+    "En estudio trabajo en clave baja, y es la opción que menos depende del tiempo. En exterior busco calma: un hayedo, una campa o una playa fuera de temporada al final de la tarde, cuando el sol ya está bajo y favorece la piel. En Gipuzkoa, Pagoeta, Aiako Harria o los hayedos del interior funcionan muy bien.",
+    "Cada sesión lleva un plan B por si llueve: un sitio cubierto cerca, el estudio o cambiar la fecha.",
+    "Si ya tenéis hijos, pueden entrar en la sesión y, cuando el bebé ya ande, podemos seguir con una de [familia](/es/familia/). Y si queréis fotos de los dos, también hago [sesiones de pareja](/es/parejas/)."
+   ],
+   "moda": [],
+   "h1": "Sesión de fotos de embarazo en Bizkaia y Gipuzkoa",
+   "intro": "Retratos sobrios y con atmósfera, lejos del estilo más dulce: en estudio, en clave baja, o en la calma de la naturaleza. Sola, en pareja o con tus hijos, y a tu ritmo, con pausas cuando las necesites.",
+   "geo": "Desde Eibar a toda Euskal Herria.",
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Tu sesión? Escríbeme.",
+    "Dime de cuántas semanas estás y si la quieres en estudio o en exterior."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Estudioa, argi gutxirekin",
+     "p": "Hondo beltza, alboko argi bat eta silueta marraztua."
+    },
+    {
+     "t": "Harria eta kostaldea",
+     "p": "Harrizko hondakin bat eta itsasoa, bakarrik eta bikotean, eguneko argiarekin."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Zenbat asteko zauden, zer gustatuko litzaizukeen eta zein data datorkizun ondo kontatuko didazu."
+    ],
+    [
+     "Dosierra",
+     "Ideia, erreferentziak, arropa, lekua, ordua eta B plana bidaliko dizkizut."
+    ],
+    [
+     "Saioa",
+     "Zure erritmoan joango gara, atsedenaldiekin. Argiaz ni arduratzen naiz eta neuk gidatuko zaitut."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzu, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Nire bikotea edo seme-alabak etor daitezke?",
+     "Jakina. Saioa zurea bakarrik izan daiteke, bikotean edo txikiekin, eta konbina daiteke: argazki batzuk bakarrik eta beste batzuk haiekin."
+    ],
+    [
+     "Zer jantziko dut?",
+     "Silueta markatzen duten arropa estuak eta kolore lisoak, neutroak edo lur kolorekoak. Dosierrean jantzi zehatzak bidaliko dizkizut."
+    ],
+    [
+     "Eta saioan nekatzen banaiz?",
+     "Gelditu egingo gara. Zure erritmoan goaz, behar dituzun atsedenaldiekin."
+    ]
+   ],
+   "cards": [
+    [
+     "Familia",
+     "Argi naturala, jolasa eta benetan gertatzen den zerbait."
+    ],
+    [
+     "Bikoteak",
+     "Gauez hirian edo kostaldeko lasaitasunean."
+    ],
+    [
+     "Ekitaldiak",
+     "Lasterketak eta lehiaketak, argi gutxirekin ere."
+    ],
+    [
+     "Natura",
+     "Basoa, mendia edo itsaslabarra, argi naturalarekin."
+    ]
+   ],
+   "donde": [
+    "Egokiena 28. eta 34. asteen artean da: sabela argazkian ikusten da eta oraindik eroso zaude oinez ibiltzeko, makurtzeko eta arropaz aldatzeko. Bikiak espero badituzu, hobe 26. eta 30. artean. Idatz iezadazu pare bat asteko tartearekin, data lasai aukeratzeko.",
+    "Estudioan argi gutxirekin lan egiten dut, eta eguraldiaren menpe gutxien dagoen aukera da. Kanpoan lasaitasuna bilatzen dut: pagadi bat, zelai bat edo denboraldiz kanpoko hondartza bat eguzkia sartu aurreko argi baxuarekin, azalari mesede egiten baitio. Gipuzkoan, Pagoeta, Aiako Harria edo barnealdeko pagadiak oso egokiak dira.",
+    "Saio bakoitzak B plan bat du euria eginez gero: inguruko leku estali bat, estudioa edo data aldatzea.",
+    "Seme-alabarik baduzue, saioan sar daitezke, eta haurra ibiltzen hasten denean [familia saio](/familia/) batekin jarrai dezakegu. Bion argazkiak nahi badituzue, [bikote saioak](/bikoteak/) ere egiten ditut."
+   ],
+   "moda": [],
+   "h1": "Haurdunaldiko argazki saioa Bizkaian eta Gipuzkoan",
+   "intro": "Erretratu soil eta giroz beteak, estilo gozoenetik urrun: estudioan, argi gutxirekin, edo naturaren lasaitasunean. Bakarrik, bikotean edo seme-alabekin, eta zure erritmoan, behar dituzun atsedenaldiekin.",
+   "geo": "Eibartik Euskal Herri osora.",
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zure saioa? Idatz iezadazu.",
+    "Esadazu zenbat asteko zauden eta estudioan edo kanpoan nahi duzun."
+   ]
+  }
+ },
+ "marcas": {
+  "es": {
+   "series": [
+    {
+     "t": "Producto en escena",
+     "p": "Zapatillas y gafas de deporte con flash y cielo rojo al atardecer."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me cuentas qué vendes, a quién y dónde vas a usar las fotos."
+    ],
+    [
+     "Dossier",
+     "Te envío la idea, las referencias, los perfiles de modelo, el lugar y la hora."
+    ],
+    [
+     "Sesión",
+     "Yo me ocupo de la luz y dirijo a los modelos."
+    ],
+    [
+     "Entrega",
+     "Recibes las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Puedo usar las fotos en publicidad?",
+     "Sí. El uso comercial se acuerda aparte, antes de la sesión."
+    ],
+    [
+     "¿Pones tú los modelos?",
+     "Si quieres, sí: te propongo perfiles que encajen con tu marca. También puedes traer los tuyos."
+    ],
+    [
+     "¿Haces fotos de producto sobre fondo blanco?",
+     "Puedo hacerlas, pero lo mío es el producto con modelo y con ambiente. Si necesitas solo fondo blanco para un catálogo grande, te lo digo con sinceridad."
+    ]
+   ],
+   "cards": [
+    [
+     "Book, retrato y moda",
+     "En estudio o en la calle, con flash o con luz natural."
+    ],
+    [
+     "Deporte",
+     "Running con flash y estilo de anuncio."
+    ],
+    [
+     "Naturaleza",
+     "Bosque, monte o acantilado, con luz natural."
+    ],
+    [
+     "Eventos",
+     "Carreras y competiciones, también con poca luz."
+    ]
+   ],
+   "donde": [
+    "El sitio depende del producto. Trabajo en estudio alquilado, con fondos portátiles o en exteriores. El estudio da control total y una imagen limpia y repetible, que conviene cuando hay muchas prendas o un catálogo. En la calle, Bilbao o Donostia al anochecer, con flash, dan fotos con mucho carácter: el fondo se oscurece y el producto queda recortado.",
+    "La hora la elegimos así: aprovechamos la luz suave del final de la tarde y, cuando oscurece, entra el flash. Cada sesión lleva un plan B por si llueve: el estudio, un sitio cubierto u otra fecha.",
+    "Entrego pensando en vertical y en horizontal, para que las fotos valgan igual en la tienda online que en Instagram. Lo preparo a medida, así que escríbeme con tiempo para cuadrar modelos, ropa y localización.",
+    "Si además necesitas retratos del equipo para la web, mira [book y retrato](/es/book-retrato/). Y si tu marca es de deporte, en las sesiones de [deporte](/es/deporte/) tienes cómo trabajo el running con flash."
+   ],
+   "moda": [],
+   "h1": "Fotografía para marcas en Bizkaia y Gipuzkoa",
+   "intro": "Lookbook, producto con modelo y fotos para tu tienda online y tus redes, con la misma estética oscura y cuidada del resto de mi trabajo. Para marcas pequeñas y medianas: ropa, deporte, complementos, comercio local y proyectos que empiezan.",
+   "geo": "Desde Eibar a toda Euskal Herria.",
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Tu proyecto? Escríbeme.",
+    "Cuéntame qué vendes, qué fotos necesitas y para cuándo."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Produktua eszenan",
+     "p": "Kirol zapatilak eta betaurrekoak flasharekin eta zeru gorriarekin ilunabarrean."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Zer saltzen duzun, norentzat eta argazkiak non erabiliko dituzun kontatuko didazu."
+    ],
+    [
+     "Dosierra",
+     "Ideia, erreferentziak, modelo profilak, lekua eta ordua bidaliko dizkizut."
+    ],
+    [
+     "Saioa",
+     "Argiaz ni arduratzen naiz eta modeloak neuk zuzentzen ditut."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzu, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Argazkiak publizitatean erabil ditzaket?",
+     "Bai. Erabilera komertziala aparte adosten da, saioaren aurretik."
+    ],
+    [
+     "Modeloak zuk jartzen dituzu?",
+     "Nahi baduzu, bai: zure markarekin bat datozen profilak proposatzen dizkizut. Zureak ere ekar ditzakezu."
+    ],
+    [
+     "Produktu argazkiak hondo zurian egiten dituzu?",
+     "Egin ditzaket, baina nire arloa produktua modeloarekin eta giroarekin da. Katalogo handi baterako hondo zuria bakarrik behar baduzu, zintzo esango dizut."
+    ]
+   ],
+   "cards": [
+    [
+     "Booka, erretratua eta moda",
+     "Estudioan edo kalean, flasharekin edo argi naturalarekin."
+    ],
+    [
+     "Kirola",
+     "Runninga flasharekin, iragarki estiloan."
+    ],
+    [
+     "Natura",
+     "Basoa, mendia edo itsaslabarra, argi naturalarekin."
+    ],
+    [
+     "Ekitaldiak",
+     "Lasterketak eta lehiaketak, argi gutxirekin ere."
+    ]
+   ],
+   "donde": [
+    "Lekua produktuaren araberakoa da. Alokatutako estudioan, hondo eramangarriekin edo kanpoan egiten dut lan. Estudioak kontrol osoa eta irudi garbi eta errepikagarria ematen ditu, jantzi asko edo katalogo bat dagoenean komeni dena. Kalean, Bilbok edo Donostiak ilunabarrean, flasharekin, izaera handiko argazkiak ematen ditu: hondoa iluntzen da eta produktua nabarmen geratzen da.",
+    "Ordua argiaren arabera aukeratzen dugu: azken argi leuna aprobetxatzen dugu, eta iluntzen duenean, flasha sartzen da. Saio bakoitzak B plan bat du euria eginez gero: estudioa, leku estali bat edo beste data bat.",
+    "Bertikalean eta horizontalean pentsatuz entregatzen dut, argazkiek online dendan eta Instagramen berdin balio dezaten. Neurrira prestatzen dut, beraz idatz iezadazu aldez aurretik, modeloak, arropa eta lekua lotzeko.",
+    "Taldearen erretratuak ere behar badituzu webgunerako, begiratu [booka eta erretratua](/erretratua/). Eta zure marka kirolekoa bada, [kirol saioetan](/kirola/) ikusiko duzu nola lantzen dudan runninga flasharekin."
+   ],
+   "moda": [],
+   "h1": "Argazkilaritza marketarako Bizkaian eta Gipuzkoan",
+   "intro": "Lookbooka, produktua modeloarekin eta zure online dendarako eta sareetarako argazkiak, nire gainerako lanaren estetika ilun eta zainduarekin. Marka txiki eta ertainentzat: arropa, kirola, osagarriak, tokiko merkataritza eta hasten ari diren proiektuak.",
+   "geo": "Eibartik Euskal Herri osora.",
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zure proiektua? Idatz iezadazu.",
+    "Kontatu zer saltzen duzun, zer argazki behar dituzun eta noizko."
+   ]
+  }
+ },
+ "eventos": {
+  "es": {
+   "series": [
+    {
+     "t": "La cuesta",
+     "p": "Trail en un bosque de otoño, fotografiado desde abajo para que la pendiente se note."
+    },
+    {
+     "t": "BTT",
+     "p": "Saltos contra el cielo y el bosque en penumbra, con flash cuando falta luz."
+    }
+   ],
+   "pasos": [
+    [
+     "Hablamos",
+     "Me cuentas qué evento es, cuándo y qué partes importan."
+    ],
+    [
+     "Dossier",
+     "Te envío la idea, los puntos donde me voy a situar y el horario del día."
+    ],
+    [
+     "Evento",
+     "Me muevo por los puntos acordados y fotografío lo que pasa."
+    ],
+    [
+     "Entrega",
+     "Recibes las fotos editadas en una galería privada online, en 2–3 semanas."
+    ]
+   ],
+   "faq": [
+    [
+     "¿Con cuánta antelación hay que avisarte?",
+     "Con un par de semanas suele dar tiempo a prepararlo bien."
+    ],
+    [
+     "¿Puedes cubrir un evento de todo el día?",
+     "Sí. Lo hablamos al prepararlo para ver qué partes son las importantes y cómo organizamos el día."
+    ],
+    [
+     "¿Podemos usar las fotos en la web y en redes?",
+     "Sí. Lo dejamos hablado antes del evento; si es para publicidad o patrocinadores, ese uso comercial se pacta aparte."
+    ]
+   ],
+   "cards": [
+    [
+     "Deporte",
+     "Running con flash y estilo de anuncio."
+    ],
+    [
+     "Familia",
+     "Luz natural, juego y algo que pase de verdad."
+    ],
+    [
+     "Marcas",
+     "Lookbook, producto con modelo y fotos para tus redes."
+    ],
+    [
+     "Embarazo",
+     "Sola, en pareja o con tus hijos."
+    ]
+   ],
+   "donde": [
+    "En carreras de monte y de BTT conviene conocer el trazado, y eso lo hablamos antes. Me sitúo en uno o dos puntos donde se vea el esfuerzo: una cuesta, un salto, una curva. Si quieres fotos de todos los participantes, dímelo al principio y me pongo donde pasen todos. En los eventos de clubes y escuelas suele haber menores: las fotos en las que salen solo se publican con el permiso de sus padres o tutores.",
+    "En el bosque la luz cae rápido, y por eso llevo flash: separa al deportista del fondo cuando el día no da para más. Con lluvia o niebla se sigue trabajando.",
+    "Me desplazo desde Eibar a cualquier rincón de Euskal Herria.",
+    "Si lo que buscas son fotos tuyas corriendo, preparadas y con estética de anuncio, eso es una sesión de [deporte](/es/deporte/). Y si las familias del club quieren algo más tranquilo, fuera de la carrera, mira las [sesiones de familia](/es/familia/)."
+   ],
+   "moda": [],
+   "h1": "Fotografía de eventos en Bizkaia y Gipuzkoa",
+   "intro": "Carreras de trail y de BTT, competiciones y encuentros, también con poca luz. Cuento lo que pasa y lo que se siente: el esfuerzo en la cuesta, los nervios antes de la salida. Para clubes, asociaciones, escuelas y organizadores que quieren fotos para sus redes, su web y la próxima edición.",
+   "geo": "Desde Eibar a toda Euskal Herria.",
+   "h2": {
+    "pasos": "Cómo es la sesión",
+    "donde": "Dónde y cuándo",
+    "faq": "Preguntas frecuentes",
+    "cards": "Otras sesiones"
+   },
+   "cta": [
+    "¿Tu evento? Escríbeme.",
+    "Cuéntame qué es, cuándo y dónde."
+   ]
+  },
+  "eu": {
+   "series": [
+    {
+     "t": "Aldapa",
+     "p": "Traila udazkeneko baso batean, behetik argazkituta, aldapa nabari dadin."
+    },
+    {
+     "t": "BTT",
+     "p": "Jauziak zeruaren kontra eta basoa itzalpean, flasharekin argia falta denean."
+    }
+   ],
+   "pasos": [
+    [
+     "Hitz egingo dugu",
+     "Zer ekitaldi den, noiz den eta zein zati diren garrantzitsuak kontatuko didazu."
+    ],
+    [
+     "Dosierra",
+     "Ideia, non jarriko naizen eta eguneko ordutegia bidaliko dizkizut."
+    ],
+    [
+     "Ekitaldia",
+     "Adostutako puntuetan mugitzen naiz eta gertatzen dena argazkitzen dut."
+    ],
+    [
+     "Entrega",
+     "Argazki editatuak online galeria pribatu batean jasoko dituzu, 2-3 asteko epean."
+    ]
+   ],
+   "faq": [
+    [
+     "Zenbat denbora lehenago abisatu behar da?",
+     "Normalean, pare bat asteko tartearekin nahikoa izaten da ondo prestatzeko."
+    ],
+    [
+     "Egun osoko ekitaldi bat egin dezakezu?",
+     "Bai. Prestatzean hitz egingo dugu zein zati diren garrantzitsuak eta eguna nola antolatu ikusteko."
+    ],
+    [
+     "Argazkiak webgunean eta sareetan erabil ditzakegu?",
+     "Bai. Ekitaldiaren aurretik hitz egiten dugu; publizitaterako edo babesleentzat bada, erabilera komertzial hori aparte adosten da."
+    ]
+   ],
+   "cards": [
+    [
+     "Kirola",
+     "Runninga flasharekin, iragarki estiloan."
+    ],
+    [
+     "Familia",
+     "Argi naturala, jolasa eta benetan gertatzen den zerbait."
+    ],
+    [
+     "Markak",
+     "Lookbooka, produktua modeloarekin eta sareetarako argazkiak."
+    ],
+    [
+     "Haurdunaldia",
+     "Bakarrik, bikotean edo seme-alabekin."
+    ]
+   ],
+   "donde": [
+    "Mendiko eta BTT lasterketetan ibilbidea ezagutzea komeni da, eta hori aurretik hitz egiten dugu. Puntu batean edo bitan jartzen naiz, ahalegina ikusten den lekuetan: aldapa bat, jauzi bat, bihurgune bat. Parte-hartzaile guztien argazkiak nahi badituzu, esadazu hasieran, eta guztiak pasatzen diren lekuan jarriko naiz. Klubetako eta eskoletako ekitaldietan adingabeak egon ohi dira: agertzen diren argazkiak gurasoen edo tutoreen baimenarekin bakarrik argitaratzen dira.",
+    "Basoan argia azkar jaisten da, eta horregatik daramat flasha: kirolaria hondotik bereizten du egunak ematen ez duenean. Euriarekin edo lainoarekin lanean jarraitzen da.",
+    "Eibartik Euskal Herriko edozein txokotara joaten naiz.",
+    "Zure argazkiak bilatzen badituzu, korrika, prestatuta eta iragarki estiloan, hori [kirol saio](/kirola/) bat da. Eta klubeko familiek zerbait lasaiagoa nahi badute, lasterketatik kanpo, begiratu [familia saioak](/familia/)."
+   ],
+   "moda": [],
+   "h1": "Ekitaldien argazkilaritza Bizkaian eta Gipuzkoan",
+   "intro": "Trail eta BTT lasterketak, lehiaketak eta topaketak, argi gutxirekin ere. Gertatzen dena kontatzen dut, baita sentitzen dena ere: aldapako ahalegina, irteera aurreko urduritasuna. Beren sareetarako, webgunerako eta hurrengo ediziorako argazkiak nahi dituzten klub, elkarte, eskola eta antolatzaileentzat.",
+   "geo": "Eibartik Euskal Herri osora.",
+   "h2": {
+    "pasos": "Nolakoa da saioa",
+    "donde": "Non eta noiz",
+    "faq": "Ohiko galderak",
+    "cards": "Beste saio batzuk"
+   },
+   "cta": [
+    "Zure ekitaldia? Idatz iezadazu.",
+    "Kontatu zer den, noiz eta non."
+   ]
+  }
+ }
+}
