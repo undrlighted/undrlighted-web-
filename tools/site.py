@@ -259,11 +259,14 @@ o.style.transition="none";o.style.opacity=0;t0=performance.now();raf=requestAnim
 
 # Portada: cabecera transparente sobre el hero (opaca al bajar) y pase de fotos del hero como en la web publicada
 # (fundido de 1,6 s cada 6 s). Las fotos 2.ª a 6.ª están en <template id="hero-mas"> y se montan 3 s después de «load»,
-# para no competir con el LCP. Con movimiento reducido se queda la primera foto. Se para con la pestaña oculta.
+# para no competir con el LCP. Con movimiento reducido se queda la primera foto. Se para con la pestaña oculta,
+# con el hero fuera de pantalla y mientras el ratón o el foco del teclado están en el hero (WCAG 2.2.2, a falta de un botón de pausa).
 HOME_JS = '''(()=>{const c=document.querySelector(".cab.sobre-foto");if(c){const f=()=>c.classList.toggle("solida",scrollY>24);f();addEventListener("scroll",f,{passive:true})}
 const b=document.querySelector(".hero-fotos"),t=document.getElementById("hero-mas");if(!b||!t||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const h=b.closest(".hero");let quieto=false,fuera=false;["pointerenter","focusin"].forEach(v=>h.addEventListener(v,()=>quieto=true));["pointerleave","focusout"].forEach(v=>h.addEventListener(v,()=>quieto=h.matches(":hover")||h.contains(document.activeElement)));
+if("IntersectionObserver"in window)new IntersectionObserver(es=>fuera=!es[0].isIntersecting).observe(h);
 const go=()=>setTimeout(()=>{b.append(t.content.cloneNode(true));const ps=b.querySelectorAll("picture");let i=0;
-setInterval(()=>{if(document.hidden||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
+setInterval(()=>{if(document.hidden||quieto||fuera||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
 document.readyState==="complete"?go():addEventListener("load",go)})();''' + INTRO_JS
 
 
@@ -306,6 +309,7 @@ def comunes(L):
                'worksFor': {'@id': NEG}, 'homeLocation': {'@type': 'City', 'name': 'Eibar'}, 'knowsLanguage': ['eu', 'es', 'en'],
                'knowsAbout': ['Retrato', 'Book', 'Fotografía de moda', 'Fotografía editorial', 'Fotografía de pareja', 'Fotografía de familia',
                               'Fotografía deportiva', 'Fotografía de naturaleza', 'Fotografía de embarazo', 'Fotografía de marca', 'Fotografía de eventos'],
+               'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': 'UPV/EHU'}, {'@type': 'CollegeOrUniversity', 'name': 'Wrexham University'}],
                'sameAs': ['https://www.instagram.com/undrlighted/']}
     web = {'@type': 'WebSite', '@id': WEB, 'url': BASE + '/', 'name': 'Undrlighted', 'inLanguage': ['eu', 'es', 'en'], 'publisher': {'@id': NEG}}
     return [web, persona, neg]
@@ -404,6 +408,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None, extra=''):
 {hl}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Undrlighted"><meta property="og:locale" content="{loc}">
 <meta property="og:url" content="{BASE}{path}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">{og}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#151B24">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
@@ -412,6 +417,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None, extra=''):
 <link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>{extra}
 <script>document.documentElement.classList.add("js")</script>
 <style>{CSS}</style>
+<noscript><style>.cab{{position:relative}}.panel[hidden]{{display:block}}.menu-btn{{display:none}}</style></noscript>
 {ld}
 </head>
 <body>
@@ -423,7 +429,8 @@ def alternates_de(clave):
     es, eu = PAR[clave]
     alts = [('eu', eu), ('es', es)]
     if clave == 'inicio': alts.append(('en', '/en/'))
-    if clave in ('aviso', 'privacidad'): alts.append(('en', '/en/legal/'))
+    # /en/legal/ declara como alternativas el aviso legal; la privacidad no, para que el hreflang sea recíproco
+    if clave == 'aviso': alts.append(('en', '/en/legal/'))
     alts.append(('x-default', eu))
     return alts
 
@@ -519,6 +526,7 @@ def webpage(path, L, title, desc, tipo='WebPage', about=NEG, primary=None, migas
     n = {'@type': tipo, '@id': BASE + path + '#pagina', 'url': BASE + path, 'name': title, 'description': desc,
          'inLanguage': L, 'isPartOf': {'@id': WEB}, 'about': {'@id': about}}
     if migas_id: n['breadcrumb'] = {'@id': BASE + path + '#migas'}
+    if tipo == 'AboutPage': n['mainEntity'] = {'@id': ADUR}
     if primary: n['primaryImageOfPage'] = {'@id': f'{BASE}{foto_url(primary)}#{L}'}
     return n
 
@@ -870,7 +878,7 @@ def guia(L):
     title, h1, desc = SEO[path]
     art = {'@type': 'Article', '@id': BASE + path + '#articulo', 'headline': h1, 'inLanguage': L, 'about': {'@id': NEG},
            'author': {'@id': ADUR}, 'publisher': {'@id': NEG}, 'mainEntityOfPage': {'@id': BASE + path + '#pagina'},
-           'dateModified': HOY, 'image': BASE + '/img/retrato-moda-estudio-12.jpg'}
+           'datePublished': '2026-12-02', 'dateModified': HOY, 'image': {'@id': f'{BASE}{foto_url(GUIA_FOTOS[0])}#{L}'}}
     pagina_simple('guia', L, c, extra_ld=[art, faq_ld(path, L, G['faq'])], pg=pg, nombre=C['guia'])
 
 
