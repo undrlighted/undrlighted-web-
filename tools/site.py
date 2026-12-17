@@ -259,11 +259,16 @@ o.style.transition="none";o.style.opacity=0;t0=performance.now();raf=requestAnim
 
 # Portada: cabecera transparente sobre el hero (opaca al bajar) y pase de fotos del hero como en la web publicada
 # (fundido de 1,6 s cada 6 s). Las fotos 2.ª a 6.ª están en <template id="hero-mas"> y se montan 3 s después de «load»,
-# para no competir con el LCP. Con movimiento reducido se queda la primera foto. Se para con la pestaña oculta.
+# para no competir con el LCP. Con movimiento reducido se queda la primera foto. Se para con la pestaña oculta,
+# con el hero fuera de pantalla y mientras el ratón o el foco del teclado están en el hero (WCAG 2.2.2); el botón «pausar fotos» lo para del todo.
 HOME_JS = '''(()=>{const c=document.querySelector(".cab.sobre-foto");if(c){const f=()=>c.classList.toggle("solida",scrollY>24);f();addEventListener("scroll",f,{passive:true})}
 const b=document.querySelector(".hero-fotos"),t=document.getElementById("hero-mas");if(!b||!t||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const h=b.closest(".hero");let quieto=false,fuera=false;["pointerenter","focusin"].forEach(v=>h.addEventListener(v,()=>quieto=true));["pointerleave","focusout"].forEach(v=>h.addEventListener(v,()=>quieto=h.matches(":hover")||h.contains(document.activeElement)));
+if("IntersectionObserver"in window)new IntersectionObserver(es=>fuera=!es[0].isIntersecting).observe(h);
+let parado=false;const bp=h.querySelector(".hero-pausa");
 const go=()=>setTimeout(()=>{b.append(t.content.cloneNode(true));const ps=b.querySelectorAll("picture");let i=0;
-setInterval(()=>{if(document.hidden||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
+if(bp){bp.hidden=false;bp.addEventListener("click",()=>{parado=!parado;bp.textContent=parado?bp.dataset.off:bp.dataset.on;bp.setAttribute("aria-pressed",parado)});bp.setAttribute("aria-pressed","false")}
+setInterval(()=>{if(parado||document.hidden||quieto||fuera||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
 document.readyState==="complete"?go():addEventListener("load",go)})();''' + INTRO_JS
 
 
@@ -306,6 +311,7 @@ def comunes(L):
                'worksFor': {'@id': NEG}, 'homeLocation': {'@type': 'City', 'name': 'Eibar'}, 'knowsLanguage': ['eu', 'es', 'en'],
                'knowsAbout': ['Retrato', 'Book', 'Fotografía de moda', 'Fotografía editorial', 'Fotografía de pareja', 'Fotografía de familia',
                               'Fotografía deportiva', 'Fotografía de naturaleza', 'Fotografía de embarazo', 'Fotografía de marca', 'Fotografía de eventos'],
+               'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': 'UPV/EHU'}, {'@type': 'CollegeOrUniversity', 'name': 'Wrexham University'}],
                'sameAs': ['https://www.instagram.com/undrlighted/']}
     web = {'@type': 'WebSite', '@id': WEB, 'url': BASE + '/', 'name': 'Undrlighted', 'inLanguage': ['eu', 'es', 'en'], 'publisher': {'@id': NEG}}
     return [web, persona, neg]
@@ -404,6 +410,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None, extra=''):
 {hl}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Undrlighted"><meta property="og:locale" content="{loc}">
 <meta property="og:url" content="{BASE}{path}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">{og}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#151B24">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
@@ -412,6 +419,7 @@ def head(L, path, title, desc, alternates, ld, og_img=None, extra=''):
 <link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>{extra}
 <script>document.documentElement.classList.add("js")</script>
 <style>{CSS}</style>
+<noscript><style>.cab{{position:relative}}.panel[hidden]{{display:block}}.menu-btn{{display:none}}</style></noscript>
 {ld}
 </head>
 <body>
@@ -423,7 +431,8 @@ def alternates_de(clave):
     es, eu = PAR[clave]
     alts = [('eu', eu), ('es', es)]
     if clave == 'inicio': alts.append(('en', '/en/'))
-    if clave in ('aviso', 'privacidad'): alts.append(('en', '/en/legal/'))
+    # /en/legal/ declara como alternativas el aviso legal; la privacidad no, para que el hreflang sea recíproco
+    if clave == 'aviso': alts.append(('en', '/en/legal/'))
     alts.append(('x-default', eu))
     return alts
 
@@ -519,6 +528,7 @@ def webpage(path, L, title, desc, tipo='WebPage', about=NEG, primary=None, migas
     n = {'@type': tipo, '@id': BASE + path + '#pagina', 'url': BASE + path, 'name': title, 'description': desc,
          'inLanguage': L, 'isPartOf': {'@id': WEB}, 'about': {'@id': about}}
     if migas_id: n['breadcrumb'] = {'@id': BASE + path + '#migas'}
+    if tipo == 'AboutPage': n['mainEntity'] = {'@id': ADUR}
     if primary: n['primaryImageOfPage'] = {'@id': f'{BASE}{foto_url(primary)}#{L}'}
     return n
 
@@ -577,6 +587,9 @@ def tile_home(pg, k, nombre, desc, href, extra=''):
 FLECHA = '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M1 13L13 1M5 1h8v8"/></svg>'
 
 
+PAUSA = {'eu': ('Argazkiak gelditu', 'Argazkiak martxan jarri'), 'es': ('Pausar fotos', 'Reanudar fotos'),
+         'en': ('Pause photos', 'Play photos')}
+
 def portada(L):
     path = {'es': '/es/', 'eu': '/', 'en': '/en/'}[L]
     title, h1, desc = SEO[path]
@@ -599,7 +612,7 @@ def portada(L):
 <h1 class="hero-t" id="h1"><span class="k">{E(h1)}</span> <span class="l">{E(l1)}</span> <span class="l">{E(l2)}</span></h1>
 <div class="hero-meta">
 <p>{E(I['entrada'])}<span class="hero-tag">{E(I['etiqueta'])}</span></p>
-<div class="hero-ctas"><a class="cta" href="{contacto_href}"><span>{E(I['suelto'])}</span>{FLECHA}</a><a class="cta ghost" href="#trabajos">{E(I['btn'])}</a></div>
+<div class="hero-ctas"><a class="cta" href="{contacto_href}"><span>{E(I['suelto'])}</span>{FLECHA}</a><a class="cta ghost" href="#trabajos">{E(I['btn'])}</a><button class="cta ghost hero-pausa" type="button" hidden data-on="{E(PAUSA[L][0])}" data-off="{E(PAUSA[L][1])}">{E(PAUSA[L][0])}</button></div>
 </div>
 </div>
 </section>
@@ -840,6 +853,11 @@ GUIA_FOTOS = {0: 'familia-345', 1: 'parejas-112', 2: 'naturaleza-280', 3: 'natur
 S_GUIA = '(min-width:600px) 440px, calc(100vw - 40px)'
 
 
+GUIA_FIRMA = {'es': 'Texto y fotos: Adur Juaristi. Actualizado el 14 de diciembre de 2026.',
+              'eu': 'Testua eta argazkiak: Adur Juaristi. 2026ko abenduaren 14an eguneratua.'}
+GUIA_MOD = '2026-12-14'  # cambiar junto con la firma solo tras un cambio real de contenido
+
+
 def guia(L):
     G = GUIA[L]; C = P.COMUN[L]; pg = Pagina(L)
     path = u('guia', L)
@@ -853,7 +871,7 @@ def guia(L):
         body = ''.join(f'<p>{E(p)}</p>' for p in G['p'][1:]) + '<h2 class="sec-t">'.join(partes)
         return f'''<div class="cabeza guia-cab wrap">
 <h1>{E(h1)}</h1>
-<div class="intro"><p>{E(G['p'][0])}</p></div>
+<div class="intro"><p>{E(G['p'][0])}</p><p class="firma">{E(GUIA_FIRMA[L])}</p></div>
 </div>
 <section class="bloque" aria-label="{E(h1)}">
 <div class="wrap">
@@ -870,7 +888,7 @@ def guia(L):
     title, h1, desc = SEO[path]
     art = {'@type': 'Article', '@id': BASE + path + '#articulo', 'headline': h1, 'inLanguage': L, 'about': {'@id': NEG},
            'author': {'@id': ADUR}, 'publisher': {'@id': NEG}, 'mainEntityOfPage': {'@id': BASE + path + '#pagina'},
-           'dateModified': HOY, 'image': BASE + '/img/retrato-moda-estudio-12.jpg'}
+           'datePublished': '2026-12-02', 'dateModified': GUIA_MOD, 'image': {'@id': f'{BASE}{foto_url(GUIA_FOTOS[0])}#{L}'}}
     pagina_simple('guia', L, c, extra_ld=[art, faq_ld(path, L, G['faq'])], pg=pg, nombre=C['guia'])
 
 
@@ -961,8 +979,42 @@ def sitemaps():
         im.append('</url>')
     im.append('</urlset>')
     (ROOT / 'sitemap-imagenes.xml').write_text('\n'.join(im) + '\n', encoding='utf-8')
-    (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\n'
+    # Buscadores y asistentes de IA pueden leer y citar la web; los bots que solo recogen datos para entrenar
+    # modelos, no (las fotos son de Adur). Google-Extended se deja: también sirve para Gemini.
+    entreno = ''.join(f'User-agent: {b}\nDisallow: /\n\n' for b in ('GPTBot', 'ClaudeBot', 'meta-externalagent', 'CCBot'))
+    (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\n' + entreno +
                                      f'Sitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-imagenes.xml\n', encoding='utf-8')
+
+
+def llms():
+    """llms.txt (llmstxt.org): resumen en texto plano para asistentes de IA, sacado de los title/description
+    ya publicados de cada página, para que lo que digan las IA coincida con la web. Sin precios."""
+    import html as H
+    def meta(p):
+        h = SALIDA[p]
+        t = re.search(r'<title>(.*?)</title>', h, re.S).group(1)
+        d = re.search(r'<meta name="description" content="(.*?)"', h, re.S).group(1)
+        return H.unescape(t).replace(' · Undrlighted', ''), H.unescape(d)
+    grupos = [('Tipos de sesión', ['/es/book-retrato/', '/es/parejas/', '/es/familia/', '/es/embarazo/', '/es/naturaleza/',
+                                   '/es/deporte/', '/es/marcas/', '/es/eventos/']),
+              ('Cómo trabajo', ['/es/sobre-mi/', '/es/preguntas-frecuentes/', '/es/sesion-de-fotos-gipuzkoa/', '/es/contacto/']),
+              ('Otros idiomas', ['/', '/en/'])]
+    _, desc = meta('/es/')
+    out = ['# Undrlighted · Adur Juaristi, fotógrafo en Eibar', '',
+           f'> {desc}', '',
+           'Undrlighted es el nombre profesional de Adur Juaristi, fotógrafo en Eibar (Gipuzkoa). '
+           'Hace sesiones en Gipuzkoa, Bizkaia y el resto de Euskal Herria, con flash o con luz natural, '
+           'en estudio, en la calle o en la naturaleza. Atiende en euskera, castellano e inglés. '
+           'Contacto: undrlighted@gmail.com o Instagram @undrlighted. La web no publica precios: se piden por correo.', '']
+    for titulo, ps in grupos:
+        out.append(f'## {titulo}')
+        out.append('')
+        for q in ps:
+            t, d = meta(q)
+            out.append(f'- [{t}]({BASE}{q}): {d}')
+        out.append('')
+    out += ['## Optional', '', f'- [Aviso legal]({BASE}/es/aviso-legal/)', f'- [Privacidad]({BASE}/es/privacidad/)', '']
+    (ROOT / 'llms.txt').write_text('\n'.join(out), encoding='utf-8')
 
 
 def carpetas_punto():
@@ -1000,6 +1052,7 @@ def main():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(h, encoding='utf-8')
     sitemaps()
+    llms()
     print(f'{len(SALIDA)} páginas, {sum(len(v[1]) for v in REG.values())} fotos declaradas, guardia OK')
 
 
