@@ -260,13 +260,15 @@ o.style.transition="none";o.style.opacity=0;t0=performance.now();raf=requestAnim
 # Portada: cabecera transparente sobre el hero (opaca al bajar) y pase de fotos del hero como en la web publicada
 # (fundido de 1,6 s cada 6 s). Las fotos 2.ª a 6.ª están en <template id="hero-mas"> y se montan 3 s después de «load»,
 # para no competir con el LCP. Con movimiento reducido se queda la primera foto. Se para con la pestaña oculta,
-# con el hero fuera de pantalla y mientras el ratón o el foco del teclado están en el hero (WCAG 2.2.2, a falta de un botón de pausa).
+# con el hero fuera de pantalla y mientras el ratón o el foco del teclado están en el hero (WCAG 2.2.2); el botón «pausar fotos» lo para del todo.
 HOME_JS = '''(()=>{const c=document.querySelector(".cab.sobre-foto");if(c){const f=()=>c.classList.toggle("solida",scrollY>24);f();addEventListener("scroll",f,{passive:true})}
 const b=document.querySelector(".hero-fotos"),t=document.getElementById("hero-mas");if(!b||!t||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 const h=b.closest(".hero");let quieto=false,fuera=false;["pointerenter","focusin"].forEach(v=>h.addEventListener(v,()=>quieto=true));["pointerleave","focusout"].forEach(v=>h.addEventListener(v,()=>quieto=h.matches(":hover")||h.contains(document.activeElement)));
 if("IntersectionObserver"in window)new IntersectionObserver(es=>fuera=!es[0].isIntersecting).observe(h);
+let parado=false;const bp=h.querySelector(".hero-pausa");
 const go=()=>setTimeout(()=>{b.append(t.content.cloneNode(true));const ps=b.querySelectorAll("picture");let i=0;
-setInterval(()=>{if(document.hidden||quieto||fuera||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
+if(bp){bp.hidden=false;bp.addEventListener("click",()=>{parado=!parado;bp.textContent=parado?bp.dataset.off:bp.dataset.on;bp.setAttribute("aria-pressed",parado)});bp.setAttribute("aria-pressed","false")}
+setInterval(()=>{if(parado||document.hidden||quieto||fuera||document.documentElement.classList.contains("intro-on"))return;const n=ps[(i+1)%ps.length],im=n.querySelector("img");if(!im.complete)return;ps[i].classList.remove("on");i=(i+1)%ps.length;n.classList.add("on")},6000)},3000);
 document.readyState==="complete"?go():addEventListener("load",go)})();''' + INTRO_JS
 
 
@@ -585,6 +587,9 @@ def tile_home(pg, k, nombre, desc, href, extra=''):
 FLECHA = '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M1 13L13 1M5 1h8v8"/></svg>'
 
 
+PAUSA = {'eu': ('Argazkiak gelditu', 'Argazkiak martxan jarri'), 'es': ('Pausar fotos', 'Reanudar fotos'),
+         'en': ('Pause photos', 'Play photos')}
+
 def portada(L):
     path = {'es': '/es/', 'eu': '/', 'en': '/en/'}[L]
     title, h1, desc = SEO[path]
@@ -607,7 +612,7 @@ def portada(L):
 <h1 class="hero-t" id="h1"><span class="k">{E(h1)}</span> <span class="l">{E(l1)}</span> <span class="l">{E(l2)}</span></h1>
 <div class="hero-meta">
 <p>{E(I['entrada'])}<span class="hero-tag">{E(I['etiqueta'])}</span></p>
-<div class="hero-ctas"><a class="cta" href="{contacto_href}"><span>{E(I['suelto'])}</span>{FLECHA}</a><a class="cta ghost" href="#trabajos">{E(I['btn'])}</a></div>
+<div class="hero-ctas"><a class="cta" href="{contacto_href}"><span>{E(I['suelto'])}</span>{FLECHA}</a><a class="cta ghost" href="#trabajos">{E(I['btn'])}</a><button class="cta ghost hero-pausa" type="button" hidden data-on="{E(PAUSA[L][0])}" data-off="{E(PAUSA[L][1])}">{E(PAUSA[L][0])}</button></div>
 </div>
 </div>
 </section>
@@ -848,6 +853,11 @@ GUIA_FOTOS = {0: 'familia-345', 1: 'parejas-112', 2: 'naturaleza-280', 3: 'natur
 S_GUIA = '(min-width:600px) 440px, calc(100vw - 40px)'
 
 
+GUIA_FIRMA = {'es': 'Texto y fotos: Adur Juaristi. Actualizado el 14 de diciembre de 2026.',
+              'eu': 'Testua eta argazkiak: Adur Juaristi. 2026ko abenduaren 14an eguneratua.'}
+GUIA_MOD = '2026-12-14'  # cambiar junto con la firma solo tras un cambio real de contenido
+
+
 def guia(L):
     G = GUIA[L]; C = P.COMUN[L]; pg = Pagina(L)
     path = u('guia', L)
@@ -861,7 +871,7 @@ def guia(L):
         body = ''.join(f'<p>{E(p)}</p>' for p in G['p'][1:]) + '<h2 class="sec-t">'.join(partes)
         return f'''<div class="cabeza guia-cab wrap">
 <h1>{E(h1)}</h1>
-<div class="intro"><p>{E(G['p'][0])}</p></div>
+<div class="intro"><p>{E(G['p'][0])}</p><p class="firma">{E(GUIA_FIRMA[L])}</p></div>
 </div>
 <section class="bloque" aria-label="{E(h1)}">
 <div class="wrap">
@@ -878,7 +888,7 @@ def guia(L):
     title, h1, desc = SEO[path]
     art = {'@type': 'Article', '@id': BASE + path + '#articulo', 'headline': h1, 'inLanguage': L, 'about': {'@id': NEG},
            'author': {'@id': ADUR}, 'publisher': {'@id': NEG}, 'mainEntityOfPage': {'@id': BASE + path + '#pagina'},
-           'datePublished': '2026-12-02', 'dateModified': HOY, 'image': {'@id': f'{BASE}{foto_url(GUIA_FOTOS[0])}#{L}'}}
+           'datePublished': '2026-12-02', 'dateModified': GUIA_MOD, 'image': {'@id': f'{BASE}{foto_url(GUIA_FOTOS[0])}#{L}'}}
     pagina_simple('guia', L, c, extra_ld=[art, faq_ld(path, L, G['faq'])], pg=pg, nombre=C['guia'])
 
 

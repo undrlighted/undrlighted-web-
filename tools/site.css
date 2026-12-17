@@ -358,3 +358,7 @@ p{margin:0;text-wrap:pretty}
   .lineas.asim>li:nth-child(8) picture{aspect-ratio:1/1}
   .dip .l{outline-width:10px}
 }
+
+.hero-pausa{font:inherit;font-size:12px;cursor:pointer;background:none}
+.hero-pausa[hidden]{display:none}
+.firma{font-family:var(--mono,'IBM Plex Mono',monospace);font-size:12px;letter-spacing:.04em;color:var(--crema-2);margin-top:1em}
