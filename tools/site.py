@@ -961,8 +961,42 @@ def sitemaps():
         im.append('</url>')
     im.append('</urlset>')
     (ROOT / 'sitemap-imagenes.xml').write_text('\n'.join(im) + '\n', encoding='utf-8')
-    (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\n'
+    # Buscadores y asistentes de IA pueden leer y citar la web; los bots que solo recogen datos para entrenar
+    # modelos, no (las fotos son de Adur). Google-Extended se deja: también sirve para Gemini.
+    entreno = ''.join(f'User-agent: {b}\nDisallow: /\n\n' for b in ('GPTBot', 'ClaudeBot', 'meta-externalagent', 'CCBot'))
+    (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\n' + entreno +
                                      f'Sitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-imagenes.xml\n', encoding='utf-8')
+
+
+def llms():
+    """llms.txt (llmstxt.org): resumen en texto plano para asistentes de IA, sacado de los title/description
+    ya publicados de cada página, para que lo que digan las IA coincida con la web. Sin precios."""
+    import html as H
+    def meta(p):
+        h = SALIDA[p]
+        t = re.search(r'<title>(.*?)</title>', h, re.S).group(1)
+        d = re.search(r'<meta name="description" content="(.*?)"', h, re.S).group(1)
+        return H.unescape(t).replace(' · Undrlighted', ''), H.unescape(d)
+    grupos = [('Tipos de sesión', ['/es/book-retrato/', '/es/parejas/', '/es/familia/', '/es/embarazo/', '/es/naturaleza/',
+                                   '/es/deporte/', '/es/marcas/', '/es/eventos/']),
+              ('Cómo trabajo', ['/es/sobre-mi/', '/es/preguntas-frecuentes/', '/es/sesion-de-fotos-gipuzkoa/', '/es/contacto/']),
+              ('Otros idiomas', ['/', '/en/'])]
+    _, desc = meta('/es/')
+    out = ['# Undrlighted · Adur Juaristi, fotógrafo en Eibar', '',
+           f'> {desc}', '',
+           'Undrlighted es el nombre profesional de Adur Juaristi, fotógrafo en Eibar (Gipuzkoa). '
+           'Hace sesiones en Gipuzkoa, Bizkaia y el resto de Euskal Herria, con flash o con luz natural, '
+           'en estudio, en la calle o en la naturaleza. Atiende en euskera, castellano e inglés. '
+           'Contacto: undrlighted@gmail.com o Instagram @undrlighted. La web no publica precios: se piden por correo.', '']
+    for titulo, ps in grupos:
+        out.append(f'## {titulo}')
+        out.append('')
+        for q in ps:
+            t, d = meta(q)
+            out.append(f'- [{t}]({BASE}{q}): {d}')
+        out.append('')
+    out += ['## Optional', '', f'- [Aviso legal]({BASE}/es/aviso-legal/)', f'- [Privacidad]({BASE}/es/privacidad/)', '']
+    (ROOT / 'llms.txt').write_text('\n'.join(out), encoding='utf-8')
 
 
 def carpetas_punto():
@@ -1000,6 +1034,7 @@ def main():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(h, encoding='utf-8')
     sitemaps()
+    llms()
     print(f'{len(SALIDA)} páginas, {sum(len(v[1]) for v in REG.values())} fotos declaradas, guardia OK')
 
 
